@@ -10853,20 +10853,20 @@
   },
   "walk_forward": {
     "available": true,
-    "closed_trades": 1063,
-    "win_rate_pct": 44.59,
-    "net_pnl_rs": -1100896.71
+    "closed_trades": 1107,
+    "win_rate_pct": 44.35,
+    "net_pnl_rs": -1186477.99
   },
   "performance": {
     "by_category": {
       "EQ_BTST": {
         "category": "EQ_BTST",
-        "closed_count": 258,
+        "closed_count": 279,
         "open_count": 23,
-        "wins": 110,
-        "losses": 148,
-        "win_rate_pct": 42.64,
-        "net_pnl_rs": -184677.63,
+        "wins": 117,
+        "losses": 162,
+        "win_rate_pct": 41.94,
+        "net_pnl_rs": -187081.62,
         "sample_warning": false
       },
       "EQ_INTRA": {
@@ -10881,36 +10881,36 @@
       },
       "OPT_BULL": {
         "category": "OPT_BULL",
-        "closed_count": 199,
+        "closed_count": 208,
         "open_count": 9,
-        "wins": 129,
-        "losses": 60,
-        "win_rate_pct": 64.82,
-        "net_pnl_rs": 159401.24,
+        "wins": 134,
+        "losses": 64,
+        "win_rate_pct": 64.42,
+        "net_pnl_rs": 162875.37,
         "sample_warning": false
       },
       "OPT_BEAR": {
         "category": "OPT_BEAR",
-        "closed_count": 150,
+        "closed_count": 160,
         "open_count": 10,
-        "wins": 53,
-        "losses": 89,
-        "win_rate_pct": 35.33,
-        "net_pnl_rs": -178381.45,
+        "wins": 56,
+        "losses": 96,
+        "win_rate_pct": 35.0,
+        "net_pnl_rs": -181099.47,
         "sample_warning": false
       },
       "INDEX": {
         "category": "INDEX",
-        "closed_count": 108,
+        "closed_count": 112,
         "open_count": 4,
-        "wins": 46,
-        "losses": 46,
-        "win_rate_pct": 42.59,
-        "net_pnl_rs": -865412.21,
+        "wins": 48,
+        "losses": 48,
+        "win_rate_pct": 42.86,
+        "net_pnl_rs": -949345.61,
         "sample_warning": false
       }
     },
-    "total_closed": 1063,
+    "total_closed": 1107,
     "total_open": 46,
     "stale_open_count": 0,
     "sample_threshold": 100
@@ -10920,6 +10920,6 @@
     "stale_open_count": 0,
     "stale_open_rows": []
   },
-  "generated_at_ist": "2026-12-02 03:28:16 IST",
+  "generated_at_ist": "2026-12-02 03:44:24 IST",
   "session_date": "2026-12-02"
 }
