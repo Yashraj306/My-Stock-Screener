@@ -10892,20 +10892,20 @@
   },
   "walk_forward": {
     "available": true,
-    "closed_trades": 1195,
-    "win_rate_pct": 43.77,
-    "net_pnl_rs": -1353965.29
+    "closed_trades": 1239,
+    "win_rate_pct": 43.42,
+    "net_pnl_rs": -1437865.88
   },
   "performance": {
     "by_category": {
       "EQ_BTST": {
         "category": "EQ_BTST",
-        "closed_count": 325,
+        "closed_count": 351,
         "open_count": 28,
-        "wins": 132,
-        "losses": 193,
-        "win_rate_pct": 40.62,
-        "net_pnl_rs": -198339.21,
+        "wins": 139,
+        "losses": 212,
+        "win_rate_pct": 39.6,
+        "net_pnl_rs": -206064.83,
         "sample_warning": false
       },
       "EQ_INTRA": {
@@ -10920,45 +10920,45 @@
       },
       "OPT_BULL": {
         "category": "OPT_BULL",
-        "closed_count": 224,
+        "closed_count": 229,
         "open_count": 5,
-        "wins": 141,
-        "losses": 73,
-        "win_rate_pct": 62.95,
-        "net_pnl_rs": 167919.67,
+        "wins": 145,
+        "losses": 74,
+        "win_rate_pct": 63.32,
+        "net_pnl_rs": 172739.47,
         "sample_warning": false
       },
       "OPT_BEAR": {
         "category": "OPT_BEAR",
-        "closed_count": 178,
+        "closed_count": 187,
         "open_count": 9,
-        "wins": 62,
-        "losses": 108,
-        "win_rate_pct": 34.83,
-        "net_pnl_rs": -185789.01,
+        "wins": 64,
+        "losses": 115,
+        "win_rate_pct": 34.22,
+        "net_pnl_rs": -195461.81,
         "sample_warning": false
       },
       "INDEX": {
         "category": "INDEX",
-        "closed_count": 120,
+        "closed_count": 124,
         "open_count": 4,
-        "wins": 52,
-        "losses": 52,
-        "win_rate_pct": 43.33,
-        "net_pnl_rs": -1105930.08,
+        "wins": 54,
+        "losses": 54,
+        "win_rate_pct": 43.55,
+        "net_pnl_rs": -1177252.05,
         "sample_warning": false
       }
     },
-    "total_closed": 1195,
+    "total_closed": 1239,
     "total_open": 46,
     "stale_open_count": 0,
     "sample_threshold": 100
   },
   "tracker_health": {
-    "closed_now": 45,
+    "closed_now": 44,
     "stale_open_count": 0,
     "stale_open_rows": []
   },
-  "generated_at_ist": "2026-12-03 08:37:41 IST",
+  "generated_at_ist": "2026-12-03 08:56:41 IST",
   "session_date": "2026-12-03"
 }
