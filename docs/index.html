@@ -146,14 +146,38 @@
 
     .section-block {
       width: 100%;
+      background: rgba(14, 22, 38, 0.45);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
       margin-bottom: 18px;
     }
 
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
     .section-title {
-      font-size: 14px;
+      font-size: 15px;
       font-weight: 700;
-      margin: 0 0 10px;
+      margin: 0;
       color: var(--text);
+    }
+
+    .section-count {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
     }
 
     .grid-cards {
@@ -440,14 +464,17 @@
       }).join("") + `</div>`;
     }
 
-    function renderSection(title, items) {
+    function renderSeparateSection(title, items) {
       const filtered = filterItemsByQuery(items);
       if (!filtered.length) return "";
       return `
-        <div class="section-block">
-          <div class="section-title">${title}</div>
+        <section class="section-block">
+          <div class="section-header">
+            <h2 class="section-title">${title}</h2>
+            <span class="section-count">${filtered.length} Setups</span>
+          </div>
           ${renderSetupCards(filtered)}
-        </div>
+        </section>
       `;
     }
 
@@ -541,9 +568,9 @@
 
       if (activeTab === "ALL_SETUPS") {
         const html =
-          renderSection("Bullish Setups", bull) +
-          renderSection("Bearish Setups", bear) +
-          renderSection("Equity Setups", eq);
+          renderSeparateSection("Bullish Setups", bull) +
+          renderSeparateSection("Bearish Setups", bear) +
+          renderSeparateSection("Equity Setups", eq);
         area.innerHTML = html || `<div class="card">No matching setups found for current filter.</div>`;
       } else if (activeTab === "BULLISH") {
         area.innerHTML = renderSetupCards(bull);
