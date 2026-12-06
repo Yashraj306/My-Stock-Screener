@@ -106,7 +106,6 @@ def btst_rally_score(
     if _has_upcoming_event(event_meta):
         return None
 
-    # Reject >= 3 consecutive up days
     if df is not None and not df.empty and len(df) >= 4:
         closes = pd.to_numeric(df["Close"], errors="coerce").dropna().tail(4).tolist()
         if len(closes) == 4 and closes[1] > closes[0] and closes[2] > closes[1] and closes[3] > closes[2]:
@@ -115,19 +114,16 @@ def btst_rally_score(
     reasons: list[str] = []
     score = 0.0
 
-    # 1. close_position_ratio >= 0.8 (+20)
     cpr = float(row.get("close_pos_ratio") or 0.0)
     if cpr >= 0.8:
         score += 20.0
         reasons.append(f"CPR {cpr:.2f}>=0.8 (+20)")
 
-    # 2. volume >= 1.5x 20d avg (+15)
     vol_ratio = float(row.get("vol_ratio") or 0.0)
     if vol_ratio >= 1.5:
         score += 15.0
         reasons.append(f"Vol {vol_ratio:.2f}x>=1.5x (+15)")
 
-    # 3. close above 20-day high (+20) or NR7/ATR contraction then breakout (+15)
     broke_20d_high = False
     nr7_breakout = False
     if df is not None and not df.empty and len(df) >= 21:
@@ -153,20 +149,17 @@ def btst_rally_score(
         score += 15.0
         reasons.append("NR7/ATR squeeze breakout (+15)")
 
-    # 4. close > EMA20 > EMA50 (+10)
     ema20 = row.get("ema20")
     ema50 = row.get("ema50")
     if ema20 is not None and ema50 is not None and close > float(ema20) > float(ema50):
         score += 10.0
         reasons.append("Close>EMA20>EMA50 (+10)")
 
-    # 5. relative strength vs Nifty over 5d (+10)
     stock_5d = float(row.get("ret_5d_pct") or 0.0)
     if (stock_5d - float(nifty_5d_pct or 0.0)) > 0.0:
         score += 10.0
         reasons.append("5d RS vs Nifty (+10)")
 
-    # 6. sector index up (+10)
     if float(sector_chg_pct or 0.0) > 0.0:
         score += 10.0
         reasons.append(f"Sector up {float(sector_chg_pct):+.2f}% (+10)")
@@ -207,7 +200,6 @@ def btst_bearish_score(
     if _has_upcoming_event(event_meta):
         return None
 
-    # Reject >= 3 consecutive down days
     if df is not None and not df.empty and len(df) >= 4:
         closes = pd.to_numeric(df["Close"], errors="coerce").dropna().tail(4).tolist()
         if len(closes) == 4 and closes[1] < closes[0] and closes[2] < closes[1] and closes[3] < closes[2]:
@@ -216,19 +208,16 @@ def btst_bearish_score(
     reasons: list[str] = []
     score = 0.0
 
-    # 1. Weak close near low: close_position_ratio <= 0.25 (+20)
     cpr = float(row.get("close_pos_ratio") or 0.5)
     if cpr <= 0.25:
         score += 20.0
         reasons.append(f"Weak CPR {cpr:.2f}<=0.25 (+20)")
 
-    # 2. Volume >= 1.3x 20d avg (+15)
     vol_ratio = float(row.get("vol_ratio") or 0.0)
     if vol_ratio >= 1.3:
         score += 15.0
         reasons.append(f"Vol {vol_ratio:.2f}x>=1.3x (+15)")
 
-    # 3. 20-day low breakdown (+20) or NR7/ATR squeeze breakdown (+15)
     broke_20d_low = False
     nr7_breakdown = False
     if df is not None and not df.empty and len(df) >= 21:
@@ -254,20 +243,17 @@ def btst_bearish_score(
         score += 15.0
         reasons.append("NR7/ATR squeeze breakdown (+15)")
 
-    # 4. close < EMA20 < EMA50 (+15)
     ema20 = row.get("ema20")
     ema50 = row.get("ema50")
     if ema20 is not None and ema50 is not None and close < float(ema20) < float(ema50):
         score += 15.0
         reasons.append("Close<EMA20<EMA50 (+15)")
 
-    # 5. Weak relative strength vs Nifty over 5d (+15)
     stock_5d = float(row.get("ret_5d_pct") or 0.0)
     if (stock_5d - float(nifty_5d_pct or 0.0)) < 0.0:
         score += 15.0
         reasons.append("5d weak RS vs Nifty (+15)")
 
-    # 6. Sector index down (+15)
     if float(sector_chg_pct or 0.0) < 0.0:
         score += 15.0
         reasons.append(f"Sector down {float(sector_chg_pct):+.2f}% (+15)")
