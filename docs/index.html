@@ -130,13 +130,21 @@
       margin-bottom: 14px;
     }
 
+    .section-title {
+      font-size: 14px;
+      font-weight: 700;
+      margin: 14px 0 8px;
+      color: var(--text);
+    }
+
     .grid-cards {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
       gap: 12px;
     }
 
     .card {
+      width: 100%;
       background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 10px;
@@ -170,6 +178,7 @@
       font-weight: 700;
       padding: 2px 8px;
       border-radius: 999px;
+      white-space: nowrap;
     }
 
     .pill-bull {
@@ -199,6 +208,7 @@
       display: block;
       font-size: 10px;
       color: var(--muted);
+      white-space: nowrap;
     }
 
     .meta-badges {
@@ -215,6 +225,7 @@
       background: rgba(148, 163, 184, 0.14);
       border: 1px solid rgba(148, 163, 184, 0.25);
       color: var(--text);
+      white-space: nowrap;
     }
 
     .why {
@@ -466,13 +477,12 @@
       const idx = currentData.index_trades || [];
 
       if (activeTab === "ALL_SETUPS") {
-        const balanced = [];
-        const maxLen = Math.max(bull.length, bear.length);
-        for (let i = 0; i < maxLen; i++) {
-          if (i < bull.length) balanced.push(bull[i]);
-          if (i < bear.length) balanced.push(bear[i]);
-        }
-        area.innerHTML = renderSetupCards([...balanced, ...eq]);
+        area.innerHTML =
+          `<div class="section-title">Bullish Setups</div>` +
+          renderSetupCards(bull) +
+          `<div class="section-title">Bearish Setups</div>` +
+          renderSetupCards(bear) +
+          (eq.length ? `<div class="section-title">Equity Setups</div>` + renderSetupCards(eq) : "");
       } else if (activeTab === "BULLISH") {
         area.innerHTML = renderSetupCards(bull);
       } else if (activeTab === "BEARISH") {
