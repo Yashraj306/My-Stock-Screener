@@ -1,7 +1,29 @@
 {
-  "updated_at_ist": "2026-12-04 22:42:33 IST",
+  "updated_at_ist": "2026-12-06 16:16:10 IST",
   "latest_file": "data/latest.json",
   "snapshots": [
+    {
+      "id": "2026-12-06_BTST",
+      "file": "data/history/2026-12-06_BTST.json",
+      "date": "2026-12-06",
+      "mode": "BTST",
+      "generated_at_ist": "2026-12-06 16:16:10 IST",
+      "ideas_count": 44,
+      "breadth_tone": "MIXED",
+      "nifty_spot": "25,698.90",
+      "nifty_chg": "+0.00%"
+    },
+    {
+      "id": "2026-12-06",
+      "file": "data/history/2026-12-06.json",
+      "date": "2026-12-06",
+      "mode": "BTST",
+      "generated_at_ist": "2026-12-06 16:16:10 IST",
+      "ideas_count": 44,
+      "breadth_tone": "MIXED",
+      "nifty_spot": "25,698.90",
+      "nifty_chg": "+0.00%"
+    },
     {
       "id": "2026-12-04_BTST",
       "file": "data/history/2026-12-04_BTST.json",
