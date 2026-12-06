@@ -466,7 +466,13 @@
       const idx = currentData.index_trades || [];
 
       if (activeTab === "ALL_SETUPS") {
-        area.innerHTML = renderSetupCards([...bull, ...bear, ...eq]);
+        const balanced = [];
+        const maxLen = Math.max(bull.length, bear.length);
+        for (let i = 0; i < maxLen; i++) {
+          if (i < bull.length) balanced.push(bull[i]);
+          if (i < bear.length) balanced.push(bear[i]);
+        }
+        area.innerHTML = renderSetupCards([...balanced, ...eq]);
       } else if (activeTab === "BULLISH") {
         area.innerHTML = renderSetupCards(bull);
       } else if (activeTab === "BEARISH") {
