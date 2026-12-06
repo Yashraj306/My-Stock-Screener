@@ -132,8 +132,18 @@
 
     .grid-cards {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
-      gap: 12px;
+      grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
+      gap: 10px;
+    }
+
+    @media (max-width: 520px) {
+      .grid-cards {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+      .card {
+        padding: 11px;
+      }
     }
 
     .card {
@@ -466,7 +476,13 @@
       const idx = currentData.index_trades || [];
 
       if (activeTab === "ALL_SETUPS") {
-        area.innerHTML = renderSetupCards([...bull, ...bear, ...eq]);
+        const mixed = [];
+        const maxLen = Math.max(bull.length, bear.length);
+        for (let i = 0; i < maxLen; i++) {
+          if (i < bull.length) mixed.push(bull[i]);
+          if (i < bear.length) mixed.push(bear[i]);
+        }
+        area.innerHTML = renderSetupCards([...mixed, ...eq]);
       } else if (activeTab === "BULLISH") {
         area.innerHTML = renderSetupCards(bull);
       } else if (activeTab === "BEARISH") {
