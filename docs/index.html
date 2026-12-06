@@ -18,10 +18,15 @@
       --warn: #f59e0b;
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
 
-    body {
+    html, body {
       margin: 0;
+      padding: 0;
+      width: 100%;
+      overflow-x: hidden;
       font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
@@ -29,6 +34,7 @@
     }
 
     .container {
+      width: 100%;
       max-width: 1380px;
       margin: 0 auto;
       padding: 16px;
@@ -45,6 +51,11 @@
       border-radius: 10px;
       padding: 14px 16px;
       margin-bottom: 14px;
+    }
+
+    .title-wrap {
+      min-width: 0;
+      flex: 1 1 260px;
     }
 
     .title-wrap h1 {
@@ -65,6 +76,7 @@
       flex-wrap: wrap;
       gap: 8px;
       align-items: center;
+      min-width: 0;
     }
 
     select, input, button {
@@ -74,6 +86,7 @@
       border-radius: 6px;
       padding: 7px 10px;
       font-size: 12px;
+      min-width: 0;
     }
 
     button {
@@ -89,12 +102,13 @@
 
     .kpis {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
       gap: 10px;
       margin-bottom: 14px;
     }
 
     .kpi {
+      min-width: 0;
       background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 8px;
@@ -130,20 +144,27 @@
       margin-bottom: 14px;
     }
 
+    .section-block {
+      width: 100%;
+      margin-bottom: 18px;
+    }
+
     .section-title {
       font-size: 14px;
       font-weight: 700;
-      margin: 14px 0 8px;
+      margin: 0 0 10px;
       color: var(--text);
     }
 
     .grid-cards {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(285px, 1fr));
       gap: 12px;
+      width: 100%;
     }
 
     .card {
+      min-width: 0;
       width: 100%;
       background: var(--panel);
       border: 1px solid var(--border);
@@ -153,10 +174,20 @@
 
     .card-head {
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
       margin-bottom: 8px;
+      min-width: 0;
+    }
+
+    .card-title-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
     }
 
     .sym {
@@ -195,8 +226,8 @@
 
     .levels {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
       background: var(--panel-2);
       border-radius: 7px;
       padding: 8px;
@@ -204,11 +235,20 @@
       font-size: 12px;
     }
 
+    .levels > div {
+      min-width: 0;
+    }
+
     .levels span {
       display: block;
       font-size: 10px;
       color: var(--muted);
       white-space: nowrap;
+    }
+
+    .levels strong {
+      display: block;
+      font-weight: 600;
     }
 
     .meta-badges {
@@ -234,13 +274,17 @@
       color: var(--muted);
     }
 
-    table {
+    .table-wrap {
       width: 100%;
-      border-collapse: collapse;
+      overflow-x: auto;
       background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 8px;
-      overflow: hidden;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
       font-size: 12px;
     }
 
@@ -248,6 +292,7 @@
       padding: 8px 10px;
       border-bottom: 1px solid var(--border);
       text-align: left;
+      white-space: nowrap;
     }
 
     th {
@@ -352,14 +397,17 @@
       `).join("");
     }
 
-    function renderSetupCards(items) {
+    function filterItemsByQuery(items) {
       const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
-      const filtered = (items || []).filter(it => {
+      return (items || []).filter(it => {
         if (!q) return true;
         return String(it.symbol || "").toLowerCase().includes(q) ||
                String(it.sector || "").toLowerCase().includes(q);
       });
+    }
 
+    function renderSetupCards(items) {
+      const filtered = filterItemsByQuery(items);
       if (!filtered.length) {
         return `<div class="card">No matching setups found for current filter.</div>`;
       }
@@ -371,7 +419,7 @@
         return `
           <div class="card">
             <div class="card-head">
-              <div>
+              <div class="card-title-group">
                 <span class="sym">${it.symbol || "—"}</span>
                 <span class="sec-tag">${it.sector || "OTHER"}</span>
               </div>
@@ -392,6 +440,17 @@
       }).join("") + `</div>`;
     }
 
+    function renderSection(title, items) {
+      const filtered = filterItemsByQuery(items);
+      if (!filtered.length) return "";
+      return `
+        <div class="section-block">
+          <div class="section-title">${title}</div>
+          ${renderSetupCards(filtered)}
+        </div>
+      `;
+    }
+
     function renderRankedTable(rows) {
       const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
       const filtered = (rows || []).filter(r => {
@@ -402,68 +461,72 @@
       });
 
       return `
-        <table>
-          <thead>
-            <tr>
-              <th>Rank</th>
-              <th>Symbol</th>
-              <th>Sector</th>
-              <th>Side</th>
-              <th>Prob %</th>
-              <th>R:R</th>
-              <th>Regime</th>
-              <th>Entry</th>
-              <th>SL</th>
-              <th>T1</th>
-              <th>OI Target</th>
-            </tr>
-          </thead>
-          <tbody>
-            ${filtered.map(r => `
+        <div class="table-wrap">
+          <table>
+            <thead>
               <tr>
-                <td>#${r.rank}</td>
-                <td><strong>${r.symbol}</strong></td>
-                <td>${r.sector || "—"}</td>
-                <td>${r.side || "—"}</td>
-                <td>${fmtNum(r.move_probability_pct, 1)}%</td>
-                <td>${r.rr_ratio !== undefined ? fmtNum(r.rr_ratio, 2) + "R" : "—"}</td>
-                <td>${r.market_regime || "—"}</td>
-                <td>${fmtNum(r.entry)}</td>
-                <td>${fmtNum(r.stop_loss)}</td>
-                <td>${fmtNum(r.pa_target_1)}</td>
-                <td>${fmtNum(r.oi_target)}</td>
+                <th>Rank</th>
+                <th>Symbol</th>
+                <th>Sector</th>
+                <th>Side</th>
+                <th>Prob %</th>
+                <th>R:R</th>
+                <th>Regime</th>
+                <th>Entry</th>
+                <th>SL</th>
+                <th>T1</th>
+                <th>OI Target</th>
               </tr>
-            `).join("")}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              ${filtered.map(r => `
+                <tr>
+                  <td>#${r.rank}</td>
+                  <td><strong>${r.symbol}</strong></td>
+                  <td>${r.sector || "—"}</td>
+                  <td>${r.side || "—"}</td>
+                  <td>${fmtNum(r.move_probability_pct, 1)}%</td>
+                  <td>${r.rr_ratio !== undefined ? fmtNum(r.rr_ratio, 2) + "R" : "—"}</td>
+                  <td>${r.market_regime || "—"}</td>
+                  <td>${fmtNum(r.entry)}</td>
+                  <td>${fmtNum(r.stop_loss)}</td>
+                  <td>${fmtNum(r.pa_target_1)}</td>
+                  <td>${fmtNum(r.oi_target)}</td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
       `;
     }
 
     function renderSectorsTable(sectors) {
       const list = sectors || [];
       return `
-        <table>
-          <thead>
-            <tr>
-              <th>Sector</th>
-              <th>Avg Move</th>
-              <th>Stocks Count</th>
-            </tr>
-          </thead>
-          <tbody>
-            ${list.map(s => {
-              const raw = Number(s.raw_avg || 0);
-              const cls = raw > 0 ? "pos" : (raw < 0 ? "neg" : "");
-              return `
-                <tr>
-                  <td><strong>${s.name}</strong></td>
-                  <td class="${cls}">${s.avg_move || fmtNum(raw, 2) + "%"}</td>
-                  <td>${s.count || 0}</td>
-                </tr>
-              `;
-            }).join("")}
-          </tbody>
-        </table>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Sector</th>
+                <th>Avg Move</th>
+                <th>Stocks Count</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${list.map(s => {
+                const raw = Number(s.raw_avg || 0);
+                const cls = raw > 0 ? "pos" : (raw < 0 ? "neg" : "");
+                return `
+                  <tr>
+                    <td><strong>${s.name}</strong></td>
+                    <td class="${cls}">${s.avg_move || fmtNum(raw, 2) + "%"}</td>
+                    <td>${s.count || 0}</td>
+                  </tr>
+                `;
+              }).join("")}
+            </tbody>
+          </table>
+        </div>
       `;
     }
 
@@ -477,12 +540,11 @@
       const idx = currentData.index_trades || [];
 
       if (activeTab === "ALL_SETUPS") {
-        area.innerHTML =
-          `<div class="section-title">Bullish Setups</div>` +
-          renderSetupCards(bull) +
-          `<div class="section-title">Bearish Setups</div>` +
-          renderSetupCards(bear) +
-          (eq.length ? `<div class="section-title">Equity Setups</div>` + renderSetupCards(eq) : "");
+        const html =
+          renderSection("Bullish Setups", bull) +
+          renderSection("Bearish Setups", bear) +
+          renderSection("Equity Setups", eq);
+        area.innerHTML = html || `<div class="card">No matching setups found for current filter.</div>`;
       } else if (activeTab === "BULLISH") {
         area.innerHTML = renderSetupCards(bull);
       } else if (activeTab === "BEARISH") {
