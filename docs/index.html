@@ -1,11 +1,13 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#080d18">
-  <meta name="description" content="NSE/BSE and F&O quantitative market screener dashboard">
-  <title>Quant Screener Terminal</title>
+  <meta name="description" content="Professional NSE/BSE and F&O Quantitative Screener Dashboard">
+  <title>Quant Screener V2.0 | Market Intelligence</title>
+
   <style>
     :root {
       color-scheme: dark;
@@ -25,418 +27,1646 @@
     }
 
     * { box-sizing: border-box; }
-    html { min-width: 320px; scroll-behavior: smooth; }
+
+    html {
+      min-width: 320px;
+      scroll-behavior: smooth;
+    }
+
     body {
       margin: 0;
       background:
-        radial-gradient(ellipse at 15% 0%, rgba(37,99,235,.10), transparent 35%),
+        radial-gradient(ellipse at 15% 0%, rgba(37,99,235,.12), transparent 35%),
+        radial-gradient(ellipse at 90% 10%, rgba(14,165,233,.06), transparent 30%),
         var(--bg);
       color: var(--text);
-      font: 14px/1.5 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font: 14px/1.5 Inter, ui-sans-serif, system-ui,
+        -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
+
     button, input, select { font: inherit; }
     button { cursor: pointer; }
-    .app { width: min(1440px, 100%); margin: 0 auto; padding: 22px; }
-    .topbar {
-      display: flex; align-items: center; justify-content: space-between; gap: 18px;
-      padding: 18px 20px; margin-bottom: 16px;
-      background: rgba(16,24,39,.94); border: 1px solid var(--line);
-      border-radius: var(--radius); box-shadow: var(--shadow);
+
+    .app {
+      width: min(1480px, 100%);
+      margin: 0 auto;
+      padding: 22px;
     }
+
+    /* HEADER */
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 19px 21px;
+      margin-bottom: 16px;
+      background: rgba(16,24,39,.96);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
     .brand { min-width: 0; }
-    .eyebrow { color: var(--accent); font-size: 10px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
-    h1 { margin: 4px 0 2px; font-size: clamp(18px, 2.5vw, 24px); line-height: 1.2; letter-spacing: -.03em; }
-    .subtitle { color: var(--muted); font-size: 12px; overflow-wrap: anywhere; }
-    .toolbar { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 8px; }
+
+    .eyebrow {
+      color: var(--accent);
+      font-size: 10px;
+      font-weight: 850;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 5px 0 3px;
+      font-size: clamp(19px, 2.5vw, 25px);
+      line-height: 1.2;
+      letter-spacing: -.035em;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 11px;
+      overflow-wrap: anywhere;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 8px;
+    }
+
     .control {
-      min-height: 38px; padding: 8px 11px; color: var(--text);
-      background: var(--surface-2); border: 1px solid var(--line); border-radius: 9px;
+      min-height: 39px;
+      padding: 8px 11px;
+      color: var(--text);
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 9px;
       outline: none;
     }
-    .control:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-    .search { width: min(230px, 45vw); }
-    .btn { border: 1px solid var(--line); border-radius: 9px; padding: 9px 13px; color: var(--text); background: var(--surface-2); font-weight: 700; }
-    .btn:hover { border-color: var(--accent); }
-    .btn.primary { color: #041522; background: var(--accent); border-color: var(--accent); }
-    .kpis { display: grid; grid-template-columns: repeat(6, minmax(0,1fr)); gap: 10px; margin-bottom: 16px; }
-    .kpi {
-      min-width: 0; padding: 13px 14px; background: var(--surface);
-      border: 1px solid var(--line); border-radius: 12px;
+
+    .control:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
     }
-    .kpi-label { color: var(--muted); font-size: 10px; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; }
-    .kpi-value { margin-top: 5px; font-size: 17px; font-weight: 800; overflow-wrap: anywhere; }
-    .kpi-sub { margin-top: 2px; color: var(--muted); font-size: 11px; overflow-wrap: anywhere; }
+
+    .search { width: 220px; }
+
+    .btn {
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 9px 13px;
+      color: var(--text);
+      background: var(--surface-2);
+      font-weight: 750;
+      transition: .2s;
+    }
+
+    .btn:hover { border-color: var(--accent); }
+
+    .btn.primary {
+      color: #041522;
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .btn:disabled {
+      opacity: .55;
+      cursor: wait;
+    }
+
+    /* MARKET STATUS */
+
+    .status-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 13px;
+      padding: 10px 13px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+    }
+
+    .status-left {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      display: inline-block;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 10px rgba(32,201,151,.5);
+    }
+
+    .status-text {
+      font-size: 11px;
+      font-weight: 750;
+    }
+
+    .status-muted {
+      color: var(--muted);
+      font-size: 10px;
+    }
+
+    /* KPI GRID */
+
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0,1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .kpi {
+      min-width: 0;
+      padding: 14px;
+      background: linear-gradient(145deg, #121e31, #101827);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      transition: border-color .2s, transform .2s;
+    }
+
+    .kpi:hover {
+      border-color: #3b587b;
+      transform: translateY(-2px);
+    }
+
+    .kpi-label {
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 850;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+    }
+
+    .kpi-value {
+      margin-top: 6px;
+      font-size: 18px;
+      font-weight: 850;
+      overflow-wrap: anywhere;
+    }
+
+    .kpi-sub {
+      margin-top: 3px;
+      color: var(--muted);
+      font-size: 10px;
+      overflow-wrap: anywhere;
+    }
+
+    .positive { color: var(--green) !important; }
+    .negative { color: var(--red) !important; }
+
+    /* SIGNAL SUMMARY */
+
+    .signal-summary {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0,1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .summary-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 11px;
+    }
+
+    .summary-label {
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .summary-number {
+      font-size: 21px;
+      font-weight: 850;
+    }
+
+    /* TABS */
+
     .tabs {
-      display: flex; gap: 7px; padding: 7px; margin-bottom: 16px;
-      overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+      display: flex;
+      gap: 7px;
+      padding: 7px;
+      margin-bottom: 13px;
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
       scrollbar-width: thin;
     }
-    .tab {
-      flex: 0 0 auto; border: 1px solid transparent; border-radius: 8px;
-      padding: 9px 12px; color: var(--muted); background: transparent; font-size: 12px; font-weight: 750;
-    }
-    .tab:hover { color: var(--text); background: var(--surface-2); }
-    .tab.active { color: #061521; background: var(--accent); }
-    .section { margin: 0 0 20px; }
-    .section-heading {
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      margin: 0 0 10px; padding: 0 2px;
-    }
-    .section-heading h2 { margin: 0; font-size: 14px; letter-spacing: .01em; }
-    .count { color: var(--muted); background: var(--surface-2); border: 1px solid var(--line); border-radius: 999px; padding: 3px 9px; font-size: 10px; font-weight: 800; }
-    /* CSS Grid prevents flex-shrink/narrow-card nesting on small screens. */
-    .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 285px), 1fr)); gap: 12px; align-items: stretch; }
-    .setup-card {
-      min-width: 0; padding: 14px; background: linear-gradient(155deg, #121d30, #0f1726);
-      border: 1px solid var(--line); border-radius: 13px; transition: border-color .18s, transform .18s;
-    }
-    .setup-card:hover { border-color: #3b587b; transform: translateY(-1px); }
-    .card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
-    .symbol-wrap { min-width: 0; }
-    .symbol { display: inline-block; font-size: 14px; font-weight: 850; letter-spacing: .02em; overflow-wrap: anywhere; }
-    .sector { display: inline-block; margin: 2px 0 0 5px; padding: 2px 6px; color: var(--muted); background: var(--surface-2); border: 1px solid var(--line); border-radius: 5px; font-size: 10px; }
-    .signal {
-      flex: 0 0 auto; max-width: 48%; padding: 4px 8px; border-radius: 999px;
-      font-size: 10px; font-weight: 850; text-align: center; overflow-wrap: anywhere;
-    }
-    .bull { color: var(--green); background: rgba(32,201,151,.12); border: 1px solid rgba(32,201,151,.25); }
-    .bear { color: var(--red); background: rgba(255,102,117,.12); border: 1px solid rgba(255,102,117,.25); }
-    .levels { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px 8px; padding: 11px; background: var(--surface-2); border: 1px solid rgba(255,255,255,.025); border-radius: 9px; }
-    .level { min-width: 0; }
-    .level-label { display: block; margin-bottom: 2px; color: var(--muted); font-size: 10px; }
-    .level-value { display: block; font-size: 12px; font-weight: 750; overflow-wrap: anywhere; }
-    .badges { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 9px; }
-    .badge { padding: 3px 7px; color: #cbd6e7; background: #202d42; border: 1px solid #2b3b55; border-radius: 5px; font-size: 10px; overflow-wrap: anywhere; }
-    .why { margin-top: 9px; color: var(--muted); font-size: 11px; line-height: 1.55; overflow-wrap: anywhere; }
-    .table-wrap { width: 100%; overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
-    table { width: 100%; min-width: 820px; border-collapse: collapse; font-size: 12px; }
-    th, td { padding: 11px 12px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
-    th { color: var(--muted); background: var(--surface-2); font-size: 10px; letter-spacing: .06em; text-transform: uppercase; }
-    tbody tr:last-child td { border-bottom: 0; }
-    tbody tr:hover { background: rgba(66,189,245,.045); }
-    .positive { color: var(--green); } .negative { color: var(--red); }
-    .state {
-      padding: 24px; color: var(--muted); background: var(--surface);
-      border: 1px dashed var(--line); border-radius: 12px; text-align: center;
-    }
-    .state strong { display: block; margin-bottom: 5px; color: var(--text); font-size: 14px; }
-    .footer { margin: 22px 0 4px; padding: 13px 15px; color: var(--muted); background: var(--surface); border: 1px solid var(--line); border-radius: 10px; font-size: 11px; }
-    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
 
-    @media (max-width: 1050px) { .kpis { grid-template-columns: repeat(3, minmax(0,1fr)); } }
-    @media (max-width: 700px) {
-      .app { padding: 12px; }
-      .topbar { align-items: stretch; flex-direction: column; padding: 15px; }
-      .toolbar { display: grid; grid-template-columns: 1fr 1fr; justify-content: stretch; }
-      .toolbar .search { grid-column: 1 / -1; width: 100%; }
-      .toolbar select { min-width: 0; width: 100%; }
-      .toolbar .btn { width: 100%; }
-      .kpis { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; }
+    .tab {
+      flex: 0 0 auto;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 9px 13px;
+      color: var(--muted);
+      background: transparent;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .tab:hover {
+      color: var(--text);
+      background: var(--surface-2);
+    }
+
+    .tab.active {
+      color: #061521;
+      background: var(--accent);
+    }
+
+    /* FILTER BAR */
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 9px;
+      padding: 11px;
+      margin-bottom: 17px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 11px;
+    }
+
+    .filter-label {
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 850;
+      text-transform: uppercase;
+    }
+
+    .filter-bar select {
+      min-width: 140px;
+    }
+
+    .filter-result {
+      margin-left: auto;
+      color: var(--muted);
+      font-size: 10px;
+    }
+
+    /* SECTIONS */
+
+    .section { margin-bottom: 23px; }
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 11px;
+    }
+
+    .section-heading h2 {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 850;
+    }
+
+    .count {
+      color: var(--muted);
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    /* CARDS */
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap: 13px;
+      align-items: stretch;
+    }
+
+    .setup-card {
+      min-width: 0;
+      padding: 15px;
+      background: linear-gradient(150deg, #142138, #101827);
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      transition: border-color .18s, transform .18s;
+    }
+
+    .setup-card:hover {
+      border-color: #3b6388;
+      transform: translateY(-2px);
+    }
+
+    .card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 9px;
+      margin-bottom: 12px;
+    }
+
+    .symbol-wrap { min-width: 0; }
+
+    .symbol {
+      display: inline-block;
+      font-size: 15px;
+      font-weight: 900;
+      letter-spacing: .025em;
+      overflow-wrap: anywhere;
+    }
+
+    .sector {
+      display: inline-block;
+      margin: 2px 0 0 5px;
+      padding: 2px 7px;
+      color: var(--muted);
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      font-size: 9px;
+    }
+
+    .signal {
+      flex: 0 0 auto;
+      max-width: 50%;
+      padding: 5px 9px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 900;
+      text-align: center;
+      overflow-wrap: anywhere;
+    }
+
+    .bull {
+      color: var(--green);
+      background: rgba(32,201,151,.12);
+      border: 1px solid rgba(32,201,151,.3);
+    }
+
+    .bear {
+      color: var(--red);
+      background: rgba(255,102,117,.12);
+      border: 1px solid rgba(255,102,117,.3);
+    }
+
+    .levels {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0,1fr));
+      gap: 12px 9px;
+      padding: 12px;
+      background: var(--surface-2);
+      border-radius: 9px;
+    }
+
+    .level { min-width: 0; }
+
+    .level-label {
+      display: block;
+      margin-bottom: 3px;
+      color: var(--muted);
+      font-size: 10px;
+    }
+
+    .level-value {
+      display: block;
+      font-size: 12px;
+      font-weight: 800;
+      overflow-wrap: anywhere;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .badge {
+      padding: 4px 7px;
+      color: #cbd6e7;
+      background: #202d42;
+      border: 1px solid #2b3b55;
+      border-radius: 5px;
+      font-size: 10px;
+      overflow-wrap: anywhere;
+    }
+
+    .why {
+      margin: 10px 0 0;
+      padding-top: 9px;
+      border-top: 1px solid rgba(255,255,255,.06);
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.6;
+      overflow-wrap: anywhere;
+    }
+
+    /* TABLE */
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+
+    table {
+      width: 100%;
+      min-width: 850px;
+      border-collapse: collapse;
+      font-size: 11px;
+    }
+
+    th, td {
+      padding: 12px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      white-space: nowrap;
+    }
+
+    th {
+      color: var(--muted);
+      background: var(--surface-2);
+      font-size: 10px;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+
+    tbody tr:last-child td { border-bottom: 0; }
+
+    tbody tr:hover {
+      background: rgba(66,189,245,.045);
+    }
+
+    /* STATES */
+
+    .state {
+      padding: 28px 18px;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px dashed var(--line);
+      border-radius: 12px;
+      text-align: center;
+    }
+
+    .state strong {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--text);
+      font-size: 14px;
+    }
+
+    .state p { font-size: 11px; }
+
+    .error-text { color: var(--red); }
+
+    /* FOOTER */
+
+    .footer {
+      margin: 22px 0 4px;
+      padding: 14px 16px;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      font-size: 10px;
+      line-height: 1.7;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0,0,0,0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 1100px) {
+      .kpis { grid-template-columns: repeat(3, minmax(0,1fr)); }
+    }
+
+    @media (max-width: 800px) {
+      .cards-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .signal-summary { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    }
+
+    @media (max-width: 650px) {
+      .app { padding: 11px; }
+
+      .topbar {
+        align-items: stretch;
+        flex-direction: column;
+        padding: 15px;
+      }
+
+      .toolbar {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        justify-content: stretch;
+      }
+
+      .toolbar .search {
+        grid-column: 1 / -1;
+        width: 100%;
+      }
+
+      .toolbar select,
+      .toolbar .btn {
+        width: 100%;
+        min-width: 0;
+      }
+
+      .kpis {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+        gap: 8px;
+      }
+
       .kpi { padding: 11px; }
       .kpi-value { font-size: 15px; }
+
       .cards-grid { grid-template-columns: minmax(0,1fr); }
+
       .setup-card { padding: 12px; }
-      .tabs { margin-right: -2px; }
+
+      .filter-bar { gap: 7px; }
+
+      .filter-bar select {
+        flex: 1 1 130px;
+        min-width: 0;
+      }
+
+      .filter-result {
+        flex-basis: 100%;
+        margin-left: 0;
+      }
     }
-    @media (min-width: 701px) and (max-width: 900px) {
-      .cards-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
-    }
+
     @media (max-width: 360px) {
-      .levels { gap: 8px 5px; padding: 9px; }
+      .levels { gap: 9px 5px; padding: 9px; }
       .level-value { font-size: 11px; }
       .signal { font-size: 9px; padding: 4px 6px; }
+      .summary-box { padding: 10px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
     }
   </style>
 </head>
+
 <body>
-  <main class="app">
-    <header class="topbar">
-      <div class="brand">
-        <div class="eyebrow">Quantitative Research · Market Intelligence</div>
-        <h1 id="dashTitle">NSE/BSE &amp; F&amp;O Quant Screener</h1>
-        <div class="subtitle" id="dashMeta">Loading latest market snapshot…</div>
+<main class="app">
+
+  <!-- HEADER -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="eyebrow">Quantitative Research · Market Intelligence</div>
+      <h1 id="dashTitle">NSE/BSE &amp; F&amp;O Quant Screener</h1>
+      <div class="subtitle" id="dashMeta">
+        Loading latest market snapshot…
       </div>
-      <div class="toolbar">
-        <label class="sr-only" for="snapshotSelect">Choose snapshot</label>
-        <select class="control" id="snapshotSelect" title="Choose historical snapshot">
-          <option value="data/latest.json">Latest Run</option>
-        </select>
-        <label class="sr-only" for="searchInput">Search symbols or sectors</label>
-        <input class="control search" id="searchInput" type="search" placeholder="Search symbol or sector…">
-        <button class="btn primary" id="refreshBtn" type="button">↻ Reload</button>
+    </div>
+
+    <div class="toolbar">
+      <label class="sr-only" for="snapshotSelect">Choose snapshot</label>
+      <select class="control" id="snapshotSelect">
+        <option value="data/latest.json">Latest Run</option>
+      </select>
+
+      <label class="sr-only" for="searchInput">Search stocks</label>
+      <input
+        class="control search"
+        id="searchInput"
+        type="search"
+        placeholder="⌕ Search symbol or sector…"
+      >
+
+      <button class="btn primary" id="refreshBtn" type="button">
+        ↻ Reload
+      </button>
+    </div>
+  </header>
+
+  <!-- STATUS -->
+  <div class="status-row">
+    <div class="status-left">
+      <span class="status-dot" id="statusDot"></span>
+      <span class="status-text" id="statusText">Connecting to data source</span>
+      <span class="status-muted" id="statusDetail">Please wait…</span>
+    </div>
+    <span class="status-muted" id="lastUpdated">Last update: —</span>
+  </div>
+
+  <!-- MARKET KPIS -->
+  <section class="kpis" id="kpiGrid" aria-label="Market overview"></section>
+
+  <!-- SIGNAL SUMMARY -->
+  <section class="signal-summary" id="signalSummary"></section>
+
+  <!-- TABS -->
+  <nav class="tabs" id="tabBar" aria-label="Dashboard sections">
+    <button class="tab active" data-tab="ALL_SETUPS" type="button">All Setups</button>
+    <button class="tab" data-tab="BULLISH" type="button">Bullish</button>
+    <button class="tab" data-tab="BEARISH" type="button">Bearish</button>
+    <button class="tab" data-tab="EQUITY" type="button">Equity</button>
+    <button class="tab" data-tab="INDEX" type="button">Index Views</button>
+    <button class="tab" data-tab="RANKED" type="button">Ranked Stocks</button>
+    <button class="tab" data-tab="SECTORS" type="button">Sector Strength</button>
+  </nav>
+
+  <!-- FILTERS -->
+  <section class="filter-bar" id="filterBar">
+    <span class="filter-label">Filters</span>
+
+    <label class="sr-only" for="sectorFilter">Filter by sector</label>
+    <select class="control" id="sectorFilter">
+      <option value="">All Sectors</option>
+    </select>
+
+    <label class="sr-only" for="sortFilter">Sort signals</label>
+    <select class="control" id="sortFilter">
+      <option value="default">Default Order</option>
+      <option value="probability">Highest Probability</option>
+      <option value="rr">Highest R:R</option>
+      <option value="symbol">Symbol A–Z</option>
+    </select>
+
+    <button class="btn" id="clearFilters" type="button">Clear Filters</button>
+
+    <span class="filter-result" id="filterResult">—</span>
+  </section>
+
+  <!-- CONTENT -->
+  <section id="contentArea" aria-live="polite">
+    <div class="state">
+      <strong>Loading Screener Data</strong>
+      Please wait while the latest snapshot is fetched.
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <strong>QUANT SCREENER V2.0 · RESEARCH TERMINAL</strong><br>
+    Analytical and educational market dashboard. Probabilities, price levels,
+    rankings and quantitative signals are estimates, not guarantees or
+    personalized investment advice. Verify live prices, liquidity, expiry,
+    lot size, broker margin and risk before any trading decision.
+  </footer>
+
+</main>
+
+<script>
+"use strict";
+
+/* =========================================================
+   STATE
+========================================================= */
+
+const state = {
+  data: null,
+  tab: "ALL_SETUPS",
+  snapshot: "data/latest.json",
+  loading: false
+};
+
+const $ = id => document.getElementById(id);
+
+
+/* =========================================================
+   SAFE HELPERS
+========================================================= */
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, ch => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[ch]);
+}
+
+function valueOf(obj, keys, fallback = null) {
+  for (const key of keys) {
+    if (
+      obj &&
+      obj[key] !== undefined &&
+      obj[key] !== null &&
+      obj[key] !== ""
+    ) {
+      return obj[key];
+    }
+  }
+  return fallback;
+}
+
+function fmt(value, decimals = 2) {
+  if (value === null || value === undefined || value === "") {
+    return "—";
+  }
+
+  const n = Number(value);
+
+  return Number.isFinite(n)
+    ? n.toLocaleString("en-IN", {
+        minimumFractionDigits: decimals,
+        maximumFractionDigits: decimals
+      })
+    : String(value);
+}
+
+function list(value) {
+  return Array.isArray(value) ? value.filter(Boolean) : [];
+}
+
+function safeNumber(value) {
+  const n = Number(value);
+  return Number.isFinite(n) ? n : null;
+}
+
+function changeClass(value) {
+  const n = safeNumber(value);
+  if (n === null) return "";
+  return n > 0 ? "positive" : n < 0 ? "negative" : "";
+}
+
+
+/* =========================================================
+   DATA NORMALIZATION
+   Existing JSON schema is preserved.
+========================================================= */
+
+function getBullish(data) {
+  return list(
+    data.options_bullish ?? data.setups?.bullish
+  ).map(x => ({
+    ...x,
+    side: x.side || "BULLISH"
+  }));
+}
+
+function getBearish(data) {
+  return list(
+    data.options_bearish ?? data.setups?.bearish
+  ).map(x => ({
+    ...x,
+    side: x.side || "BEARISH"
+  }));
+}
+
+function getEquity(data) {
+  const direct = list(data.equity_intraday);
+
+  if (direct.length) return direct;
+
+  const bullish = list(data.intraday_bullish).map(x => ({
+    ...x,
+    side: x.side || "BULLISH"
+  }));
+
+  const bearish = list(data.intraday_bearish).map(x => ({
+    ...x,
+    side: x.side || "BEARISH"
+  }));
+
+  if (bullish.length || bearish.length) {
+    return [...bullish, ...bearish];
+  }
+
+  // Backward compatibility with older report structures.
+  const fallback = list(data.intraday_signals);
+  return fallback;
+}
+
+function getIndexes(data) {
+  return list(data.index_trades);
+}
+
+function getAllSignals(data) {
+  return [
+    ...getBullish(data),
+    ...getBearish(data),
+    ...getEquity(data),
+    ...getIndexes(data)
+  ];
+}
+
+
+/* =========================================================
+   FILTERING AND SORTING
+========================================================= */
+
+function getCurrentItems() {
+  if (!state.data) return [];
+
+  switch (state.tab) {
+    case "BULLISH":
+      return getBullish(state.data);
+
+    case "BEARISH":
+      return getBearish(state.data);
+
+    case "EQUITY":
+      return getEquity(state.data);
+
+    case "INDEX":
+      return getIndexes(state.data);
+
+    default:
+      return getAllSignals(state.data);
+  }
+}
+
+function applyFilters(items) {
+  const query = $("searchInput").value.trim().toLowerCase();
+  const sector = $("sectorFilter").value;
+
+  let result = list(items).filter(item => {
+    const matchesSearch = !query || [
+      item.symbol,
+      item.sector,
+      item.market_regime,
+      item.side,
+      item.alignment_status
+    ].some(value =>
+      String(value ?? "").toLowerCase().includes(query)
+    );
+
+    const matchesSector =
+      !sector || String(item.sector || "OTHER") === sector;
+
+    return matchesSearch && matchesSector;
+  });
+
+  const sort = $("sortFilter").value;
+
+  if (sort === "probability") {
+    result.sort((a, b) =>
+      (safeNumber(b.move_probability_pct) ?? -1) -
+      (safeNumber(a.move_probability_pct) ?? -1)
+    );
+  }
+
+  if (sort === "rr") {
+    result.sort((a, b) =>
+      (safeNumber(b.rr_ratio) ?? -1) -
+      (safeNumber(a.rr_ratio) ?? -1)
+    );
+  }
+
+  if (sort === "symbol") {
+    result.sort((a, b) =>
+      String(a.symbol || "").localeCompare(String(b.symbol || ""))
+    );
+  }
+
+  return result;
+}
+
+function populateSectorFilter(data) {
+  const sectors = new Set();
+
+  getAllSignals(data).forEach(item => {
+    if (item.sector) sectors.add(String(item.sector));
+  });
+
+  list(data.sectors).forEach(item => {
+    if (item.name) sectors.add(String(item.name));
+  });
+
+  const select = $("sectorFilter");
+  const previous = select.value;
+
+  select.innerHTML =
+    '<option value="">All Sectors</option>' +
+    [...sectors].sort().map(sector =>
+      `<option value="${escapeHTML(sector)}">${escapeHTML(sector)}</option>`
+    ).join("");
+
+  if (sectors.has(previous)) select.value = previous;
+}
+
+
+/* =========================================================
+   MARKET KPI
+========================================================= */
+
+function renderKPIs(data) {
+  const s = data.summary || {};
+
+  const kpis = [
+    {
+      label: "Market Tone",
+      value: valueOf(s, ["breadth_tone"], "MIXED"),
+      sub: `Breadth: ${valueOf(s, ["breadth_ratio"], "—")}`
+    },
+    {
+      label: "NIFTY 50",
+      value: fmt(s.nifty_spot),
+      sub: `Change: ${valueOf(s, ["nifty_chg"], "—")}`
+    },
+    {
+      label: "BANK NIFTY",
+      value: fmt(s.bnf_spot),
+      sub: `Change: ${valueOf(s, ["bnf_chg"], "—")}`
+    },
+    {
+      label: "FIN NIFTY",
+      value: fmt(s.fin_spot),
+      sub: `Change: ${valueOf(s, ["fin_chg"], "—")}`
+    },
+    {
+      label: "Analyzed / Ranked",
+      value: `${fmt(s.fo_stocks_analyzed, 0)} / ${fmt(s.total_ranked_stocks, 0)}`,
+      sub: `EMA20: ${fmt(s.above_ema20, 1)}% · EMA50: ${fmt(s.above_ema50, 1)}%`
+    },
+    {
+      label: "Data Source",
+      value: valueOf(s, ["data_source"], "—"),
+      sub: `Total ideas: ${fmt(s.ideas_count, 0)}`
+    }
+  ];
+
+  $("kpiGrid").innerHTML = kpis.map(k => `
+    <article class="kpi">
+      <div class="kpi-label">${escapeHTML(k.label)}</div>
+      <div class="kpi-value">${escapeHTML(k.value)}</div>
+      <div class="kpi-sub">${escapeHTML(k.sub)}</div>
+    </article>
+  `).join("");
+}
+
+
+/* =========================================================
+   SIGNAL SUMMARY
+========================================================= */
+
+function renderSignalSummary(data) {
+  const bull = getBullish(data);
+  const bear = getBearish(data);
+  const equity = getEquity(data);
+  const ranked = list(data.ranked_stocks);
+
+  const cards = [
+    ["Bullish Signals", bull.length, "positive"],
+    ["Bearish Signals", bear.length, "negative"],
+    ["Equity Signals", equity.length, ""],
+    ["Ranked Stocks", ranked.length, ""]
+  ];
+
+  $("signalSummary").innerHTML = cards.map(([label, value, cls]) => `
+    <div class="summary-box">
+      <div class="summary-label">${escapeHTML(label)}</div>
+      <div class="summary-number ${cls}">${value}</div>
+    </div>
+  `).join("");
+}
+
+
+/* =========================================================
+   STATUS
+========================================================= */
+
+function setStatus(type, message, detail = "") {
+  const dot = $("statusDot");
+
+  dot.style.background =
+    type === "error" ? "var(--red)" :
+    type === "loading" ? "var(--amber)" :
+    "var(--green)";
+
+  dot.style.boxShadow =
+    type === "error" ? "0 0 10px rgba(255,102,117,.5)" :
+    type === "loading" ? "0 0 10px rgba(245,189,85,.5)" :
+    "0 0 10px rgba(32,201,151,.5)";
+
+  $("statusText").textContent = message;
+  $("statusDetail").textContent = detail;
+}
+
+
+/* =========================================================
+   STOCK CARD
+========================================================= */
+
+function renderCard(item) {
+  const side = String(item.side || "—").toUpperCase();
+  const isBull = side.includes("BULL");
+
+  const probability =
+    item.move_probability_pct == null
+      ? "—"
+      : `${fmt(item.move_probability_pct, 1)}%`;
+
+  const targets =
+    `${fmt(valueOf(item, ["pa_target_1", "target_1"]))} / ` +
+    `${fmt(valueOf(item, ["pa_target_2", "target_2"]))}`;
+
+  const oi =
+    item.chain_summary?.oi_buildup ||
+    item.oi_buildup ||
+    "";
+
+  const badges = [
+    `Regime: ${valueOf(item, ["market_regime"], "RANGE_BOUND")}`,
+    `R:R: ${item.rr_ratio == null ? "—" : `${fmt(item.rr_ratio)}R`}`,
+    `Flow: ${valueOf(item, ["alignment_status"], "MIXED")}`
+  ];
+
+  if (oi && oi !== "NO_CHAIN") {
+    badges.push(`OI: ${oi}`);
+  }
+
+  const levels = [
+    ["Entry", fmt(item.entry)],
+    ["Stop Loss", fmt(item.stop_loss)],
+    ["PA T1 / T2", targets],
+    ["OI Target", fmt(item.oi_target)],
+    ["Support", fmt(item.immediate_support)],
+    ["Resistance", fmt(item.immediate_resistance)]
+  ];
+
+  return `
+    <article class="setup-card">
+      <div class="card-head">
+        <div class="symbol-wrap">
+          <span class="symbol">${escapeHTML(item.symbol || "—")}</span>
+          <span class="sector">${escapeHTML(item.sector || "OTHER")}</span>
+        </div>
+
+        <span class="signal ${isBull ? "bull" : "bear"}">
+          ${escapeHTML(side)} · ${escapeHTML(probability)}
+        </span>
       </div>
-    </header>
 
-    <section class="kpis" id="kpiGrid" aria-label="Market overview"></section>
+      <div class="levels">
+        ${levels.map(([label, value]) => `
+          <div class="level">
+            <span class="level-label">${escapeHTML(label)}</span>
+            <span class="level-value">${escapeHTML(value)}</span>
+          </div>
+        `).join("")}
+      </div>
 
-    <nav class="tabs" id="tabBar" aria-label="Dashboard sections">
-      <button class="tab active" data-tab="ALL_SETUPS" type="button">All Setups</button>
-      <button class="tab" data-tab="BULLISH" type="button">Bullish</button>
-      <button class="tab" data-tab="BEARISH" type="button">Bearish</button>
-      <button class="tab" data-tab="EQUITY" type="button">Equity</button>
-      <button class="tab" data-tab="INDEX" type="button">Index Views</button>
-      <button class="tab" data-tab="RANKED" type="button">Ranked Stocks</button>
-      <button class="tab" data-tab="SECTORS" type="button">Sector Strength</button>
-    </nav>
+      <div class="badges">
+        ${badges.map(b =>
+          `<span class="badge">${escapeHTML(b)}</span>`
+        ).join("")}
+      </div>
 
-    <section id="contentArea" aria-live="polite">
-      <div class="state"><strong>Loading screener data</strong>Please wait while the latest snapshot is fetched.</div>
+      ${item.why_trade
+        ? `<p class="why">${escapeHTML(item.why_trade)}</p>`
+        : ""}
+    </article>
+  `;
+}
+
+
+/* =========================================================
+   CARD GRID
+========================================================= */
+
+function renderCardGrid(items, title = "") {
+  const filtered = applyFilters(items);
+
+  if (!filtered.length) {
+    return `
+      <div class="state">
+        <strong>No matching setups found</strong>
+        Try another symbol, change the sector filter or clear filters.
+      </div>
+    `;
+  }
+
+  return `
+    ${title ? `
+      <div class="section-heading">
+        <h2>${escapeHTML(title)}</h2>
+        <span class="count">${filtered.length} setups</span>
+      </div>
+    ` : ""}
+
+    <div class="cards-grid">
+      ${filtered.map(renderCard).join("")}
+    </div>
+  `;
+}
+
+
+/* =========================================================
+   SEPARATE SECTIONS
+========================================================= */
+
+function renderSection(title, items) {
+  const filtered = applyFilters(items);
+
+  if (!filtered.length) return "";
+
+  return `
+    <section class="section">
+      <div class="section-heading">
+        <h2>${escapeHTML(title)}</h2>
+        <span class="count">${filtered.length} setups</span>
+      </div>
+
+      <div class="cards-grid">
+        ${filtered.map(renderCard).join("")}
+      </div>
     </section>
+  `;
+}
 
-    <footer class="footer">
-      Research dashboard for analytical and educational use. Probabilities, price levels and quantitative signals are estimates, not guarantees or personalized investment advice. Verify live prices, liquidity, expiry, lot size and risk before any trading decision.
-    </footer>
-  </main>
 
-  <script>
-    "use strict";
+/* =========================================================
+   RANKED TABLE
+========================================================= */
 
-    const state = { data: null, tab: "ALL_SETUPS", snapshot: "data/latest.json" };
-    const $ = (id) => document.getElementById(id);
+function renderRankedTable(rows) {
+  const query = $("searchInput").value.trim().toLowerCase();
+  const sector = $("sectorFilter").value;
 
-    function escapeHTML(value) {
-      return String(value ?? "").replace(/[&<>"']/g, ch => ({
-        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-      })[ch]);
-    }
+  let filtered = list(rows).filter(r => {
+    const searchMatch = !query || [
+      r.symbol,
+      r.sector,
+      r.market_regime,
+      r.side
+    ].some(v =>
+      String(v ?? "").toLowerCase().includes(query)
+    );
 
-    function valueOf(obj, keys, fallback = null) {
-      for (const key of keys) {
-        if (obj && obj[key] !== undefined && obj[key] !== null && obj[key] !== "") return obj[key];
+    const sectorMatch =
+      !sector || String(r.sector || "OTHER") === sector;
+
+    return searchMatch && sectorMatch;
+  });
+
+  if ($("sortFilter").value === "probability") {
+    filtered.sort((a,b) =>
+      (safeNumber(b.move_probability_pct) ?? -1) -
+      (safeNumber(a.move_probability_pct) ?? -1)
+    );
+  } else if ($("sortFilter").value === "rr") {
+    filtered.sort((a,b) =>
+      (safeNumber(b.rr_ratio) ?? -1) -
+      (safeNumber(a.rr_ratio) ?? -1)
+    );
+  } else if ($("sortFilter").value === "symbol") {
+    filtered.sort((a,b) =>
+      String(a.symbol || "").localeCompare(String(b.symbol || ""))
+    );
+  }
+
+  if (!filtered.length) {
+    return `
+      <div class="state">
+        <strong>No ranked stocks found</strong>
+        There are no rows matching the current filters.
+      </div>
+    `;
+  }
+
+  return `
+    <div class="section-heading">
+      <h2>All Ranked Stocks</h2>
+      <span class="count">${filtered.length} stocks</span>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Rank</th>
+            <th>Symbol</th>
+            <th>Sector</th>
+            <th>Side</th>
+            <th>Probability</th>
+            <th>R:R</th>
+            <th>Regime</th>
+            <th>Entry</th>
+            <th>Stop Loss</th>
+            <th>Target 1</th>
+            <th>OI Target</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          ${filtered.map(r => `
+            <tr>
+              <td>#${escapeHTML(r.rank ?? "—")}</td>
+              <td><strong>${escapeHTML(r.symbol || "—")}</strong></td>
+              <td>${escapeHTML(r.sector || "—")}</td>
+              <td>${escapeHTML(r.side || "—")}</td>
+              <td>
+                ${r.move_probability_pct == null
+                  ? "—"
+                  : `${fmt(r.move_probability_pct, 1)}%`}
+              </td>
+              <td>${r.rr_ratio == null ? "—" : `${fmt(r.rr_ratio)}R`}</td>
+              <td>${escapeHTML(r.market_regime || "—")}</td>
+              <td>${fmt(r.entry)}</td>
+              <td>${fmt(r.stop_loss)}</td>
+              <td>${fmt(r.pa_target_1 ?? r.target_1)}</td>
+              <td>${fmt(r.oi_target)}</td>
+            </tr>
+          `).join("")}
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
+
+/* =========================================================
+   SECTOR TABLE
+========================================================= */
+
+function renderSectorsTable(sectors) {
+  const rows = list(sectors);
+
+  if (!rows.length) {
+    return `
+      <div class="state">
+        <strong>Sector data unavailable</strong>
+        The current snapshot does not contain sector-strength rows.
+      </div>
+    `;
+  }
+
+  return `
+    <div class="section-heading">
+      <h2>Sector Strength Monitor</h2>
+      <span class="count">${rows.length} sectors</span>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Sector</th>
+            <th>Average Move</th>
+            <th>Stocks Count</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          ${rows.map(s => {
+            const raw = safeNumber(s.raw_avg) ?? 0;
+            const cls = changeClass(raw);
+
+            return `
+              <tr>
+                <td><strong>${escapeHTML(s.name || "—")}</strong></td>
+                <td class="${cls}">
+                  ${escapeHTML(s.avg_move ?? `${fmt(raw)}%`)}
+                </td>
+                <td>${escapeHTML(s.count ?? 0)}</td>
+              </tr>
+            `;
+          }).join("")}
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
+
+/* =========================================================
+   CONTENT RENDERER
+========================================================= */
+
+function renderContent() {
+  if (!state.data) return;
+
+  const data = state.data;
+
+  const bull = getBullish(data);
+  const bear = getBearish(data);
+  const equity = getEquity(data);
+  const indexes = getIndexes(data);
+
+  let html = "";
+
+  switch (state.tab) {
+    case "ALL_SETUPS":
+      html =
+        renderSection("🟢 Bullish Setups", bull) +
+        renderSection("🔴 Bearish Setups", bear) +
+        renderSection("Equity Intraday Setups", equity);
+
+      if (!html.trim()) {
+        html = `
+          <div class="state">
+            <strong>No setups available</strong>
+            The selected snapshot does not contain matching signals.
+          </div>
+        `;
       }
-      return fallback;
-    }
+      break;
 
-    function fmt(value, decimals = 2) {
-      if (value === null || value === undefined || value === "") return "—";
-      const n = Number(value);
-      return Number.isFinite(n) ? n.toLocaleString("en-IN", {
-        minimumFractionDigits: decimals, maximumFractionDigits: decimals
-      }) : escapeHTML(value);
-    }
+    case "BULLISH":
+      html = renderCardGrid(bull, "Bullish Setups");
+      break;
 
-    function list(value) { return Array.isArray(value) ? value.filter(Boolean) : []; }
+    case "BEARISH":
+      html = renderCardGrid(bear, "Bearish Setups");
+      break;
 
-    function getBullish(data) {
-      return list(data.options_bullish ?? data.setups?.bullish);
-    }
-    function getBearish(data) {
-      return list(data.options_bearish ?? data.setups?.bearish);
-    }
-    function getEquity(data) {
-      const direct = list(data.equity_intraday);
-      if (direct.length) return direct;
-      const bullish = list(data.intraday_bullish).map(x => ({ ...x, side: x.side || "BULLISH" }));
-      const bearish = list(data.intraday_bearish).map(x => ({ ...x, side: x.side || "BEARISH" }));
-      return [...bullish, ...bearish];
-    }
-    function getIndexes(data) { return list(data.index_trades); }
+    case "EQUITY":
+      html = renderCardGrid(equity, "Equity Intraday Setups");
+      break;
 
-    function renderKPIs(data) {
-      const s = data.summary || {};
-      const kpis = [
-        ["Market Tone", valueOf(s, ["breadth_tone"], "MIXED"), valueOf(s, ["breadth_ratio"], "")],
-        ["NIFTY", fmt(s.nifty_spot), valueOf(s, ["nifty_chg"], "")],
-        ["BANK NIFTY", fmt(s.bnf_spot), valueOf(s, ["bnf_chg"], "")],
-        ["FIN NIFTY", fmt(s.fin_spot), valueOf(s, ["fin_chg"], "")],
-        ["Analyzed / Ranked", `${fmt(s.fo_stocks_analyzed, 0)} / ${fmt(s.total_ranked_stocks, 0)}`, `Above EMA20: ${fmt(s.above_ema20, 1)}% · EMA50: ${fmt(s.above_ema50, 1)}%`],
-        ["Data Source", valueOf(s, ["data_source"], "—"), `Total ideas: ${fmt(s.ideas_count, 0)}`]
-      ];
-      $("kpiGrid").innerHTML = kpis.map(([label, value, sub]) => `
-        <article class="kpi">
-          <div class="kpi-label">${escapeHTML(label)}</div>
-          <div class="kpi-value">${escapeHTML(value)}</div>
-          <div class="kpi-sub">${escapeHTML(sub)}</div>
-        </article>`).join("");
-    }
+    case "INDEX":
+      html = renderCardGrid(indexes, "Index Views");
+      break;
 
-    function searchFilter(items) {
-      const query = $("searchInput").value.trim().toLowerCase();
-      if (!query) return items;
-      return items.filter(item =>
-        [item.symbol, item.sector, item.market_regime, item.side]
-          .some(v => String(v ?? "").toLowerCase().includes(query))
+    case "RANKED":
+      html = renderRankedTable(data.ranked_stocks);
+      break;
+
+    case "SECTORS":
+      html = renderSectorsTable(data.sectors);
+      break;
+  }
+
+  $("contentArea").innerHTML = html ||
+    `<div class="state"><strong>No data available</strong>Check the selected snapshot.</div>`;
+
+  updateFilterResult();
+}
+
+
+/* =========================================================
+   FILTER COUNT
+========================================================= */
+
+function updateFilterResult() {
+  if (!state.data) return;
+
+  const items = state.tab === "RANKED"
+    ? list(state.data.ranked_stocks)
+    : getCurrentItems();
+
+  const filtered = state.tab === "RANKED"
+    ? list(state.data.ranked_stocks).filter(item => {
+        const query = $("searchInput").value.trim().toLowerCase();
+        const sector = $("sectorFilter").value;
+
+        return (
+          (!query || [
+            item.symbol,
+            item.sector,
+            item.market_regime,
+            item.side
+          ].some(v => String(v ?? "").toLowerCase().includes(query))) &&
+          (!sector || String(item.sector || "OTHER") === sector)
+        );
+      })
+    : applyFilters(items);
+
+  $("filterResult").textContent =
+    `Showing ${filtered.length} of ${items.length} records`;
+}
+
+
+/* =========================================================
+   MANIFEST
+========================================================= */
+
+async function loadManifest() {
+  const select = $("snapshotSelect");
+
+  try {
+    const response = await fetch(
+      `data/manifest.json?t=${Date.now()}`,
+      { cache: "no-store" }
+    );
+
+    if (!response.ok) return;
+
+    const manifest = await response.json();
+    const snapshots = list(manifest.snapshots);
+
+    select.innerHTML =
+      '<option value="data/latest.json">Latest Run</option>' +
+      snapshots.map(s => {
+        const file = String(s.file || "");
+
+        // Only allow relative JSON snapshot paths.
+        if (
+          !file ||
+          file.startsWith("/") ||
+          file.includes("..") ||
+          !file.endsWith(".json")
+        ) return "";
+
+        const label =
+          `${s.date || "Snapshot"} (${s.mode || "RUN"})`;
+
+        return `
+          <option value="${escapeHTML(file)}">
+            ${escapeHTML(label)}
+          </option>
+        `;
+      }).join("");
+
+    select.value = state.snapshot;
+
+  } catch (error) {
+    console.warn("Snapshot manifest unavailable:", error);
+  }
+}
+
+
+/* =========================================================
+   SNAPSHOT LOADER
+========================================================= */
+
+async function loadSnapshot(path = "data/latest.json") {
+  if (state.loading) return;
+
+  state.loading = true;
+  state.snapshot = path;
+
+  $("contentArea").innerHTML = `
+    <div class="state">
+      <strong>Loading Market Snapshot…</strong>
+      Fetching the latest screener data.
+    </div>
+  `;
+
+  $("refreshBtn").disabled = true;
+  $("refreshBtn").textContent = "Loading…";
+
+  setStatus("loading", "Fetching market data", "Connecting to JSON source");
+
+  try {
+    const response = await fetch(
+      `${path}${path.includes("?") ? "&" : "?"}t=${Date.now()}`,
+      { cache: "no-store" }
+    );
+
+    if (!response.ok) {
+      throw new Error(
+        `Could not load snapshot (HTTP ${response.status})`
       );
     }
 
-    function renderCard(item) {
-      const side = String(item.side || "—").toUpperCase();
-      const isBull = side.includes("BULL");
-      const probability = item.move_probability_pct == null ? "—" : `${fmt(item.move_probability_pct, 1)}%`;
-      const targets = `${fmt(valueOf(item, ["pa_target_1", "target_1"]))} / ${fmt(valueOf(item, ["pa_target_2", "target_2"]))}`;
-      const oi = item.chain_summary?.oi_buildup || item.oi_buildup || "";
-      const badges = [
-        `Regime: ${valueOf(item, ["market_regime"], "RANGE_BOUND")}`,
-        `R:R: ${item.rr_ratio == null ? "—" : `${fmt(item.rr_ratio)}R`}`,
-        `Flow: ${valueOf(item, ["alignment_status"], "MIXED")}`
-      ];
-      if (oi && oi !== "NO_CHAIN") badges.push(`OI: ${oi}`);
+    const data = await response.json();
 
-      const levels = [
-        ["Entry", fmt(item.entry)], ["Stop Loss", fmt(item.stop_loss)], ["PA T1 / T2", targets],
-        ["OI Target", fmt(item.oi_target)], ["Support", fmt(item.immediate_support)],
-        ["Resistance", fmt(item.immediate_resistance)]
-      ];
-
-      return `
-        <article class="setup-card">
-          <div class="card-head">
-            <div class="symbol-wrap">
-              <span class="symbol">${escapeHTML(item.symbol || "—")}</span>
-              <span class="sector">${escapeHTML(item.sector || "OTHER")}</span>
-            </div>
-            <span class="signal ${isBull ? "bull" : "bear"}">${escapeHTML(side)} · ${escapeHTML(probability)}</span>
-          </div>
-          <div class="levels">
-            ${levels.map(([label, value]) => `
-              <div class="level">
-                <span class="level-label">${escapeHTML(label)}</span>
-                <span class="level-value">${escapeHTML(value)}</span>
-              </div>`).join("")}
-          </div>
-          <div class="badges">${badges.map(b => `<span class="badge">${escapeHTML(b)}</span>`).join("")}</div>
-          ${item.why_trade ? `<p class="why">${escapeHTML(item.why_trade)}</p>` : ""}
-        </article>`;
+    if (
+      !data ||
+      typeof data !== "object" ||
+      Array.isArray(data)
+    ) {
+      throw new Error("Invalid JSON data format.");
     }
 
-    function renderCardGrid(items, title = "") {
-      const filtered = searchFilter(items);
-      if (!filtered.length) return `<div class="state"><strong>No matching setups</strong>Try another symbol or clear the search field.</div>`;
-      return `
-        ${title ? `<div class="section-heading"><h2>${escapeHTML(title)}</h2><span class="count">${filtered.length} setups</span></div>` : ""}
-        <div class="cards-grid">${filtered.map(renderCard).join("")}</div>`;
-    }
+    state.data = data;
 
-    function renderSection(title, items) {
-      const filtered = searchFilter(items);
-      if (!filtered.length) return "";
-      return `<section class="section">
-        <div class="section-heading"><h2>${escapeHTML(title)}</h2><span class="count">${filtered.length} setups</span></div>
-        <div class="cards-grid">${filtered.map(renderCard).join("")}</div>
-      </section>`;
-    }
+    $("dashTitle").textContent =
+      data.title || "NSE/BSE & F&O Quant Screener";
 
-    function renderRankedTable(rows) {
-      const query = $("searchInput").value.trim().toLowerCase();
-      const filtered = list(rows).filter(r =>
-        [r.symbol, r.sector, r.market_regime, r.side].some(v => String(v ?? "").toLowerCase().includes(query))
-      );
-      if (!filtered.length) return `<div class="state"><strong>No ranked stocks found</strong>There are no rows matching this search.</div>`;
-      return `<div class="table-wrap"><table>
-        <thead><tr><th>Rank</th><th>Symbol</th><th>Sector</th><th>Side</th><th>Prob.</th><th>R:R</th><th>Regime</th><th>Entry</th><th>Stop Loss</th><th>Target 1</th><th>OI Target</th></tr></thead>
-        <tbody>${filtered.map(r => `<tr>
-          <td>#${escapeHTML(r.rank ?? "—")}</td><td><strong>${escapeHTML(r.symbol || "—")}</strong></td>
-          <td>${escapeHTML(r.sector || "—")}</td><td>${escapeHTML(r.side || "—")}</td>
-          <td>${r.move_probability_pct == null ? "—" : `${fmt(r.move_probability_pct, 1)}%`}</td>
-          <td>${r.rr_ratio == null ? "—" : `${fmt(r.rr_ratio)}R`}</td>
-          <td>${escapeHTML(r.market_regime || "—")}</td><td>${fmt(r.entry)}</td><td>${fmt(r.stop_loss)}</td>
-          <td>${fmt(r.pa_target_1 ?? r.target_1)}</td><td>${fmt(r.oi_target)}</td>
-        </tr>`).join("")}</tbody>
-      </table></div>`;
-    }
+    $("dashMeta").textContent =
+      `Mode: ${data.mode || "—"} · Generated: ` +
+      `${data.generated_at_ist || "—"} · Session: ` +
+      `${data.session_date || "—"}`;
 
-    function renderSectorsTable(sectors) {
-      const rows = list(sectors);
-      if (!rows.length) return `<div class="state"><strong>Sector data unavailable</strong>The current snapshot does not contain sector-strength rows.</div>`;
-      return `<div class="table-wrap"><table>
-        <thead><tr><th>Sector</th><th>Average Move</th><th>Stocks</th></tr></thead>
-        <tbody>${rows.map(s => {
-          const raw = Number(s.raw_avg || 0);
-          const cls = raw > 0 ? "positive" : raw < 0 ? "negative" : "";
-          return `<tr><td><strong>${escapeHTML(s.name || "—")}</strong></td>
-            <td class="${cls}">${escapeHTML(s.avg_move ?? `${fmt(raw)}%`)}</td>
-            <td>${escapeHTML(s.count ?? 0)}</td></tr>`;
-        }).join("")}</tbody>
-      </table></div>`;
-    }
+    $("lastUpdated").textContent =
+      `Last update: ${data.generated_at_ist || "Available snapshot"}`;
 
-    function renderContent() {
-      if (!state.data) return;
-      const data = state.data;
-      const bull = getBullish(data);
-      const bear = getBearish(data);
-      const equity = getEquity(data);
-      const indexes = getIndexes(data);
-      let html = "";
+    renderKPIs(data);
+    renderSignalSummary(data);
+    populateSectorFilter(data);
+    renderContent();
 
-      switch (state.tab) {
-        case "ALL_SETUPS":
-          html = renderSection("Bullish Setups", bull) +
-                 renderSection("Bearish Setups", bear) +
-                 renderSection("Equity Setups", equity) +
-                 ((!searchFilter(bull).length && !searchFilter(bear).length && !searchFilter(equity).length)
-                   ? `<div class="state"><strong>No setups available</strong>The selected snapshot does not contain matching setup data.</div>` : "");
-          break;
-        case "BULLISH": html = renderCardGrid(bull, "Bullish Setups"); break;
-        case "BEARISH": html = renderCardGrid(bear, "Bearish Setups"); break;
-        case "EQUITY": html = renderCardGrid(equity, "Equity Setups"); break;
-        case "INDEX": html = renderCardGrid(indexes, "Index Views"); break;
-        case "RANKED": html = renderRankedTable(data.ranked_stocks); break;
-        case "SECTORS": html = renderSectorsTable(data.sectors); break;
-      }
-      $("contentArea").innerHTML = html || `<div class="state"><strong>No data for this section</strong>Run the screener workflow and check that the latest JSON includes this section.</div>`;
-    }
+    setStatus(
+      "success",
+      "Snapshot loaded successfully",
+      `Source: ${valueOf(data.summary || {}, ["data_source"], "JSON")}`
+    );
 
-    async function loadManifest() {
-      const select = $("snapshotSelect");
-      try {
-        const response = await fetch(`data/manifest.json?t=${Date.now()}`, { cache: "no-store" });
-        if (!response.ok) return;
-        const manifest = await response.json();
-        const snapshots = list(manifest.snapshots);
-        select.innerHTML = `<option value="data/latest.json">Latest Run</option>` +
-          snapshots.map(s => `<option value="${escapeHTML(s.file)}">${escapeHTML(s.date || "Snapshot")} (${escapeHTML(s.mode || "RUN")})</option>`).join("");
-        select.value = state.snapshot;
-      } catch (error) {
-        console.warn("Snapshot manifest unavailable:", error);
-      }
-    }
+  } catch (error) {
+    state.data = null;
 
-    async function loadSnapshot(path = "data/latest.json") {
-      state.snapshot = path;
-      $("contentArea").innerHTML = `<div class="state"><strong>Loading snapshot…</strong>Fetching screener data.</div>`;
-      $("refreshBtn").disabled = true;
-      $("refreshBtn").textContent = "Loading…";
-      try {
-        const response = await fetch(`${path}${path.includes("?") ? "&" : "?"}t=${Date.now()}`, { cache: "no-store" });
-        if (!response.ok) throw new Error(`Could not load ${path} (HTTP ${response.status})`);
-        const data = await response.json();
-        if (!data || typeof data !== "object" || Array.isArray(data)) throw new Error("The JSON file has an invalid format.");
-        state.data = data;
-        $("dashTitle").textContent = data.title || "NSE/BSE & F&O Quant Screener";
-        $("dashMeta").textContent =
-          `Mode: ${data.mode || "—"} · Generated: ${data.generated_at_ist || "—"} · Session: ${data.session_date || "—"}`;
-        renderKPIs(data);
-        renderContent();
-      } catch (error) {
-        state.data = null;
-        $("kpiGrid").innerHTML = "";
-        $("contentArea").innerHTML = `<div class="state">
-          <strong>Unable to load screener data</strong>
-          ${escapeHTML(error.message || "Unknown loading error")}
-          <p>Check that <code>docs/data/latest.json</code> exists in your GitHub repository and that the JSON file is valid.</p>
-          <button class="btn primary" type="button" id="retryBtn">Try again</button>
-        </div>`;
-        $("retryBtn")?.addEventListener("click", () => loadSnapshot(state.snapshot));
-        console.error("Snapshot loading failed:", error);
-      } finally {
-        $("refreshBtn").disabled = false;
-        $("refreshBtn").textContent = "↻ Reload";
-      }
-    }
+    $("kpiGrid").innerHTML = "";
+    $("signalSummary").innerHTML = "";
 
-    $("tabBar").addEventListener("click", event => {
-      const button = event.target.closest("[data-tab]");
-      if (!button) return;
-      state.tab = button.dataset.tab;
-      document.querySelectorAll(".tab").forEach(tab => tab.classList.toggle("active", tab === button));
-      renderContent();
+    $("contentArea").innerHTML = `
+      <div class="state">
+        <strong class="error-text">Unable to load screener data</strong>
+        ${escapeHTML(error.message || "Unknown loading error")}
+
+        <p>
+          Check that docs/data/latest.json exists in your repository
+          and contains valid JSON.
+        </p>
+
+        <button class="btn primary" type="button" id="retryBtn">
+          ↻ Try Again
+        </button>
+      </div>
+    `;
+
+    setStatus("error", "Data loading failed", "Check JSON source");
+
+    $("retryBtn")?.addEventListener("click", () => {
+      loadSnapshot(state.snapshot);
     });
-    $("snapshotSelect").addEventListener("change", event => loadSnapshot(event.target.value));
-    $("searchInput").addEventListener("input", renderContent);
-    $("refreshBtn").addEventListener("click", () => loadSnapshot(state.snapshot));
 
-    loadManifest().then(() => loadSnapshot(state.snapshot));
-  </script>
+    console.error("Snapshot loading failed:", error);
+
+  } finally {
+    state.loading = false;
+    $("refreshBtn").disabled = false;
+    $("refreshBtn").textContent = "↻ Reload";
+  }
+}
+
+
+/* =========================================================
+   EVENT LISTENERS
+========================================================= */
+
+$("tabBar").addEventListener("click", event => {
+  const button = event.target.closest("[data-tab]");
+
+  if (!button) return;
+
+  state.tab = button.dataset.tab;
+
+  document.querySelectorAll(".tab").forEach(tab => {
+    tab.classList.toggle("active", tab === button);
+  });
+
+  renderContent();
+});
+
+$("snapshotSelect").addEventListener("change", event => {
+  loadSnapshot(event.target.value);
+});
+
+$("searchInput").addEventListener("input", renderContent);
+
+$("sectorFilter").addEventListener("change", renderContent);
+
+$("sortFilter").addEventListener("change", renderContent);
+
+$("clearFilters").addEventListener("click", () => {
+  $("searchInput").value = "";
+  $("sectorFilter").value = "";
+  $("sortFilter").value = "default";
+  renderContent();
+});
+
+$("refreshBtn").addEventListener("click", async () => {
+  await loadManifest();
+  loadSnapshot(state.snapshot);
+});
+
+
+/* =========================================================
+   INITIALIZATION
+========================================================= */
+
+async function initializeDashboard() {
+  await loadManifest();
+  await loadSnapshot("data/latest.json");
+}
+
+initializeDashboard();
+
+</script>
 </body>
 </html>
