@@ -205,7 +205,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
-      margin-top: 6px;
+      margin-top: 8px;
     }
 
     .badge {
@@ -466,13 +466,7 @@
       const idx = currentData.index_trades || [];
 
       if (activeTab === "ALL_SETUPS") {
-        const mixed = [];
-        const maxLen = Math.max(bull.length, bear.length);
-        for (let i = 0; i < maxLen; i++) {
-          if (i < bull.length) mixed.push(bull[i]);
-          if (i < bear.length) mixed.push(bear[i]);
-        }
-        area.innerHTML = renderSetupCards([...mixed, ...eq]);
+        area.innerHTML = renderSetupCards([...bull, ...bear, ...eq]);
       } else if (activeTab === "BULLISH") {
         area.innerHTML = renderSetupCards(bull);
       } else if (activeTab === "BEARISH") {
