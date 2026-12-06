@@ -24,7 +24,7 @@ except Exception:
     streamablehttp_client = None  # type: ignore[assignment]
     _MCP_AVAILABLE = False
 
-from chain import analyze_chain
+from chain import analyze_chain, enrich_chain_summary
 from config import (
     ALLOW_MIS_LEVERAGE,
     CAPITAL,
@@ -106,13 +106,20 @@ _WARNED_YF_COUNT = 0
 _WARNED_MCP_COUNT = 0
 
 
-def _passes_liquidity_and_movement_filter(close: float, atr: float, avg_turnover: float) -> bool:
-    if avg_turnover < MIN_DAILY_TURNOVER_RS:
-        return False
+def _passes_liquidity_and_movement_filter(
+    close: float,
+    atr: float,
+    avg_turnover: float,
+    avg_range_rs: float = 0.0,
+    has_option_chain: bool = False,
+) -> bool:
     if close <= 0 or atr <= 0:
         return False
-    atr_pct = (atr / close) * 100.0
-    return (atr >= 15.0) or (atr_pct >= 1.2)
+    if has_option_chain:
+        return avg_turnover >= (MIN_DAILY_TURNOVER_RS * 0.5)
+    if avg_turnover < MIN_DAILY_TURNOVER_RS:
+        return False
+    return (atr >= 20.0) or (avg_range_rs >= 20.0)
 
 
 def _has_option_chain_support(symbol: str, chain_bundle: dict | None = None) -> bool:
@@ -711,8 +718,6 @@ def load_candles_1y() -> tuple[dict[str, pd.DataFrame], str, dict[str, dict[str,
         parts.append("YFINANCE_1Y")
     source_label = " + ".join(parts) + " (NSE+BSE)"
     return candles, source_label, live_overrides
-
-
 def _compute_intraday_gap_and_orb(
     sym: str,
     q: dict[str, Any],
@@ -905,7 +910,16 @@ def _build_stock_setup(
     close = float(ind["close"])
     atr_val = float(ind.get("atr") or 0.0)
     avg_turnover = float(ind.get("avg_turnover") or 0.0)
-    if not _passes_liquidity_and_movement_filter(close, atr_val, avg_turnover):
+    avg_range_rs = float(ind.get("avg_range_rs") or 0.0)
+    has_oc = _has_option_chain_support(sym, chain_bundle)
+
+    if not _passes_liquidity_and_movement_filter(
+        close=close,
+        atr=atr_val,
+        avg_turnover=avg_turnover,
+        avg_range_rs=avg_range_rs,
+        has_option_chain=has_oc,
+    ):
         return None
 
     vwap = ind.get("vwap")
@@ -914,9 +928,7 @@ def _build_stock_setup(
     rsi = float(ind.get("rsi") or 50.0)
     vol_ratio = float(ind.get("vol_ratio") or 1.0)
     chg_pct = float(ind.get("change_pct") or 0.0)
-    avg_range_rs = float(ind.get("avg_range_rs") or 0.0)
     close_pos_ratio = float(ind.get("close_pos_ratio") or 0.5)
-    has_oc = _has_option_chain_support(sym, chain_bundle)
 
     chain_summary = (chain_bundle or {}).get("summary") or {}
     chain_df = (chain_bundle or {}).get("df")
@@ -1028,6 +1040,38 @@ def _build_stock_setup(
     if int(sizing.get("qty") or 0) <= 0:
         return None
 
+    risk_per_share = abs(close - sl)
+    reward_t1 = abs(pa_t1 - close)
+    rr_ratio = round(reward_t1 / risk_per_share, 2) if risk_per_share > 0 else 0.0
+    sl_pct = round((risk_per_share / close) * 100.0, 2) if close > 0 else 0.0
+
+    atr_pct_val = round((atr_val / close) * 100.0, 2) if close > 0 else 0.0
+    if atr_pct_val >= 4.0:
+        market_regime = "HIGH_VOLATILITY"
+    elif is_bull and close > ema20 and ema20 >= ema50:
+        market_regime = "TREND_UP"
+    elif (not is_bull) and close < ema20 and ema20 <= ema50:
+        market_regime = "TREND_DOWN"
+    else:
+        market_regime = "RANGE_BOUND"
+
+    if is_bull:
+        if sector_chg_pct > 0 and rs_score > 0:
+            alignment_status = "ALIGNED"
+        elif sector_chg_pct < 0 or rs_score < -1.0:
+            alignment_status = "COUNTER_TREND"
+        else:
+            alignment_status = "MIXED"
+    else:
+        if sector_chg_pct < 0 and rs_score < 0:
+            alignment_status = "ALIGNED"
+        elif sector_chg_pct > 0 or rs_score > 1.0:
+            alignment_status = "COUNTER_TREND"
+        else:
+            alignment_status = "MIXED"
+
+    enriched_chain = enrich_chain_summary(chain_summary, price_chg_pct=chg_pct, chain_df=chain_df)
+
     return {
         "symbol": sym,
         "sector": sector,
@@ -1040,9 +1084,13 @@ def _build_stock_setup(
         "spot": round(close, 2),
         "change_pct": round(chg_pct, 2),
         "atr": round(atr_val, 2),
-        "atr_pct": round((atr_val / close) * 100.0, 2) if close > 0 else 0.0,
+        "atr_pct": atr_pct_val,
         "avg_range_rs": round(avg_range_rs, 2),
         "stop_loss": sl,
+        "sl_pct": sl_pct,
+        "rr_ratio": rr_ratio,
+        "market_regime": market_regime,
+        "alignment_status": alignment_status,
         "target_1": pa_t1,
         "target_2": pa_t2,
         "pa_target_1": pa_t1,
@@ -1051,7 +1099,7 @@ def _build_stock_setup(
         "immediate_support": levels_and_prob["immediate_support"],
         "immediate_resistance": levels_and_prob["immediate_resistance"],
         "move_probability_pct": prob_pct,
-        "chain_summary": chain_summary,
+        "chain_summary": enriched_chain,
         "rsi": round(rsi, 1),
         "vol_ratio": round(vol_ratio, 2),
         "vwap": round(float(vwap), 2) if (vwap is not None and float(vwap) > 0) else None,
@@ -1113,6 +1161,8 @@ def _build_index_trades(
         except Exception as exc:
             logging.debug("Index option chain fetch failed for %s: %s", idx_sym, exc)
 
+        chain_summary = enrich_chain_summary(chain_summary, price_chg_pct=chg_pct, chain_df=chain_df)
+
         levels_and_prob = _compute_support_resistance_and_probability(
             df=df,
             close=spot,
@@ -1155,6 +1205,8 @@ def _build_index_trades(
         oi_t = levels_and_prob["oi_target"]
         prob_pct = levels_and_prob["move_probability_pct"]
         max_loss_lot = leg_1pct.get("max_risk") if leg_1pct.get("available") else plan.get("max_loss_lot")
+        risk_pts = abs(spot - sl)
+        rr_ratio = round(abs(pa_t1 - spot) / risk_pts, 2) if risk_pts > 0 else 0.0
 
         trades.append({
             "symbol": idx_sym,
@@ -1166,6 +1218,7 @@ def _build_index_trades(
             "change_pct": round(chg_pct, 2),
             "atr": round(atr_val, 2),
             "stop_loss": sl,
+            "rr_ratio": rr_ratio,
             "target_1": pa_t1,
             "target_2": pa_t2,
             "pa_target_1": pa_t1,
@@ -1187,7 +1240,7 @@ def _build_index_trades(
             "sparkline_10d": pa_extra["sparkline_10d"],
             "setup_tags": pa_extra["setup_tags"],
             "why_trade": (
-                f"{'Bullish' if is_bull else 'Bearish'} index ({chg_pct:+.2f}%), Prob {prob_pct:.0f}%, "
+                f"{'Bullish' if is_bull else 'Bearish'} index ({chg_pct:+.2f}%), Prob {prob_pct:.0f}%, R:R {rr_ratio:.2f}, "
                 f"Sup {levels_and_prob['immediate_support']} / Res {levels_and_prob['immediate_resistance']}, EMA20 {ema20:.2f}."
             ),
         })
@@ -1481,6 +1534,9 @@ def run_screener():
             "side": st_item.get("side"),
             "score": st_item.get("score"),
             "move_probability_pct": st_item.get("move_probability_pct"),
+            "rr_ratio": st_item.get("rr_ratio"),
+            "market_regime": st_item.get("market_regime"),
+            "alignment_status": st_item.get("alignment_status"),
             "entry": st_item.get("entry"),
             "stop_loss": st_item.get("stop_loss"),
             "pa_target_1": st_item.get("pa_target_1"),
