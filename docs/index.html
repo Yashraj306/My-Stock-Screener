@@ -76,7 +76,6 @@
       flex-wrap: wrap;
       gap: 8px;
       align-items: center;
-      min-width: 0;
     }
 
     select, input, button {
@@ -86,7 +85,6 @@
       border-radius: 6px;
       padding: 7px 10px;
       font-size: 12px;
-      min-width: 0;
     }
 
     button {
@@ -108,7 +106,6 @@
     }
 
     .kpi {
-      min-width: 0;
       background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 8px;
@@ -182,14 +179,14 @@
 
     .grid-cards {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(285px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 12px;
       width: 100%;
     }
 
     .card {
-      min-width: 0;
       width: 100%;
+      max-width: 100%;
       background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 10px;
@@ -203,7 +200,6 @@
       align-items: center;
       gap: 8px;
       margin-bottom: 8px;
-      min-width: 0;
     }
 
     .card-title-group {
@@ -211,7 +207,6 @@
       flex-wrap: wrap;
       align-items: center;
       gap: 6px;
-      min-width: 0;
     }
 
     .sym {
@@ -250,8 +245,8 @@
 
     .levels {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 8px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
       background: var(--panel-2);
       border-radius: 7px;
       padding: 8px;
@@ -259,20 +254,10 @@
       font-size: 12px;
     }
 
-    .levels > div {
-      min-width: 0;
-    }
-
     .levels span {
       display: block;
       font-size: 10px;
       color: var(--muted);
-      white-space: nowrap;
-    }
-
-    .levels strong {
-      display: block;
-      font-weight: 600;
     }
 
     .meta-badges {
@@ -289,7 +274,6 @@
       background: rgba(148, 163, 184, 0.14);
       border: 1px solid rgba(148, 163, 184, 0.25);
       color: var(--text);
-      white-space: nowrap;
     }
 
     .why {
@@ -298,17 +282,13 @@
       color: var(--muted);
     }
 
-    .table-wrap {
-      width: 100%;
-      overflow-x: auto;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-    }
-
     table {
       width: 100%;
       border-collapse: collapse;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
       font-size: 12px;
     }
 
@@ -316,7 +296,6 @@
       padding: 8px 10px;
       border-bottom: 1px solid var(--border);
       text-align: left;
-      white-space: nowrap;
     }
 
     th {
@@ -488,72 +467,68 @@
       });
 
       return `
-        <div class="table-wrap">
-          <table>
-            <thead>
+        <table>
+          <thead>
+            <tr>
+              <th>Rank</th>
+              <th>Symbol</th>
+              <th>Sector</th>
+              <th>Side</th>
+              <th>Prob %</th>
+              <th>R:R</th>
+              <th>Regime</th>
+              <th>Entry</th>
+              <th>SL</th>
+              <th>T1</th>
+              <th>OI Target</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${filtered.map(r => `
               <tr>
-                <th>Rank</th>
-                <th>Symbol</th>
-                <th>Sector</th>
-                <th>Side</th>
-                <th>Prob %</th>
-                <th>R:R</th>
-                <th>Regime</th>
-                <th>Entry</th>
-                <th>SL</th>
-                <th>T1</th>
-                <th>OI Target</th>
+                <td>#${r.rank}</td>
+                <td><strong>${r.symbol}</strong></td>
+                <td>${r.sector || "—"}</td>
+                <td>${r.side || "—"}</td>
+                <td>${fmtNum(r.move_probability_pct, 1)}%</td>
+                <td>${r.rr_ratio !== undefined ? fmtNum(r.rr_ratio, 2) + "R" : "—"}</td>
+                <td>${r.market_regime || "—"}</td>
+                <td>${fmtNum(r.entry)}</td>
+                <td>${fmtNum(r.stop_loss)}</td>
+                <td>${fmtNum(r.pa_target_1)}</td>
+                <td>${fmtNum(r.oi_target)}</td>
               </tr>
-            </thead>
-            <tbody>
-              ${filtered.map(r => `
-                <tr>
-                  <td>#${r.rank}</td>
-                  <td><strong>${r.symbol}</strong></td>
-                  <td>${r.sector || "—"}</td>
-                  <td>${r.side || "—"}</td>
-                  <td>${fmtNum(r.move_probability_pct, 1)}%</td>
-                  <td>${r.rr_ratio !== undefined ? fmtNum(r.rr_ratio, 2) + "R" : "—"}</td>
-                  <td>${r.market_regime || "—"}</td>
-                  <td>${fmtNum(r.entry)}</td>
-                  <td>${fmtNum(r.stop_loss)}</td>
-                  <td>${fmtNum(r.pa_target_1)}</td>
-                  <td>${fmtNum(r.oi_target)}</td>
-                </tr>
-              `).join("")}
-            </tbody>
-          </table>
-        </div>
+            `).join("")}
+          </tbody>
+        </table>
       `;
     }
 
     function renderSectorsTable(sectors) {
       const list = sectors || [];
       return `
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Sector</th>
-                <th>Avg Move</th>
-                <th>Stocks Count</th>
-              </tr>
-            </thead>
-            <tbody>
-              ${list.map(s => {
-                const raw = Number(s.raw_avg || 0);
-                const cls = raw > 0 ? "pos" : (raw < 0 ? "neg" : "");
-                return `
-                  <tr>
-                    <td><strong>${s.name}</strong></td>
-                    <td class="${cls}">${s.avg_move || fmtNum(raw, 2) + "%"}</td>
-                    <td>${s.count || 0}</td>
-                  </tr>
-                `;
-              }).join("")}
-            </tbody>
-          </table>
-        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Sector</th>
+              <th>Avg Move</th>
+              <th>Stocks Count</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${list.map(s => {
+              const raw = Number(s.raw_avg || 0);
+              const cls = raw > 0 ? "pos" : (raw < 0 ? "neg" : "");
+              return `
+                <tr>
+                  <td><strong>${s.name}</strong></td>
+                  <td class="${cls}">${s.avg_move || fmtNum(raw, 2) + "%"}</td>
+                  <td>${s.count || 0}</td>
+                </tr>
+              `;
+            }).join("")}
+          </tbody>
+        </table>
       `;
     }
 
