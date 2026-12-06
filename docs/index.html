@@ -15,18 +15,13 @@
       --accent: #38bdf8;
       --bull: #10b981;
       --bear: #ef4444;
-      --warn: #f59e0b;
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
-    html, body {
+    body {
       margin: 0;
       padding: 0;
-      width: 100%;
-      overflow-x: hidden;
       font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
@@ -37,7 +32,7 @@
       width: 100%;
       max-width: 1380px;
       margin: 0 auto;
-      padding: 16px;
+      padding: 14px;
     }
 
     .topbar {
@@ -45,24 +40,18 @@
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 14px 16px;
-      margin-bottom: 14px;
-    }
-
-    .title-wrap {
-      min-width: 0;
-      flex: 1 1 260px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
     }
 
     .title-wrap h1 {
       margin: 0;
       font-size: 18px;
       font-weight: 700;
-      letter-spacing: 0.2px;
     }
 
     .meta-sub {
@@ -99,28 +88,28 @@
     }
 
     .kpis {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      display: flex;
+      flex-wrap: wrap;
       gap: 10px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .kpi {
+      flex: 1 1 160px;
       background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 11px 13px;
+      padding: 10px 12px;
     }
 
     .kpi-label {
       font-size: 11px;
       color: var(--muted);
       text-transform: uppercase;
-      letter-spacing: 0.4px;
     }
 
     .kpi-val {
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 700;
       margin-top: 4px;
     }
@@ -141,50 +130,31 @@
       margin-bottom: 14px;
     }
 
-    .section-block {
+    .section-box {
+      display: block;
       width: 100%;
-      background: rgba(14, 22, 38, 0.45);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
       margin-bottom: 18px;
-    }
-
-    .section-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      padding-bottom: 10px;
-      margin-bottom: 12px;
-      border-bottom: 1px solid var(--border);
     }
 
     .section-title {
       font-size: 15px;
       font-weight: 700;
-      margin: 0;
-      color: var(--text);
-    }
-
-    .section-count {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 2px 9px;
-      border-radius: 999px;
+      margin: 0 0 10px 0;
+      padding: 8px 12px;
       background: var(--panel-2);
-      border: 1px solid var(--border);
-      color: var(--muted);
+      border-left: 3px solid var(--accent);
+      border-radius: 6px;
     }
 
-    .grid-cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    .cards-row {
+      display: flex;
+      flex-wrap: wrap;
       gap: 12px;
       width: 100%;
     }
 
     .card {
+      flex: 1 1 320px;
       width: 100%;
       max-width: 100%;
       background: var(--panel);
@@ -195,18 +165,10 @@
 
     .card-head {
       display: flex;
-      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
       margin-bottom: 8px;
-    }
-
-    .card-title-group {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px;
     }
 
     .sym {
@@ -221,6 +183,7 @@
       border: 1px solid var(--border);
       padding: 2px 7px;
       border-radius: 4px;
+      margin-left: 4px;
     }
 
     .side-pill {
@@ -400,7 +363,7 @@
       `).join("");
     }
 
-    function filterItemsByQuery(items) {
+    function filterItems(items) {
       const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
       return (items || []).filter(it => {
         if (!q) return true;
@@ -410,19 +373,19 @@
     }
 
     function renderSetupCards(items) {
-      const filtered = filterItemsByQuery(items);
+      const filtered = filterItems(items);
       if (!filtered.length) {
         return `<div class="card">No matching setups found for current filter.</div>`;
       }
 
-      return `<div class="grid-cards">` + filtered.map(it => {
+      return `<div class="cards-row">` + filtered.map(it => {
         const isBull = String(it.side || "").toUpperCase() === "BULLISH";
         const pillCls = isBull ? "pill-bull" : "pill-bear";
         const prob = it.move_probability_pct !== undefined ? `${fmtNum(it.move_probability_pct, 1)}%` : "—";
         return `
           <div class="card">
             <div class="card-head">
-              <div class="card-title-group">
+              <div>
                 <span class="sym">${it.symbol || "—"}</span>
                 <span class="sec-tag">${it.sector || "OTHER"}</span>
               </div>
@@ -444,16 +407,13 @@
     }
 
     function renderSeparateSection(title, items) {
-      const filtered = filterItemsByQuery(items);
+      const filtered = filterItems(items);
       if (!filtered.length) return "";
       return `
-        <section class="section-block">
-          <div class="section-header">
-            <h2 class="section-title">${title}</h2>
-            <span class="section-count">${filtered.length} Setups</span>
-          </div>
+        <div class="section-box">
+          <div class="section-title">${title} (${filtered.length})</div>
           ${renderSetupCards(filtered)}
-        </section>
+        </div>
       `;
     }
 
