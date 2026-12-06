@@ -18,7 +18,9 @@
       --warn: #f59e0b;
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
 
     body {
       margin: 0;
@@ -26,12 +28,13 @@
       background: var(--bg);
       color: var(--text);
       line-height: 1.45;
+      overflow-x: hidden;
     }
 
     .container {
-      max-width: 1380px;
+      max-width: 1400px;
       margin: 0 auto;
-      padding: 16px;
+      padding: 14px 16px 24px;
     }
 
     .topbar {
@@ -39,7 +42,7 @@
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      gap: 12px 16px;
       background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 10px;
@@ -47,17 +50,24 @@
       margin-bottom: 14px;
     }
 
+    .title-wrap {
+      min-width: 240px;
+      flex: 1 1 320px;
+    }
+
     .title-wrap h1 {
       margin: 0;
       font-size: 18px;
       font-weight: 700;
       letter-spacing: 0.2px;
+      line-height: 1.3;
     }
 
     .meta-sub {
       font-size: 12px;
       color: var(--muted);
-      margin-top: 3px;
+      margin-top: 4px;
+      word-break: break-word;
     }
 
     .controls {
@@ -72,13 +82,23 @@
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 6px;
-      padding: 7px 10px;
+      padding: 7px 11px;
       font-size: 12px;
+      height: 34px;
+    }
+
+    input {
+      min-width: 185px;
     }
 
     button {
       cursor: pointer;
       font-weight: 600;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    button:hover {
+      border-color: var(--accent);
     }
 
     button.active {
@@ -89,9 +109,21 @@
 
     .kpis {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      grid-template-columns: repeat(6, minmax(0, 1fr));
       gap: 10px;
       margin-bottom: 14px;
+    }
+
+    @media (max-width: 1100px) {
+      .kpis {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .kpis {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
     }
 
     .kpi {
@@ -99,6 +131,7 @@
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 11px 13px;
+      min-width: 0;
     }
 
     .kpi-label {
@@ -109,15 +142,17 @@
     }
 
     .kpi-val {
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 700;
       margin-top: 4px;
+      overflow-wrap: anywhere;
     }
 
     .kpi-sub {
       font-size: 11px;
       color: var(--muted);
-      margin-top: 2px;
+      margin-top: 3px;
+      overflow-wrap: anywhere;
     }
 
     .pos { color: var(--bull); }
@@ -132,17 +167,21 @@
 
     .grid-cards {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
-      gap: 10px;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 12px;
+      align-items: stretch;
     }
 
-    @media (max-width: 520px) {
+    @media (max-width: 640px) {
+      .container {
+        padding: 10px 12px 20px;
+      }
+      .controls, .controls > * {
+        width: 100%;
+      }
       .grid-cards {
         grid-template-columns: 1fr;
-        gap: 8px;
-      }
-      .card {
-        padding: 11px;
+        gap: 10px;
       }
     }
 
@@ -150,15 +189,26 @@
       background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 13px;
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-width: 0;
     }
 
     .card-head {
       display: flex;
       justify-content: space-between;
-      align-items: center;
+      align-items: flex-start;
       gap: 8px;
       margin-bottom: 8px;
+    }
+
+    .sym-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
     }
 
     .sym {
@@ -178,8 +228,9 @@
     .side-pill {
       font-size: 11px;
       font-weight: 700;
-      padding: 2px 8px;
+      padding: 3px 8px;
       border-radius: 999px;
+      white-space: nowrap;
     }
 
     .pill-bull {
@@ -196,19 +247,30 @@
 
     .levels {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px 10px;
       background: var(--panel-2);
+      border: 1px solid rgba(30, 45, 74, 0.7);
       border-radius: 7px;
-      padding: 8px;
+      padding: 9px 10px;
       margin: 8px 0;
       font-size: 12px;
+    }
+
+    .levels > div {
+      min-width: 0;
     }
 
     .levels span {
       display: block;
       font-size: 10px;
       color: var(--muted);
+      margin-bottom: 1px;
+    }
+
+    .levels strong {
+      display: block;
+      overflow-wrap: anywhere;
     }
 
     .meta-badges {
@@ -225,28 +287,38 @@
       background: rgba(148, 163, 184, 0.14);
       border: 1px solid rgba(148, 163, 184, 0.25);
       color: var(--text);
+      white-space: nowrap;
     }
 
     .why {
-      margin-top: 8px;
+      margin-top: 9px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(30, 45, 74, 0.65);
       font-size: 12px;
       color: var(--muted);
+      overflow-wrap: anywhere;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
     }
 
     table {
       width: 100%;
       border-collapse: collapse;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      overflow: hidden;
       font-size: 12px;
+      min-width: 720px;
     }
 
     th, td {
-      padding: 8px 10px;
+      padding: 9px 11px;
       border-bottom: 1px solid var(--border);
       text-align: left;
+      white-space: nowrap;
     }
 
     th {
@@ -255,9 +327,13 @@
       font-weight: 600;
     }
 
+    tr:last-child td {
+      border-bottom: none;
+    }
+
     .disclaimer {
       margin-top: 18px;
-      padding: 10px 12px;
+      padding: 10px 13px;
       border-radius: 8px;
       border: 1px solid var(--border);
       background: var(--panel);
@@ -369,22 +445,24 @@
         const prob = it.move_probability_pct !== undefined ? `${fmtNum(it.move_probability_pct, 1)}%` : "—";
         return `
           <div class="card">
-            <div class="card-head">
-              <div>
-                <span class="sym">${it.symbol || "—"}</span>
-                <span class="sec-tag">${it.sector || "OTHER"}</span>
+            <div>
+              <div class="card-head">
+                <div class="sym-wrap">
+                  <span class="sym">${it.symbol || "—"}</span>
+                  <span class="sec-tag">${it.sector || "OTHER"}</span>
+                </div>
+                <span class="side-pill ${pillCls}">${it.side || "—"} · Prob ${prob}</span>
               </div>
-              <span class="side-pill ${pillCls}">${it.side || "—"} · Prob ${prob}</span>
+              <div class="levels">
+                <div><span>Entry</span><strong>${fmtNum(it.entry)}</strong></div>
+                <div><span>Stop Loss</span><strong>${fmtNum(it.stop_loss)}</strong></div>
+                <div><span>PA T1 / T2</span><strong>${fmtNum(it.pa_target_1 ?? it.target_1)} / ${fmtNum(it.pa_target_2 ?? it.target_2)}</strong></div>
+                <div><span>OI Target</span><strong>${fmtNum(it.oi_target)}</strong></div>
+                <div><span>Support</span><strong>${fmtNum(it.immediate_support)}</strong></div>
+                <div><span>Resistance</span><strong>${fmtNum(it.immediate_resistance)}</strong></div>
+              </div>
+              ${formatSetupMetaBadges(it)}
             </div>
-            <div class="levels">
-              <div><span>Entry</span><strong>${fmtNum(it.entry)}</strong></div>
-              <div><span>Stop Loss</span><strong>${fmtNum(it.stop_loss)}</strong></div>
-              <div><span>PA T1 / T2</span><strong>${fmtNum(it.pa_target_1 ?? it.target_1)} / ${fmtNum(it.pa_target_2 ?? it.target_2)}</strong></div>
-              <div><span>OI Target</span><strong>${fmtNum(it.oi_target)}</strong></div>
-              <div><span>Support</span><strong>${fmtNum(it.immediate_support)}</strong></div>
-              <div><span>Resistance</span><strong>${fmtNum(it.immediate_resistance)}</strong></div>
-            </div>
-            ${formatSetupMetaBadges(it)}
             <div class="why">${it.why_trade || ""}</div>
           </div>
         `;
@@ -401,68 +479,72 @@
       });
 
       return `
-        <table>
-          <thead>
-            <tr>
-              <th>Rank</th>
-              <th>Symbol</th>
-              <th>Sector</th>
-              <th>Side</th>
-              <th>Prob %</th>
-              <th>R:R</th>
-              <th>Regime</th>
-              <th>Entry</th>
-              <th>SL</th>
-              <th>T1</th>
-              <th>OI Target</th>
-            </tr>
-          </thead>
-          <tbody>
-            ${filtered.map(r => `
+        <div class="table-wrap">
+          <table>
+            <thead>
               <tr>
-                <td>#${r.rank}</td>
-                <td><strong>${r.symbol}</strong></td>
-                <td>${r.sector || "—"}</td>
-                <td>${r.side || "—"}</td>
-                <td>${fmtNum(r.move_probability_pct, 1)}%</td>
-                <td>${r.rr_ratio !== undefined ? fmtNum(r.rr_ratio, 2) + "R" : "—"}</td>
-                <td>${r.market_regime || "—"}</td>
-                <td>${fmtNum(r.entry)}</td>
-                <td>${fmtNum(r.stop_loss)}</td>
-                <td>${fmtNum(r.pa_target_1)}</td>
-                <td>${fmtNum(r.oi_target)}</td>
+                <th>Rank</th>
+                <th>Symbol</th>
+                <th>Sector</th>
+                <th>Side</th>
+                <th>Prob %</th>
+                <th>R:R</th>
+                <th>Regime</th>
+                <th>Entry</th>
+                <th>SL</th>
+                <th>T1</th>
+                <th>OI Target</th>
               </tr>
-            `).join("")}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              ${filtered.map(r => `
+                <tr>
+                  <td>#${r.rank}</td>
+                  <td><strong>${r.symbol}</strong></td>
+                  <td>${r.sector || "—"}</td>
+                  <td>${r.side || "—"}</td>
+                  <td>${fmtNum(r.move_probability_pct, 1)}%</td>
+                  <td>${r.rr_ratio !== undefined ? fmtNum(r.rr_ratio, 2) + "R" : "—"}</td>
+                  <td>${r.market_regime || "—"}</td>
+                  <td>${fmtNum(r.entry)}</td>
+                  <td>${fmtNum(r.stop_loss)}</td>
+                  <td>${fmtNum(r.pa_target_1)}</td>
+                  <td>${fmtNum(r.oi_target)}</td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
       `;
     }
 
     function renderSectorsTable(sectors) {
       const list = sectors || [];
       return `
-        <table>
-          <thead>
-            <tr>
-              <th>Sector</th>
-              <th>Avg Move</th>
-              <th>Stocks Count</th>
-            </tr>
-          </thead>
-          <tbody>
-            ${list.map(s => {
-              const raw = Number(s.raw_avg || 0);
-              const cls = raw > 0 ? "pos" : (raw < 0 ? "neg" : "");
-              return `
-                <tr>
-                  <td><strong>${s.name}</strong></td>
-                  <td class="${cls}">${s.avg_move || fmtNum(raw, 2) + "%"}</td>
-                  <td>${s.count || 0}</td>
-                </tr>
-              `;
-            }).join("")}
-          </tbody>
-        </table>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Sector</th>
+                <th>Avg Move</th>
+                <th>Stocks Count</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${list.map(s => {
+                const raw = Number(s.raw_avg || 0);
+                const cls = raw > 0 ? "pos" : (raw < 0 ? "neg" : "");
+                return `
+                  <tr>
+                    <td><strong>${s.name}</strong></td>
+                    <td class="${cls}">${s.avg_move || fmtNum(raw, 2) + "%"}</td>
+                    <td>${s.count || 0}</td>
+                  </tr>
+                `;
+              }).join("")}
+            </tbody>
+          </table>
+        </div>
       `;
     }
 
