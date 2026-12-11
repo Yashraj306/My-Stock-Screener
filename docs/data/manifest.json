@@ -1,5 +1,5 @@
 {
-  "updated_at_ist": "2026-12-12 01:38:23 IST",
+  "updated_at_ist": "2026-12-12 01:58:29 IST",
   "latest_file": "data/latest.json",
   "snapshots": [
     {
@@ -7,7 +7,7 @@
       "file": "data/history/2026-12-12_BTST.json",
       "date": "2026-12-12",
       "mode": "BTST",
-      "generated_at_ist": "2026-12-12 01:38:23 IST",
+      "generated_at_ist": "2026-12-12 01:58:29 IST",
       "ideas_count": 44,
       "breadth_tone": "MIXED",
       "nifty_spot": "25,921.80",
@@ -18,7 +18,7 @@
       "file": "data/history/2026-12-12.json",
       "date": "2026-12-12",
       "mode": "BTST",
-      "generated_at_ist": "2026-12-12 01:38:23 IST",
+      "generated_at_ist": "2026-12-12 01:58:29 IST",
       "ideas_count": 44,
       "breadth_tone": "MIXED",
       "nifty_spot": "25,921.80",
