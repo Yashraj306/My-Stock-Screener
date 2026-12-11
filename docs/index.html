@@ -1,623 +1,653 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#080d18">
-<title>Quant Screener V2.0 | Market Intelligence</title>
-<style>
-:root{
---bg:#080d18;--panel:#101827;--panel2:#172338;--line:#293b56;
---text:#e8eef8;--muted:#93a4bd;--blue:#42bdf5;
---green:#20c997;--red:#ff6675;--amber:#f5bd55;
-}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);
-font:14px/1.5 system-ui,Arial,sans-serif}
-button,input,select{font:inherit;color:var(--text);background:var(--panel2);
-border:1px solid var(--line);border-radius:8px;padding:10px}
-button{cursor:pointer}
-button:hover{border-color:var(--blue)}
-.app{max-width:1500px;margin:auto;padding:16px}
-header,.panel,.kpi,.card,.footer{
-background:var(--panel);border:1px solid var(--line);border-radius:12px
-}
-header{padding:18px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
-h1{font-size:23px;margin:4px 0}
-.eyebrow{font-size:10px;letter-spacing:2px;color:var(--blue);font-weight:800}
-.muted,small{color:var(--muted)}
-.toolbar,.tabs,.filters{display:flex;flex-wrap:wrap;gap:8px}
-.toolbar input{min-width:220px}
-.primary,.tab.active{background:var(--blue);color:#071522;font-weight:800}
-.status{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;
-padding:12px;margin:12px 0;background:var(--panel);border:1px solid var(--line);
-border-radius:9px}
-.kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
-.kpi{padding:13px;min-width:0}
-.kpi strong{display:block;font-size:19px;overflow-wrap:anywhere}
-.summary{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}
-.panel{padding:12px}
-.panel strong{font-size:22px}
-.tabs,.filters{padding:10px;margin:12px 0;background:var(--panel);
-border:1px solid var(--line);border-radius:10px}
-.tab{font-size:11px;font-weight:800}
-#filterCount{margin:auto 0 auto auto;color:var(--muted);font-size:11px}
-.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.section{margin:18px 0}
-.section h2{font-size:15px}
-.card{padding:15px;cursor:pointer;transition:.15s;min-width:0}
-.card:hover{border-color:var(--blue);transform:translateY(-2px)}
-.card-head{display:flex;justify-content:space-between;gap:10px;margin-bottom:12px}
-.symbol{font-size:17px;font-weight:900}
-.sector{font-size:10px;color:var(--muted)}
-.signal{font-size:10px;font-weight:900;padding:5px 8px;border-radius:20px}
-.bull{background:#12382f;color:var(--green)}
-.bear{background:#411e2b;color:var(--red)}
-.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 8px;
-padding:12px;background:var(--panel2);border-radius:9px}
-.level small{display:block;font-size:10px;color:var(--muted)}
-.level strong{font-size:12px;overflow-wrap:anywhere}
-.badges{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
-.badge{font-size:10px;padding:4px 7px;border:1px solid var(--line);
-border-radius:5px;color:var(--muted)}
-.reason{font-size:11px;color:var(--muted);border-top:1px solid var(--line);
-padding-top:9px;margin-bottom:0}
-.empty{padding:28px;text-align:center;color:var(--muted);
-background:var(--panel);border:1px dashed var(--line);border-radius:10px}
-.table-wrap{overflow-x:auto;background:var(--panel);border:1px solid var(--line);
-border-radius:10px}
-table{width:100%;min-width:800px;border-collapse:collapse;font-size:11px}
-th,td{text-align:left;padding:11px;border-bottom:1px solid var(--line)}
-th{background:var(--panel2);color:var(--muted)}
-tbody tr{cursor:pointer}
-tbody tr:hover{background:var(--panel2)}
-.positive{color:var(--green)}.negative{color:var(--red)}
-.footer{padding:15px;margin-top:20px;color:var(--muted);font-size:10px;line-height:1.8}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NSE/BSE & F&O Quant Screener Terminal</title>
+  <style>
+    :root {
+      --bg: #070b14;
+      --panel: #0e1626;
+      --panel-2: #131e33;
+      --border: #1e2d4a;
+      --text: #e6edf7;
+      --muted: #8fa1bf;
+      --accent: #38bdf8;
+      --bull: #10b981;
+      --bear: #ef4444;
+      --warn: #f59e0b;
+    }
 
-/* ANALYSIS MODAL */
-.backdrop{position:fixed;inset:0;z-index:1000;background:#000c;
-display:none;align-items:center;justify-content:center;padding:12px}
-.backdrop.open{display:flex}
-.modal{width:min(1050px,100%);max-height:94vh;overflow:auto;
-background:#0d1727;border:1px solid #344966;border-radius:15px}
-.modal-head{position:sticky;top:0;z-index:2;background:#101e32;
-padding:15px;display:flex;justify-content:space-between;align-items:center;
-border-bottom:1px solid var(--line)}
-.modal-head h2{margin:0;font-size:19px}
-.modal-body{padding:16px}
-.modal-section{margin:20px 0}
-.modal-section h3{font-size:13px;color:var(--blue);
-padding-bottom:8px;border-bottom:1px solid var(--line)}
-.analysis-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
-.metric{padding:11px;background:var(--panel);border:1px solid var(--line);
-border-radius:9px;min-width:0}
-.metric small{display:block;font-size:10px}
-.metric strong{display:block;font-size:13px;margin-top:5px;overflow-wrap:anywhere}
-.verdict{background:var(--panel2);border:1px solid var(--line);
-border-radius:10px;padding:14px}
-.unavailable{color:var(--amber)}
-@media(max-width:1000px){.kpis{grid-template-columns:repeat(3,1fr)}
-.analysis-grid{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:650px){.app{padding:9px}.cards{grid-template-columns:1fr}
-.kpis{grid-template-columns:repeat(2,1fr)}
-.summary{grid-template-columns:repeat(2,1fr)}
-.analysis-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-.toolbar input{width:100%}.modal-body{padding:11px}}
-</style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 14px;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+    }
+
+    .title-wrap h1 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .meta-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    select, input, button {
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 7px 10px;
+      font-size: 12px;
+    }
+
+    button {
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    button.active {
+      background: var(--accent);
+      color: #04101c;
+      border-color: var(--accent);
+    }
+
+    .kpis {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .kpi {
+      flex: 1 1 160px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+
+    .kpi-label {
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .kpi-val {
+      font-size: 15px;
+      font-weight: 700;
+      margin-top: 4px;
+    }
+
+    .kpi-sub {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .pos { color: var(--bull); }
+    .neg { color: var(--bear); }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .sub-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 14px;
+      padding: 8px 10px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 12px;
+    }
+
+    .section-box {
+      display: block;
+      width: 100%;
+      margin-bottom: 18px;
+    }
+
+    .section-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin: 0 0 10px 0;
+      padding: 8px 12px;
+      background: var(--panel-2);
+      border-left: 3px solid var(--accent);
+      border-radius: 6px;
+    }
+
+    .cards-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      width: 100%;
+    }
+
+    .card {
+      flex: 1 1 320px;
+      width: 100%;
+      max-width: 100%;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 13px;
+    }
+
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .sym {
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .sec-tag {
+      font-size: 11px;
+      color: var(--muted);
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      padding: 2px 7px;
+      border-radius: 4px;
+      margin-left: 4px;
+    }
+
+    .side-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .pill-bull {
+      background: rgba(16, 185, 129, 0.16);
+      color: var(--bull);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+
+    .pill-bear {
+      background: rgba(239, 68, 68, 0.16);
+      color: var(--bear);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+    }
+
+    .levels {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: var(--panel-2);
+      border-radius: 7px;
+      padding: 8px;
+      margin: 8px 0;
+      font-size: 12px;
+    }
+
+    .levels span {
+      display: block;
+      font-size: 10px;
+      color: var(--muted);
+    }
+
+    .meta-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .badge {
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: rgba(148, 163, 184, 0.14);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      color: var(--text);
+    }
+
+    .why {
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      font-size: 12px;
+    }
+
+    th, td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+
+    th {
+      background: var(--panel-2);
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .disclaimer {
+      margin-top: 18px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--muted);
+      font-size: 11px;
+    }
+  </style>
 </head>
-
 <body>
-<main class="app">
+  <div class="container">
+    <div class="topbar">
+      <div class="title-wrap">
+        <h1 id="dashTitle">NSE/BSE & F&O Quant Screener Terminal</h1>
+        <div class="meta-sub" id="dashMeta">Loading latest snapshot...</div>
+      </div>
+      <div class="controls">
+        <select id="snapshotSelect" title="Select historical snapshot">
+          <option value="data/latest.json">Latest Run</option>
+        </select>
+        <input id="searchInput" type="text" placeholder="Search symbol or sector..." />
+        <button id="autoRefreshBtn" type="button">Auto-Refresh: OFF</button>
+        <button id="refreshBtn" type="button">Reload</button>
+      </div>
+    </div>
 
-<header>
- <div>
-  <div class="eyebrow">QUANTITATIVE RESEARCH · MARKET INTELLIGENCE</div>
-  <h1>Stock Screener V2.0</h1>
-  <div class="muted">NSE / BSE / EQUITY / INDEX / F&O</div>
- </div>
- <div class="toolbar">
-  <select id="snapshot">
-   <option value="data/latest.json">Latest Run</option>
-  </select>
-  <input id="search" type="search" placeholder="Search symbol or sector">
-  <button class="primary" id="reload">↻ Reload</button>
- </div>
-</header>
+    <div class="kpis" id="kpiGrid"></div>
 
-<div class="status">
- <span id="status">● Connecting to market data...</span>
- <span class="muted" id="updated">Last update: —</span>
-</div>
+    <div class="tabs" id="tabBar">
+      <button class="tab-btn active" data-tab="ALL_SETUPS" type="button">Top Setups</button>
+      <button class="tab-btn" data-tab="BULLISH" type="button">Bullish</button>
+      <button class="tab-btn" data-tab="BEARISH" type="button">Bearish</button>
+      <button class="tab-btn" data-tab="EQUITY" type="button">Equity Setups</button>
+      <button class="tab-btn" data-tab="INDEX" type="button">Index Views</button>
+      <button class="tab-btn" data-tab="RANKED" type="button">All Ranked Stocks</button>
+      <button class="tab-btn" data-tab="SECTORS" type="button">Sector Strength</button>
+    </div>
 
-<section class="kpis" id="kpis"></section>
-<section class="summary" id="summary"></section>
+    <div class="sub-filters">
+      <label for="regimeFilter">Regime:</label>
+      <select id="regimeFilter">
+        <option value="ALL">All Regimes</option>
+        <option value="TREND_UP">TREND_UP</option>
+        <option value="TREND_DOWN">TREND_DOWN</option>
+        <option value="RANGE_BOUND">RANGE_BOUND</option>
+        <option value="HIGH_VOLATILITY">HIGH_VOLATILITY</option>
+      </select>
 
-<nav class="tabs" id="tabs">
- <button class="tab active" data-tab="ALL">All Setups</button>
- <button class="tab" data-tab="BULLISH">Bullish</button>
- <button class="tab" data-tab="BEARISH">Bearish</button>
- <button class="tab" data-tab="EQUITY">Equity</button>
- <button class="tab" data-tab="INDEX">Index</button>
- <button class="tab" data-tab="RANKED">Ranked</button>
- <button class="tab" data-tab="OPTIONS">Options</button>
- <button class="tab" data-tab="SECTORS">Sectors</button>
-</nav>
+      <label for="rrFilter">Min R:R:</label>
+      <select id="rrFilter">
+        <option value="0">Any R:R</option>
+        <option value="1">1.0R+</option>
+        <option value="1.5">1.5R+</option>
+        <option value="2">2.0R+</option>
+      </select>
+    </div>
 
-<section class="filters">
- <select id="sectorFilter"><option value="">All Sectors</option></select>
- <select id="sort">
-  <option value="default">Default Order</option>
-  <option value="probability">Highest Probability</option>
-  <option value="rr">Highest Risk Reward</option>
-  <option value="symbol">Symbol A-Z</option>
- </select>
- <button id="clear">Clear Filters</button>
- <span id="filterCount"></span>
-</section>
+    <div id="contentArea"></div>
 
-<section id="content"><div class="empty">Loading...</div></section>
-
-<footer class="footer">
- <b>QUANT SCREENER V2.0 · RESEARCH TERMINAL</b><br>
- Broker: UPSTOX · Risk Profile: CONSERVATIVE · Capital: CUSTOM<br>
- Execution: SIGNAL ONLY · Automatic Orders: DISABLED<br>
- Signals are analytical estimates, not guaranteed returns. Verify live data,
- liquidity, margin, expiry and lot size before taking any trading decision.
-</footer>
-</main>
-
-<div class="backdrop" id="backdrop" aria-hidden="true">
- <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-  <div class="modal-head">
-   <div>
-    <div class="eyebrow">QUANTITATIVE STOCK INTELLIGENCE</div>
-    <h2 id="modalTitle">Stock Analysis</h2>
-   </div>
-   <button id="closeModal" aria-label="Close">✕</button>
+    <div class="disclaimer">
+      Analytical & educational market data dashboard only. Metrics, probabilities, levels, and option chain summaries are quantitative references and do not constitute investment or trading advice.
+    </div>
   </div>
-  <div class="modal-body" id="modalBody"></div>
- </div>
-</div>
 
-<script>
-"use strict";
+  <script>
+    let currentData = null;
+    let activeTab = "ALL_SETUPS";
+    let autoRefreshTimer = null;
 
-const $=id=>document.getElementById(id);
-const state={data:null,tab:"ALL",snapshot:"data/latest.json"};
+    function fmtNum(v, decimals = 2) {
+      if (v === null || v === undefined || v === "" || Number.isNaN(Number(v))) return "—";
+      return Number(v).toFixed(decimals);
+    }
 
-function esc(v){
- return String(v??"—").replace(/[&<>"']/g,c=>({
- "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- }[c]));
-}
-function arr(v){return Array.isArray(v)?v:[]}
-function val(obj,keys,fallback=null){
- for(const k of keys){
-  const v=obj?.[k];
-  if(v!==undefined&&v!==null&&v!=="")return v;
- }
- return fallback;
-}
-function num(v){
- if(v===null||v===undefined||v==="")return null;
- const n=Number(v);return Number.isFinite(n)?n:null;
-}
-function fmt(v,d=2){
- const n=num(v);
- return n===null?"DATA UNAVAILABLE":
- n.toLocaleString("en-IN",{minimumFractionDigits:d,maximumFractionDigits:d});
-}
-function side(x){
- return String(val(x,["side","action","signal","recommendation"],"UNKNOWN")).toUpperCase();
-}
-function bullish(x){
- const s=side(x);
- return s.includes("BULL")||s.includes("BUY")||s.includes("LONG");
-}
-function getBull(){
- const d=state.data;
- return arr(d.options_bullish??d.setups?.bullish).map(x=>({...x,side:x.side||"BULLISH"}));
-}
-function getBear(){
- const d=state.data;
- return arr(d.options_bearish??d.setups?.bearish).map(x=>({...x,side:x.side||"BEARISH"}));
-}
-function getEquity(){
- const d=state.data;
- if(arr(d.equity_intraday).length)return arr(d.equity_intraday);
- const a=arr(d.intraday_bullish).map(x=>({...x,side:x.side||"BULLISH"}));
- const b=arr(d.intraday_bearish).map(x=>({...x,side:x.side||"BEARISH"}));
- return a.length||b.length?[...a,...b]:arr(d.intraday_signals);
-}
-function getIndex(){return arr(state.data.index_trades)}
-function getRanked(){return arr(state.data.ranked_stocks)}
-function allSignals(){return [...getBull(),...getBear(),...getEquity(),...getIndex()]}
+    function formatSetupMetaBadges(item) {
+      const regime = item.market_regime || "RANGE_BOUND";
+      const rr = (item.rr_ratio !== undefined && item.rr_ratio !== null)
+        ? `${Number(item.rr_ratio).toFixed(2)}R`
+        : "—";
+      const align = item.alignment_status || "MIXED";
+      const oiBuildup = (item.chain_summary && item.chain_summary.oi_buildup)
+        ? item.chain_summary.oi_buildup
+        : "";
 
-function currentItems(){
- switch(state.tab){
-  case "BULLISH":return getBull();
-  case "BEARISH":return getBear();
-  case "EQUITY":return getEquity();
-  case "INDEX":return getIndex();
-  case "OPTIONS":return [...getBull(),...getBear()];
-  case "RANKED":return getRanked();
-  default:return allSignals();
- }
-}
-function filtered(items){
- const q=$("search").value.trim().toLowerCase();
- const sector=$("sectorFilter").value;
- let out=arr(items).filter(x=>{
-  const matches=!q||[x.symbol,x.sector,side(x)].some(v=>String(v??"").toLowerCase().includes(q));
-  return matches&&(!sector||String(x.sector||"OTHER")===sector);
- });
- const s=$("sort").value;
- if(s==="probability")out.sort((a,b)=>(num(b.move_probability_pct)??-1)-(num(a.move_probability_pct)??-1));
- if(s==="rr")out.sort((a,b)=>(num(b.rr_ratio)??-1)-(num(a.rr_ratio)??-1));
- if(s==="symbol")out.sort((a,b)=>String(a.symbol||"").localeCompare(String(b.symbol||"")));
- return out;
-}
+      const parts = [
+        `<span class="badge">Regime: ${regime}</span>`,
+        `<span class="badge">R:R: ${rr}</span>`,
+        `<span class="badge">Flow: ${align}</span>`
+      ];
+      if (oiBuildup && oiBuildup !== "NO_CHAIN") {
+        parts.push(`<span class="badge">OI: ${oiBuildup}</span>`);
+      }
+      if (item.vwap !== undefined && item.vwap !== null) {
+        parts.push(`<span class="badge">VWAP: ${fmtNum(item.vwap)}</span>`);
+      }
+      if (item.tick_delta !== undefined && item.tick_delta !== null) {
+        parts.push(`<span class="badge">Tick Δ: ${fmtNum(item.tick_delta, 0)}</span>`);
+      }
+      return `<div class="meta-badges">${parts.join(" ")}</div>`;
+    }
 
-function renderKpis(){
- const s=state.data.summary||{};
- const items=[
- ["Market Regime",val(s,["breadth_tone"],"UNKNOWN")],
- ["NIFTY 50",fmt(s.nifty_spot)],
- ["BANK NIFTY",fmt(s.bnf_spot)],
- ["FIN NIFTY",fmt(s.fin_spot)],
- ["F&O Analyzed",fmt(s.fo_stocks_analyzed,0)],
- ["Data Source",val(s,["data_source"],"UNKNOWN")]
- ];
- $("kpis").innerHTML=items.map(x=>`<div class="kpi">
- <small>${esc(x[0])}</small><strong>${esc(x[1])}</strong></div>`).join("");
-}
-function renderSummary(){
- const items=[
- ["Bullish",getBull().length,"positive"],
- ["Bearish",getBear().length,"negative"],
- ["Equity",getEquity().length,""],
- ["Ranked",getRanked().length,""]
- ];
- $("summary").innerHTML=items.map(x=>`<div class="panel">
- <small>${x[0]} Signals</small><br><strong class="${x[2]}">${x[1]}</strong>
- </div>`).join("");
-}
-function populateSectors(){
- const values=new Set();
- allSignals().forEach(x=>{if(x.sector)values.add(String(x.sector))});
- arr(state.data.sectors).forEach(x=>{if(x.name)values.add(String(x.name))});
- const old=$("sectorFilter").value;
- $("sectorFilter").innerHTML='<option value="">All Sectors</option>'+
- [...values].sort().map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join("");
- if(values.has(old))$("sectorFilter").value=old;
-}
+    function renderKPIs(data) {
+      const s = data.summary || {};
+      const kpis = [
+        { label: "Mode & Tone", val: `${data.mode || "RUN"} · ${s.breadth_tone || "MIXED"}`, sub: s.breadth_ratio || "" },
+        { label: "NIFTY", val: s.nifty_spot || "—", sub: s.nifty_chg || "" },
+        { label: "BANKNIFTY", val: s.bnf_spot || "—", sub: s.bnf_chg || "" },
+        { label: "FINNIFTY", val: s.fin_spot || "—", sub: s.fin_chg || "" },
+        { label: "Analyzed / Ranked", val: `${s.fo_stocks_analyzed || 0} / ${s.total_ranked_stocks || 0}`, sub: `EMA20: ${s.above_ema20 ?? 0}% · EMA50: ${s.above_ema50 ?? 0}%` },
+        { label: "Data Source", val: s.data_source || "—", sub: `Total Ideas: ${s.ideas_count || 0}` }
+      ];
 
-function card(x,i){
- const bull=bullish(x);
- const targets=fmt(val(x,["pa_target_1","target_1"]))+" / "+
- fmt(val(x,["pa_target_2","target_2"]));
- const levels=[
- ["Entry",fmt(x.entry)],["Stop Loss",fmt(x.stop_loss)],
- ["Target 1 / 2",targets],["OI Target",fmt(x.oi_target)],
- ["Support",fmt(x.immediate_support)],["Resistance",fmt(x.immediate_resistance)]
- ];
- return `<article class="card" tabindex="0" role="button" data-stock="${i}">
- <div class="card-head"><div>
- <div class="symbol">${esc(x.symbol||"UNKNOWN")}</div>
- <div class="sector">${esc(x.sector||"OTHER")}</div></div>
- <span class="signal ${bull?"bull":"bear"}">${esc(side(x))} · ${fmt(x.move_probability_pct,1)}%</span>
- </div>
- <div class="levels">${levels.map(a=>`<div class="level">
- <small>${esc(a[0])}</small><strong>${esc(a[1])}</strong></div>`).join("")}</div>
- <div class="badges">
- <span class="badge">R:R ${fmt(x.rr_ratio)}R</span>
- <span class="badge">Regime ${esc(x.market_regime||"—")}</span>
- <span class="badge">Flow ${esc(x.alignment_status||"—")}</span>
- </div>
- <p class="reason">${esc(x.why_trade||"Click to view complete quantitative analysis.")}</p>
- </article>`;
-}
-function cardGrid(items,title){
- const rows=filtered(items);
- if(!rows.length)return `<div class="empty">No matching setups found.</div>`;
- return `<section class="section"><h2>${esc(title)} · ${rows.length}</h2>
- <div class="cards">${rows.map(card).join("")}</div></section>`;
-}
-function rankedTable(){
- const rows=filtered(getRanked());
- if(!rows.length)return `<div class="empty">No ranked stocks found.</div>`;
- return `<section class="section"><h2>Ranked Stocks · ${rows.length}</h2>
- <div class="table-wrap"><table><thead><tr>
- <th>Rank</th><th>Symbol</th><th>Sector</th><th>Side</th>
- <th>Probability</th><th>R:R</th><th>Entry</th><th>Stop Loss</th><th>Target</th>
- </tr></thead><tbody>${rows.map((x,i)=>`<tr tabindex="0" data-ranked="${i}">
- <td>${esc(x.rank??"—")}</td><td><b>${esc(x.symbol)}</b></td>
- <td>${esc(x.sector)}</td><td>${esc(side(x))}</td>
- <td>${fmt(x.move_probability_pct)}%</td><td>${fmt(x.rr_ratio)}R</td>
- <td>${fmt(x.entry)}</td><td>${fmt(x.stop_loss)}</td>
- <td>${fmt(val(x,["pa_target_1","target_1"]))}</td></tr>`).join("")}
- </tbody></table></div></section>`;
-}
-function optionsView(){
- const rows=filtered([...getBull(),...getBear()]);
- if(!rows.length)return `<div class="empty">No option signals available.</div>`;
- return `<section class="section"><h2>Options Signals · ${rows.length}</h2>
- <div class="cards">${rows.map((x,i)=>{
- const c=x.contract||x.option_contract||{};
- const fields=[
- ["Strategy",x.strategy],["Option Type",val(c,["option_type"],x.option_type)],
- ["Strike",val(c,["strike"],x.strike)],["Expiry",val(c,["expiry"],x.expiry)],
- ["Premium",val(c,["premium"],x.premium)],["IV",val(c,["iv"],x.iv)]
- ];
- return `<article class="card" tabindex="0" data-option="${i}">
- <div class="card-head"><b class="symbol">${esc(x.symbol)}</b>
- <span class="signal ${bullish(x)?"bull":"bear"}">${esc(side(x))}</span></div>
- <div class="levels">${fields.map(a=>`<div class="level">
- <small>${esc(a[0])}</small><strong>${esc(a[1]??"DATA UNAVAILABLE")}</strong>
- </div>`).join("")}</div><p class="reason">Click for complete option analysis.</p>
- </article>`;
- }).join("")}</div></section>`;
-}
-function sectorsView(){
- const rows=arr(state.data.sectors);
- if(!rows.length)return `<div class="empty">Sector data unavailable.</div>`;
- return `<section class="section"><h2>Sector Strength Monitor</h2>
- <div class="table-wrap"><table><thead><tr>
- <th>Sector</th><th>Average Move</th><th>Stocks</th>
- </tr></thead><tbody>${rows.map(x=>`<tr>
- <td><b>${esc(x.name)}</b></td><td>${esc(x.avg_move??fmt(x.raw_avg)+"%")}</td>
- <td>${esc(x.count??"—")}</td></tr>`).join("")}
- </tbody></table></div></section>`;
-}
+      document.getElementById("kpiGrid").innerHTML = kpis.map(k => `
+        <div class="kpi">
+          <div class="kpi-label">${k.label}</div>
+          <div class="kpi-val">${k.val}</div>
+          <div class="kpi-sub">${k.sub}</div>
+        </div>
+      `).join("");
+    }
 
-function render(){
- if(!state.data)return;
- let html="";
- switch(state.tab){
- case "ALL":
- html=cardGrid(getBull(),"🟢 Bullish Setups")+
- cardGrid(getBear(),"🔴 Bearish Setups")+
- cardGrid(getEquity(),"Equity Intraday");
- break;
- case "BULLISH":html=cardGrid(getBull(),"Bullish Setups");break;
- case "BEARISH":html=cardGrid(getBear(),"Bearish Setups");break;
- case "EQUITY":html=cardGrid(getEquity(),"Equity Intraday");break;
- case "INDEX":html=cardGrid(getIndex(),"Index Setups");break;
- case "RANKED":html=rankedTable();break;
- case "OPTIONS":html=optionsView();break;
- case "SECTORS":html=sectorsView();break;
- }
- $("content").innerHTML=html||'<div class="empty">No data available.</div>';
- const count=state.tab==="RANKED"?getRanked().length:currentItems().length;
- $("filterCount").textContent=`Showing ${filtered(currentItems()).length} / ${count}`;
-}
+    function filterItems(items) {
+      const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+      const regimeSel = document.getElementById("regimeFilter").value;
+      const minRR = Number(document.getElementById("rrFilter").value || 0);
 
-/* =========================================================
-   FULL STOCK ANALYSIS POPUP
-========================================================= */
-function metric(label,value,unit=""){
- const missing=value===undefined||value===null||value==="";
- return `<div class="metric"><small>${esc(label)}</small>
- <strong class="${missing?"unavailable":""}">${missing?"DATA UNAVAILABLE":esc(value)+esc(unit)}</strong></div>`;
-}
-function section(title,content){
- return `<section class="modal-section"><h3>${esc(title)}</h3>
- <div class="analysis-grid">${content}</div></section>`;
-}
-function m(item,label,keys,unit=""){
- return metric(label,val(item,keys),unit);
-}
-function openAnalysis(x){
- if(!x)return;
- const c=x.contract||x.option_contract||{};
- $("modalTitle").textContent=(x.symbol||"Stock")+" — Full Analysis";
- const overview=
- m(x,"Signal",["side","action","signal","recommendation"])+
- m(x,"Sector",["sector"])+
- m(x,"Market Regime",["market_regime"])+
- m(x,"Probability",["move_probability_pct"],"%")+
- m(x,"Confidence",["confidence","confidence_score"])+
- m(x,"Risk Reward",["rr_ratio"],"R")+
- m(x,"Setup",["setup_type","strategy"])+
- m(x,"Timeframe",["timeframe"]);
+      return (items || []).filter(it => {
+        if (q) {
+          const hit = String(it.symbol || "").toLowerCase().includes(q) ||
+                      String(it.sector || "").toLowerCase().includes(q);
+          if (!hit) return false;
+        }
+        if (regimeSel !== "ALL" && String(it.market_regime || "") !== regimeSel) {
+          return false;
+        }
+        if (minRR > 0) {
+          const rrVal = Number(it.rr_ratio ?? 0);
+          if (Number.isNaN(rrVal) || rrVal < minRR) return false;
+        }
+        return true;
+      });
+    }
 
- const price=
- m(x,"Current Price",["ltp","current_price","price"])+
- m(x,"Entry",["entry","entry_price"])+
- m(x,"Stop Loss",["stop_loss","sl"])+
- m(x,"Target 1",["pa_target_1","target_1"])+
- m(x,"Target 2",["pa_target_2","target_2"])+
- m(x,"Target 3",["target_3"])+
- m(x,"Support",["immediate_support","support"])+
- m(x,"Resistance",["immediate_resistance","resistance"]);
+    function renderSetupCards(items) {
+      const filtered = filterItems(items);
+      if (!filtered.length) {
+        return `<div class="card">No matching setups found for current filter.</div>`;
+      }
 
- const technical=
- m(x,"RSI",["rsi","rsi_14"])+
- m(x,"MACD",["macd"])+
- m(x,"MACD Signal",["macd_signal"])+
- m(x,"EMA 20",["ema_20","ema20"])+
- m(x,"EMA 50",["ema_50","ema50"])+
- m(x,"EMA 200",["ema_200","ema200"])+
- m(x,"VWAP",["vwap"])+
- m(x,"ADX",["adx"])+
- m(x,"ATR",["atr"])+
- m(x,"Volume Ratio",["volume_ratio"])+
- m(x,"Relative Volume",["relative_volume"])+
- m(x,"Trend",["trend","trend_direction"]);
+      return `<div class="cards-row">` + filtered.map(it => {
+        const isBull = String(it.side || "").toUpperCase() === "BULLISH";
+        const pillCls = isBull ? "pill-bull" : "pill-bear";
+        const prob = it.move_probability_pct !== undefined ? `${fmtNum(it.move_probability_pct, 1)}%` : "—";
+        const livePrice = it.ltp !== undefined && it.ltp !== null ? ` · LTP ${fmtNum(it.ltp)}` : "";
+        return `
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <span class="sym">${it.symbol || "—"}</span>
+                <span class="sec-tag">${it.sector || "OTHER"}</span>
+              </div>
+              <span class="side-pill ${pillCls}">${it.side || "—"} · Prob ${prob}${livePrice}</span>
+            </div>
+            <div class="levels">
+              <div><span>Entry</span><strong>${fmtNum(it.entry)}</strong></div>
+              <div><span>Stop Loss</span><strong>${fmtNum(it.stop_loss)}</strong></div>
+              <div><span>PA T1 / T2</span><strong>${fmtNum(it.pa_target_1 ?? it.target_1)} / ${fmtNum(it.pa_target_2 ?? it.target_2)}</strong></div>
+              <div><span>OI Target</span><strong>${fmtNum(it.oi_target)}</strong></div>
+              <div><span>Support</span><strong>${fmtNum(it.immediate_support)}</strong></div>
+              <div><span>Resistance</span><strong>${fmtNum(it.immediate_resistance)}</strong></div>
+            </div>
+            ${formatSetupMetaBadges(it)}
+            <div class="why">${it.why_trade || ""}</div>
+          </div>
+        `;
+      }).join("") + `</div>`;
+    }
 
- const oi=
- m(x,"PCR",["pcr","put_call_ratio"])+
- m(x,"Call OI",["call_oi"])+
- m(x,"Put OI",["put_oi"])+
- m(x,"Call OI Change",["call_oi_change"])+
- m(x,"Put OI Change",["put_oi_change"])+
- m(x,"Max Pain",["max_pain"])+
- m(x,"OI Support",["oi_support"])+
- m(x,"OI Resistance",["oi_resistance"])+
- m(x,"OI Target",["oi_target"])+
- m(x,"OI Buildup",["oi_buildup"])+
- m(x,"Futures Basis",["futures_basis"]);
+    function renderSeparateSection(title, items) {
+      const filtered = filterItems(items);
+      if (!filtered.length) return "";
+      return `
+        <div class="section-box">
+          <div class="section-title">${title} (${filtered.length})</div>
+          ${renderSetupCards(filtered)}
+        </div>
+      `;
+    }
 
- const options=
- metric("Strategy",val(x,["strategy"]))+
- metric("Option Type",val(c,["option_type"],x.option_type))+
- metric("Strike",val(c,["strike"],x.strike))+
- metric("Expiry",val(c,["expiry"],x.expiry))+
- metric("Premium",val(c,["premium"],x.premium))+
- metric("Implied Volatility",val(c,["iv"],x.iv))+
- metric("Delta",val(c,["delta"],x.delta))+
- metric("Theta",val(c,["theta"],x.theta))+
- metric("Gamma",val(c,["gamma"],x.gamma))+
- metric("Vega",val(c,["vega"],x.vega))+
- metric("Lot Size",val(c,["lot_size"],x.lot_size))+
- metric("Breakeven",val(c,["breakeven"],x.breakeven));
+    function renderRankedTable(rows) {
+      const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+      const regimeSel = document.getElementById("regimeFilter").value;
+      const minRR = Number(document.getElementById("rrFilter").value || 0);
 
- const analysisText=val(x,["why_trade","analysis","reason","rationale"]);
- const riskText=val(x,["risk_note","risk_reason","invalidation_reason"]);
- const flowText=val(x,["alignment_status","flow_alignment","institutional_flow"]);
- $("modalBody").innerHTML=`
- <div class="verdict">
-  <h3>Signal Overview</h3>
-  <div>${esc(side(x))} · ${esc(x.symbol||"")}</div>
-  <p>${esc(analysisText||"No written analysis provided in the snapshot.")}</p>
- </div>
- ${section("01 · Signal & Setup",overview)}
- ${section("02 · Price & Trade Levels",price)}
- ${section("03 · Technical Indicators",technical)}
- ${section("04 · Options Contract & Greeks",options)}
- ${section("05 · Open Interest & Derivatives",oi)}
- ${section("06 · Risk & Market Context",
-  metric("Flow Alignment",flowText)+
-  metric("Risk Note",riskText)+
-  metric("Volume Signal",val(x,["volume_signal"]))+
-  metric("News/Event Risk",val(x,["event_risk","news_risk"])))}
- <div class="verdict">
-  <h3>Why This Setup?</h3>
-  <p>${esc(analysisText||"DATA UNAVAILABLE")}</p>
-  <h3>Risk Management</h3>
-  <p>${esc(riskText||"DATA UNAVAILABLE")}</p>
-  <p class="muted">Signal-only dashboard. No broker order is placed from this interface.
-  Verify live price, bid/ask spread, liquidity, lot size and margin independently.</p>
- </div>
- <p class="muted">Missing fields are displayed as DATA UNAVAILABLE. No indicator or derivative value is fabricated.</p>
- `;
- $("backdrop").classList.add("open");
- $("backdrop").setAttribute("aria-hidden","false");
- $("closeModal").focus();
-}
-function closeAnalysis(){
- $("backdrop").classList.remove("open");
- $("backdrop").setAttribute("aria-hidden","true");
-}
+      const filtered = (rows || []).filter(r => {
+        if (q) {
+          const hit = String(r.symbol || "").toLowerCase().includes(q) ||
+                      String(r.sector || "").toLowerCase().includes(q) ||
+                      String(r.market_regime || "").toLowerCase().includes(q);
+          if (!hit) return false;
+        }
+        if (regimeSel !== "ALL" && String(r.market_regime || "") !== regimeSel) return false;
+        if (minRR > 0 && Number(r.rr_ratio ?? 0) < minRR) return false;
+        return true;
+      });
 
-/* =========================================================
-   SNAPSHOT AND MANIFEST LOADER
-========================================================= */
-async function fetchJSON(url){
- const response=await fetch(url,{cache:"no-store"});
- if(!response.ok)throw new Error(`HTTP ${response.status}: ${url}`);
- return response.json();
-}
-async function loadSnapshot(){
- $("status").textContent="● Loading market snapshot...";
- try{
-  const data=await fetchJSON(state.snapshot);
-  if(!data||typeof data!=="object")throw new Error("Invalid JSON snapshot");
-  state.data=data;
-  renderKpis();
-  renderSummary();
-  populateSectors();
-  render();
-  const timestamp=val(data.summary||{},["generated_at","timestamp","updated_at"],
-    val(data,["generated_at","timestamp","updated_at"],"Not provided"));
-  $("updated").textContent="Last update: "+timestamp;
-  $("status").textContent="● DATA CONNECTED";
-  $("status").style.color="var(--green)";
- }catch(error){
-  $("status").textContent="● DATA LOAD FAILED";
-  $("status").style.color="var(--red)";
-  $("content").innerHTML=`<div class="empty">
-   <b>Unable to load market data.</b><br>${esc(error.message)}
-   <br><br>Check whether the JSON file exists at
-   <b>${esc(state.snapshot)}</b> relative to this page.
-   </div>`;
- }
-}
-async function loadManifest(){
- try{
-  const manifest=await fetchJSON("data/manifest.json");
-  const snapshots=arr(manifest.snapshots);
-  if(!snapshots.length)return;
-  $("snapshot").innerHTML=snapshots.map(x=>{
-   const file=x.file||x.path;
-   return file?`<option value="${esc(file)}">${esc(x.date||x.label||file)} ${esc(x.mode||"")}</option>`:"";
-  }).join("");
-  $("snapshot").value="data/latest.json";
- }catch(e){
-  /* Manifest is optional. Latest snapshot remains available. */
- }
-}
+      return `
+        <table>
+          <thead>
+            <tr>
+              <th>Rank</th>
+              <th>Symbol</th>
+              <th>Sector</th>
+              <th>Side</th>
+              <th>Prob %</th>
+              <th>R:R</th>
+              <th>Regime</th>
+              <th>Entry</th>
+              <th>SL</th>
+              <th>T1</th>
+              <th>OI Target</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${filtered.map(r => `
+              <tr>
+                <td>#${r.rank}</td>
+                <td><strong>${r.symbol}</strong></td>
+                <td>${r.sector || "—"}</td>
+                <td>${r.side || "—"}</td>
+                <td>${fmtNum(r.move_probability_pct, 1)}%</td>
+                <td>${r.rr_ratio !== undefined ? fmtNum(r.rr_ratio, 2) + "R" : "—"}</td>
+                <td>${r.market_regime || "—"}</td>
+                <td>${fmtNum(r.entry)}</td>
+                <td>${fmtNum(r.stop_loss)}</td>
+                <td>${fmtNum(r.pa_target_1)}</td>
+                <td>${fmtNum(r.oi_target)}</td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      `;
+    }
 
-/* =========================================================
-   EVENT HANDLERS
-========================================================= */
-$("tabs").addEventListener("click",e=>{
- const b=e.target.closest("[data-tab]");
- if(!b)return;
- state.tab=b.dataset.tab;
- document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));
- render();
-});
-$("content").addEventListener("click",e=>{
- const c=e.target.closest("[data-stock]");
- const r=e.target.closest("[data-ranked]");
- const o=e.target.closest("[data-option]");
- if(c){
-  const rows=filtered(currentItems());
-  openAnalysis(rows[Number(c.dataset.stock)]);
- }
- if(r){
-  const rows=filtered(getRanked());
-  openAnalysis(rows[Number(r.dataset.ranked)]);
- }
- if(o){
-  const rows=filtered([...getBull(),...getBear()]);
-  openAnalysis(rows[Number(o.dataset.option)]);
- }
-});
-$("content").addEventListener("keydown",e=>{
- if(e.key!=="Enter"&&e.key!==" ")return;
- const target=e.target.closest("[data-stock],[data-ranked],[data-option]");
- if(target){e.preventDefault();target.click()}
-});
-$("search").addEventListener("input",render);
-$("sectorFilter").addEventListener("change",render);
-$("sort").addEventListener("change",render);
-$("clear").addEventListener("click",()=>{
- $("search").value="";
- $("sectorFilter").value="";
- $("sort").value="default";
- render();
-});
-$("reload").addEventListener("click",loadSnapshot);
-$("snapshot").addEventListener("change",()=>{
- state.snapshot=$("snapshot").value;
- loadSnapshot();
-});
-$("closeModal").addEventListener("click",closeAnalysis);
-$("backdrop").addEventListener("click",e=>{
- if(e.target===$("backdrop"))closeAnalysis();
-});
-document.addEventListener("keydown",e=>{
- if(e.key==="Escape")closeAnalysis();
-});
+    function renderSectorsTable(sectors) {
+      const list = sectors || [];
+      return `
+        <table>
+          <thead>
+            <tr>
+              <th>Sector</th>
+              <th>Avg Move</th>
+              <th>Stocks Count</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${list.map(s => {
+              const raw = Number(s.raw_avg || 0);
+              const cls = raw > 0 ? "pos" : (raw < 0 ? "neg" : "");
+              return `
+                <tr>
+                  <td><strong>${s.name}</strong></td>
+                  <td class="${cls}">${s.avg_move || fmtNum(raw, 2) + "%"}</td>
+                  <td>${s.count || 0}</td>
+                </tr>
+              `;
+            }).join("")}
+          </tbody>
+        </table>
+      `;
+    }
 
-/* START */
-(async()=>{
- await loadManifest();
- await loadSnapshot();
-})();
-</script>
+    function renderContent() {
+      if (!currentData) return;
+      const area = document.getElementById("contentArea");
+      const setups = currentData.setups || {};
+      const bull = currentData.options_bullish || setups.bullish || [];
+      const bear = currentData.options_bearish || setups.bearish || [];
+      const eq = currentData.equity_intraday || [];
+      const idx = currentData.index_trades || [];
+
+      if (activeTab === "ALL_SETUPS") {
+        const html =
+          renderSeparateSection("Bullish Setups", bull) +
+          renderSeparateSection("Bearish Setups", bear) +
+          renderSeparateSection("Equity Setups", eq);
+        area.innerHTML = html || `<div class="card">No matching setups found for current filter.</div>`;
+      } else if (activeTab === "BULLISH") {
+        area.innerHTML = renderSetupCards(bull);
+      } else if (activeTab === "BEARISH") {
+        area.innerHTML = renderSetupCards(bear);
+      } else if (activeTab === "EQUITY") {
+        area.innerHTML = renderSetupCards(eq);
+      } else if (activeTab === "INDEX") {
+        area.innerHTML = renderSetupCards(idx);
+      } else if (activeTab === "RANKED") {
+        area.innerHTML = renderRankedTable(currentData.ranked_stocks || []);
+      } else if (activeTab === "SECTORS") {
+        area.innerHTML = renderSectorsTable(currentData.sectors || []);
+      }
+    }
+
+    async function loadManifest() {
+      try {
+        const res = await fetch("data/manifest.json?t=" + Date.now());
+        if (!res.ok) return;
+        const man = await res.json();
+        const sel = document.getElementById("snapshotSelect");
+        const snaps = man.snapshots || [];
+        sel.innerHTML = `<option value="data/latest.json">Latest Run</option>` + snaps.map(s =>
+          `<option value="${s.file}">${s.date} (${s.mode})</option>`
+        ).join("");
+      } catch (_) {}
+    }
+
+    async function loadSnapshot(path = "data/latest.json") {
+      const area = document.getElementById("contentArea");
+      try {
+        const res = await fetch(`${path}?t=` + Date.now());
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        currentData = await res.json();
+        document.getElementById("dashTitle").textContent = currentData.title || "NSE/BSE & F&O Quant Screener Terminal";
+        document.getElementById("dashMeta").textContent =
+          `Mode: ${currentData.mode || "—"} · Generated: ${currentData.generated_at_ist || "—"} · Session: ${currentData.session_date || "—"}`;
+        renderKPIs(currentData);
+        renderContent();
+      } catch (err) {
+        area.innerHTML = `<div class="card">Unable to load screener data (${err.message}). Run the screener workflow to generate <code>docs/data/latest.json</code>.</div>`;
+      }
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeTab = btn.dataset.tab;
+        renderContent();
+      });
+    });
+
+    document.getElementById("snapshotSelect").addEventListener("change", e => loadSnapshot(e.target.value));
+    document.getElementById("searchInput").addEventListener("input", renderContent);
+    document.getElementById("regimeFilter").addEventListener("change", renderContent);
+    document.getElementById("rrFilter").addEventListener("change", renderContent);
+    document.getElementById("refreshBtn").addEventListener("click", () => {
+      loadSnapshot(document.getElementById("snapshotSelect").value);
+    });
+
+    document.getElementById("autoRefreshBtn").addEventListener("click", btn => {
+      if (autoRefreshTimer) {
+        clearInterval(autoRefreshTimer);
+        autoRefreshTimer = null;
+        btn.textContent = "Auto-Refresh: OFF";
+        btn.classList.remove("active");
+      } else {
+        autoRefreshTimer = setInterval(() => {
+          loadSnapshot(document.getElementById("snapshotSelect").value);
+        }, 15000);
+        btn.textContent = "Auto-Refresh: 15s";
+        btn.classList.add("active");
+      }
+    });
+
+    loadManifest();
+    loadSnapshot("data/latest.json");
+  </script>
 </body>
 </html>
