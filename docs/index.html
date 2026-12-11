@@ -15,7 +15,6 @@
       --accent: #38bdf8;
       --bull: #10b981;
       --bear: #ef4444;
-      --warn: #f59e0b;
     }
 
     * {
@@ -37,7 +36,7 @@
       width: 100%;
       max-width: 1380px;
       margin: 0 auto;
-      padding: 14px;
+      padding: 12px;
     }
 
     .topbar {
@@ -56,14 +55,13 @@
 
     .title-wrap {
       min-width: 0;
-      flex: 1 1 260px;
+      flex: 1 1 240px;
     }
 
     .title-wrap h1 {
       margin: 0;
       font-size: 18px;
       font-weight: 700;
-      letter-spacing: 0.2px;
     }
 
     .meta-sub {
@@ -77,6 +75,13 @@
       flex-wrap: wrap;
       gap: 8px;
       align-items: center;
+      width: 100%;
+    }
+
+    @media (min-width: 768px) {
+      .controls {
+        width: auto;
+      }
     }
 
     select, input, button {
@@ -86,6 +91,10 @@
       border-radius: 6px;
       padding: 7px 10px;
       font-size: 12px;
+    }
+
+    input {
+      flex: 1 1 160px;
     }
 
     button {
@@ -101,14 +110,27 @@
 
     .kpis {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 10px;
       margin-bottom: 12px;
       width: 100%;
     }
 
+    @media (min-width: 768px) {
+      .kpis {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 1100px) {
+      .kpis {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+      }
+    }
+
     .kpi {
       min-width: 0;
+      width: 100%;
       background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 8px;
@@ -119,7 +141,6 @@
       font-size: 11px;
       color: var(--muted);
       text-transform: uppercase;
-      letter-spacing: 0.4px;
     }
 
     .kpi-val {
@@ -184,9 +205,15 @@
 
     .inspector-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 8px;
       font-size: 12px;
+    }
+
+    @media (min-width: 768px) {
+      .inspector-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
     }
 
     .inspector-box {
@@ -225,9 +252,21 @@
 
     .cards-row {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      grid-template-columns: minmax(0, 1fr);
       gap: 12px;
       width: 100%;
+    }
+
+    @media (min-width: 768px) {
+      .cards-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 1150px) {
+      .cards-row {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
     }
 
     .card {
@@ -238,7 +277,6 @@
       border-radius: 10px;
       padding: 13px;
       cursor: pointer;
-      transition: border-color 0.15s ease;
     }
 
     .card:hover {
