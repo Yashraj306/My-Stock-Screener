@@ -45,6 +45,10 @@ from market import (
 from notify import send_alert
 from option_strategy import select_option_strategy
 from options_data import build_upstox_smartlists_and_movers, chain_upstox
+from quant_live_tick_engine import LiveTickAggregator
+from quant_oi_execution_engine import analyze_oi_and_execution
+from quant_regime_engine import analyze_stock_regime_and_signals
+from quant_risk_engine import evaluate_trade_risk
 from setups import btst_bearish_score, btst_rally_score, position_size
 from tech import clean_ohlcv, compute_indicators
 from tracker import (
@@ -104,6 +108,7 @@ _BSE_SET = set(BSE_STOCKS_UNIVERSE)
 _WARNED_UPSTOX_KEYS: set[str] = set()
 _WARNED_YF_COUNT = 0
 _WARNED_MCP_COUNT = 0
+_TICK_AGGREGATOR = LiveTickAggregator()
 
 
 def _passes_liquidity_and_movement_filter(
@@ -627,6 +632,14 @@ def _apply_live_quotes_to_candles(
         if prev_c > 0:
             chg_pct = ((ltp - prev_c) / prev_c) * 100.0
 
+        _TICK_AGGREGATOR.on_tick(
+            symbol=sym,
+            ltp=ltp,
+            qty=vol if vol > 0 else 1.0,
+            oi=float(q.get("oi") or 0.0),
+            prev_close=prev_c,
+        )
+
         applied[sym] = {
             "close": round(ltp, 2),
             "open": round(o_px, 2),
@@ -718,6 +731,8 @@ def load_candles_1y() -> tuple[dict[str, pd.DataFrame], str, dict[str, dict[str,
         parts.append("YFINANCE_1Y")
     source_label = " + ".join(parts) + " (NSE+BSE)"
     return candles, source_label, live_overrides
+
+
 def _compute_intraday_gap_and_orb(
     sym: str,
     q: dict[str, Any],
@@ -1072,6 +1087,43 @@ def _build_stock_setup(
 
     enriched_chain = enrich_chain_summary(chain_summary, price_chg_pct=chg_pct, chain_df=chain_df)
 
+    # --- Quant Modules Integration (Regime/MR, Risk/Sizing, OI/Execution, Live Tick) ---
+    opens_list = [float(x) for x in pd.to_numeric(df["Open"], errors="coerce").dropna().tolist()]
+    highs_list = [float(x) for x in pd.to_numeric(df["High"], errors="coerce").dropna().tolist()]
+    lows_list = [float(x) for x in pd.to_numeric(df["Low"], errors="coerce").dropna().tolist()]
+    closes_list = [float(x) for x in pd.to_numeric(df["Close"], errors="coerce").dropna().tolist()]
+    vols_list = [float(x) for x in pd.to_numeric(df["Volume"], errors="coerce").fillna(0.0).tolist()]
+
+    q_regime = analyze_stock_regime_and_signals(
+        symbol=sym,
+        opens=opens_list,
+        highs=highs_list,
+        lows=lows_list,
+        closes=closes_list,
+        volumes=vols_list,
+        index_return_5d=nifty_5d_pct,
+    )
+    q_risk = evaluate_trade_risk(
+        symbol=sym,
+        side="BULLISH" if is_bull else "BEARISH",
+        entry=close,
+        stop_loss=sl,
+        target_1=pa_t1,
+        target_2=pa_t2,
+        capital=float(CAPITAL) if CAPITAL_CONFIGURED else 100000.0,
+        max_risk_pct=float(RISK_PCT) * 100.0 if float(RISK_PCT) <= 1.0 else float(RISK_PCT),
+    )
+    q_oi_exec = analyze_oi_and_execution(
+        symbol=sym,
+        spot_price=close,
+        side="BULLISH" if is_bull else "BEARISH",
+        price_change_pct=chg_pct,
+        oi_wall_strike=oi_t,
+        order_qty=max(int(sizing.get("qty") or 1), 1),
+        avg_daily_vol=avg_turnover / close if close > 0 else 1_000_000.0,
+    )
+    live_q_state = _TICK_AGGREGATOR.get_quote(sym)
+
     return {
         "symbol": sym,
         "sector": sector,
@@ -1103,6 +1155,7 @@ def _build_stock_setup(
         "rsi": round(rsi, 1),
         "vol_ratio": round(vol_ratio, 2),
         "vwap": round(float(vwap), 2) if (vwap is not None and float(vwap) > 0) else None,
+        "tick_delta": live_q_state.get("tick_delta", 0.0),
         "ema20": round(ema20, 2),
         "ema50": round(ema50, 2),
         "rs_score": rs_score,
@@ -1117,6 +1170,9 @@ def _build_stock_setup(
         "gap_meta": gap_meta or {},
         "sparkline_10d": pa_extra["sparkline_10d"],
         "setup_tags": pa_extra["setup_tags"],
+        "quant_regime": q_regime,
+        "quant_risk": q_risk,
+        "quant_oi_execution": q_oi_exec,
         **sizing,
     }
 
@@ -1478,7 +1534,6 @@ def run_screener():
                     already.add(id(item))
         return picked
 
-    # Strictly 10 Bullish + 10 Bearish Option Setups (20 total)
     options_bullish = _select_sector_balanced(bull_candidates, limit=10, max_per_sector=2)
     options_bearish = _select_sector_balanced(bear_candidates, limit=10, max_per_sector=2)
 
@@ -1493,12 +1548,10 @@ def run_screener():
         if str(x.get("symbol") or "").upper() not in used_syms
     ]
 
-    # Strictly 20 Equity Setups: 10 Bullish + 10 Bearish (sector-wise balanced)
     intraday_bullish = _select_sector_balanced(eq_bull_pool, limit=10, max_per_sector=2)
     intraday_bearish = _select_sector_balanced(eq_bear_pool, limit=10, max_per_sector=2)
     equity_intraday = intraday_bullish + intraday_bearish
 
-    # Full rank-ordered and sector-grouped list for all analyzed stocks
     all_evaluated_stocks: list[dict[str, Any]] = []
     seen_eval_syms: set[str] = set()
     for item in (bull_candidates + bear_candidates):
@@ -1619,6 +1672,7 @@ def run_screener():
         "intraday_bearish": intraday_bearish,
         "ranked_stocks": ranked_stocks,
         "stocks_by_sector": stocks_by_sector,
+        "live_tick_snapshot": _TICK_AGGREGATOR.snapshot_all(),
     }
 
     eval_summary = evaluate_signals_chronologically(candles_by_symbol=candles)
