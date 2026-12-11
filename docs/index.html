@@ -144,6 +144,48 @@
       font-size: 12px;
     }
 
+    .inspector {
+      display: none;
+      background: var(--panel-2);
+      border: 1px solid var(--accent);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+
+    .inspector.open {
+      display: block;
+    }
+
+    .inspector-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .inspector-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 8px;
+      font-size: 12px;
+    }
+
+    .inspector-box {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px;
+    }
+
+    .inspector-box span {
+      display: block;
+      font-size: 10px;
+      color: var(--muted);
+    }
+
     .section-box {
       display: block;
       width: 100%;
@@ -175,6 +217,12 @@
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 13px;
+      cursor: pointer;
+      transition: border-color 0.15s ease;
+    }
+
+    .card:hover {
+      border-color: var(--accent);
     }
 
     .card-head {
@@ -340,6 +388,14 @@
       </select>
     </div>
 
+    <div id="setupInspector" class="inspector">
+      <div class="inspector-head">
+        <div><strong id="inspTitle">Setup Inspector</strong> <span id="inspSub" class="meta-sub"></span></div>
+        <button id="closeInspectorBtn" type="button">Close</button>
+      </div>
+      <div id="inspGrid" class="inspector-grid"></div>
+    </div>
+
     <div id="contentArea"></div>
 
     <div class="disclaimer">
@@ -351,10 +407,36 @@
     let currentData = null;
     let activeTab = "ALL_SETUPS";
     let autoRefreshTimer = null;
+    const renderedCardsStore = [];
 
     function fmtNum(v, decimals = 2) {
       if (v === null || v === undefined || v === "" || Number.isNaN(Number(v))) return "—";
       return Number(v).toFixed(decimals);
+    }
+
+    function openInspector(item) {
+      if (!item) return;
+      const box = document.getElementById("setupInspector");
+      document.getElementById("inspTitle").textContent = `${item.symbol || "—"} (${item.sector || "OTHER"}) — ${item.side || "—"}`;
+      document.getElementById("inspSub").textContent = `Regime: ${item.market_regime || "—"} · R:R: ${item.rr_ratio ?? "—"}R`;
+
+      const riskInfo = item.quant_risk || {};
+      const execInfo = item.quant_oi_execution?.execution || {};
+      const boxes = [
+        { label: "Entry / LTP", val: `${fmtNum(item.entry)} / ${fmtNum(item.ltp ?? item.entry)}` },
+        { label: "Stop Loss", val: fmtNum(item.stop_loss) },
+        { label: "Target 1 / 2", val: `${fmtNum(item.pa_target_1 ?? item.target_1)} / ${fmtNum(item.pa_target_2 ?? item.target_2)}` },
+        { label: "OI Target", val: fmtNum(item.oi_target) },
+        { label: "Suggested Qty", val: riskInfo.suggested_qty ?? item.qty ?? "—" },
+        { label: "Max Risk (₹)", val: riskInfo.max_loss_amount !== undefined ? `₹${fmtNum(riskInfo.max_loss_amount)}` : "—" },
+        { label: "Exec / TWAP", val: `${execInfo.style || "—"} (${execInfo.twap_slices ?? "—"} slices)` },
+        { label: "VWAP / Tick Δ", val: `${fmtNum(item.vwap)} / ${fmtNum(item.tick_delta, 0)}` }
+      ];
+
+      document.getElementById("inspGrid").innerHTML = boxes.map(b => `
+        <div class="inspector-box"><span>${b.label}</span><strong>${b.val}</strong></div>
+      `).join("");
+      box.classList.add("open");
     }
 
     function formatSetupMetaBadges(item) {
@@ -433,12 +515,13 @@
       }
 
       return `<div class="cards-row">` + filtered.map(it => {
+        const idx = renderedCardsStore.push(it) - 1;
         const isBull = String(it.side || "").toUpperCase() === "BULLISH";
         const pillCls = isBull ? "pill-bull" : "pill-bear";
         const prob = it.move_probability_pct !== undefined ? `${fmtNum(it.move_probability_pct, 1)}%` : "—";
         const livePrice = it.ltp !== undefined && it.ltp !== null ? ` · LTP ${fmtNum(it.ltp)}` : "";
         return `
-          <div class="card">
+          <div class="card" data-card-idx="${idx}">
             <div class="card-head">
               <div>
                 <span class="sym">${it.symbol || "—"}</span>
@@ -557,6 +640,7 @@
 
     function renderContent() {
       if (!currentData) return;
+      renderedCardsStore.length = 0;
       const area = document.getElementById("contentArea");
       const setups = currentData.setups || {};
       const bull = currentData.options_bullish || setups.bullish || [];
@@ -613,6 +697,19 @@
         area.innerHTML = `<div class="card">Unable to load screener data (${err.message}). Run the screener workflow to generate <code>docs/data/latest.json</code>.</div>`;
       }
     }
+
+    document.getElementById("contentArea").addEventListener("click", e => {
+      const cardEl = e.target.closest(".card[data-card-idx]");
+      if (!cardEl) return;
+      const idx = Number(cardEl.dataset.cardIdx);
+      if (!Number.isNaN(idx) && renderedCardsStore[idx]) {
+        openInspector(renderedCardsStore[idx]);
+      }
+    });
+
+    document.getElementById("closeInspectorBtn").addEventListener("click", () => {
+      document.getElementById("setupInspector").classList.remove("open");
+    });
 
     document.querySelectorAll(".tab-btn").forEach(btn => {
       btn.addEventListener("click", () => {
