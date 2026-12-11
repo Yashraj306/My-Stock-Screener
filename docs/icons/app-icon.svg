@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="512"
+     height="512"
+     viewBox="0 0 512 512">
+
+  <rect width="512" height="512" rx="110" fill="#070b14"/>
+
+  <rect x="48" y="48" width="416" height="416"
+        rx="88" fill="#111e33"
+        stroke="#263e60" stroke-width="8"/>
+
+  <path d="M112 350 L190 270 L250 310 L365 165"
+        fill="none"
+        stroke="#38bdf8"
+        stroke-width="25"
+        stroke-linecap="round"
+        stroke-linejoin="round"/>
+
+  <path d="M300 165 H365 V230"
+        fill="none"
+        stroke="#38bdf8"
+        stroke-width="25"
+        stroke-linecap="round"
+        stroke-linejoin="round"/>
+
+  <path d="M112 390 H400"
+        stroke="#10b981"
+        stroke-width="15"
+        stroke-linecap="round"/>
+
+  <text x="256" y="445"
+        text-anchor="middle"
+        font-family="Arial, sans-serif"
+        font-size="42"
+        font-weight="bold"
+        fill="#e6edf7">QUANT</text>
+</svg>
