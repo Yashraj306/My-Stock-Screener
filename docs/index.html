@@ -1,128 +1,222 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#070b14">
+  <meta name="description" content="NSE BSE and F&O Quantitative Screener Dashboard">
   <title>NSE/BSE & F&O Quant Screener Terminal</title>
+
   <style>
     :root {
       --bg: #070b14;
       --panel: #0e1626;
-      --panel-2: #131e33;
-      --border: #1e2d4a;
+      --panel2: #131e33;
+      --panel3: #19263d;
+      --border: #24344f;
       --text: #e6edf7;
-      --muted: #8fa1bf;
+      --muted: #91a1bb;
       --accent: #38bdf8;
       --bull: #10b981;
       --bear: #ef4444;
+      --gold: #f5bd55;
+      --radius: 12px;
     }
 
     * {
       box-sizing: border-box;
     }
 
-    html, body {
-      margin: 0;
-      padding: 0;
+    html {
       width: 100%;
+      min-height: 100%;
       overflow-x: hidden;
-      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.45;
+      scroll-behavior: smooth;
     }
 
-    .container {
-      width: 100%;
-      max-width: 1380px;
-      margin: 0 auto;
-      padding: 12px;
-    }
-
-    .topbar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px 14px;
-      margin-bottom: 12px;
-      width: 100%;
-    }
-
-    .title-wrap {
-      min-width: 0;
-      flex: 1 1 240px;
-    }
-
-    .title-wrap h1 {
+    body {
       margin: 0;
-      font-size: 18px;
-      font-weight: 700;
-    }
-
-    .meta-sub {
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 3px;
-    }
-
-    .controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
       width: 100%;
-    }
-
-    @media (min-width: 768px) {
-      .controls {
-        width: auto;
-      }
-    }
-
-    select, input, button {
-      background: var(--panel-2);
+      min-width: 0;
+      overflow-x: hidden;
+      background:
+        radial-gradient(circle at top right, rgba(56,189,248,.07), transparent 32%),
+        var(--bg);
       color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 7px 10px;
-      font-size: 12px;
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", Roboto, sans-serif;
+      line-height: 1.5;
     }
 
-    input {
-      flex: 1 1 160px;
+    button, input, select {
+      font: inherit;
+    }
+
+    button, select, input {
+      max-width: 100%;
     }
 
     button {
       cursor: pointer;
-      font-weight: 600;
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    .card:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1500px;
+      margin: 0 auto;
+      padding: 14px;
+    }
+
+    /* TOP BAR */
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      width: 100%;
+      padding: 15px;
+      margin-bottom: 14px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    .title-wrap {
+      flex: 1 1 250px;
+      min-width: 0;
+    }
+
+    .title-wrap h1 {
+      margin: 0;
+      font-size: clamp(17px, 2.5vw, 23px);
+      font-weight: 800;
+      letter-spacing: -.4px;
+      overflow-wrap: anywhere;
+    }
+
+    .meta-sub {
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 4px;
+      overflow-wrap: anywhere;
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      width: 100%;
+      min-width: 0;
+    }
+
+    .controls input {
+      flex: 1 1 170px;
+      min-width: 0;
+    }
+
+    .controls select {
+      flex: 1 1 140px;
+      min-width: 0;
+    }
+
+    select, input, button {
+      min-height: 38px;
+      padding: 8px 11px;
+      color: var(--text);
+      background: var(--panel2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 12px;
+    }
+
+    input::placeholder {
+      color: #71819c;
+    }
+
+    button {
+      font-weight: 700;
+      transition: .2s ease;
+    }
+
+    button:hover {
+      border-color: var(--accent);
     }
 
     button.active {
-      background: var(--accent);
       color: #04101c;
+      background: var(--accent);
       border-color: var(--accent);
     }
+
+    @media (min-width: 900px) {
+      .controls {
+        width: auto;
+        max-width: 65%;
+      }
+    }
+
+    /* STATUS */
+
+    .status-line {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 9px 12px;
+      margin-bottom: 14px;
+      color: var(--muted);
+      background: rgba(14,22,38,.8);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font-size: 11px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      flex: 0 0 8px;
+      border-radius: 50%;
+      background: var(--gold);
+    }
+
+    .status-dot.ok {
+      background: var(--bull);
+      box-shadow: 0 0 8px rgba(16,185,129,.5);
+    }
+
+    .status-dot.error {
+      background: var(--bear);
+    }
+
+    /* KPI */
 
     .kpis {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 10px;
-      margin-bottom: 12px;
       width: 100%;
+      margin-bottom: 15px;
     }
 
-    @media (min-width: 768px) {
+    @media (min-width: 650px) {
       .kpis {
         grid-template-columns: repeat(3, minmax(0, 1fr));
       }
     }
 
-    @media (min-width: 1100px) {
+    @media (min-width: 1050px) {
       .kpis {
         grid-template-columns: repeat(6, minmax(0, 1fr));
       }
@@ -130,303 +224,545 @@
 
     .kpi {
       min-width: 0;
-      width: 100%;
-      background: var(--panel);
+      padding: 12px;
+      background: linear-gradient(145deg, var(--panel2), var(--panel));
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 10px 12px;
+      border-radius: 10px;
     }
 
     .kpi-label {
-      font-size: 11px;
       color: var(--muted);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .6px;
       text-transform: uppercase;
     }
 
     .kpi-val {
-      font-size: 15px;
-      font-weight: 700;
-      margin-top: 4px;
+      margin-top: 5px;
+      font-size: clamp(14px, 2vw, 18px);
+      font-weight: 800;
+      overflow-wrap: anywhere;
     }
 
     .kpi-sub {
-      font-size: 11px;
+      margin-top: 3px;
       color: var(--muted);
-      margin-top: 2px;
+      font-size: 10px;
+      overflow-wrap: anywhere;
     }
 
     .pos { color: var(--bull); }
     .neg { color: var(--bear); }
 
+    /* TABS */
+
     .tabs {
       display: flex;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
       gap: 8px;
-      margin-bottom: 12px;
       width: 100%;
+      margin-bottom: 13px;
+      padding-bottom: 5px;
+      overflow-x: auto;
+      scrollbar-width: thin;
     }
+
+    .tab-btn {
+      flex: 0 0 auto;
+      white-space: nowrap;
+      padding: 9px 13px;
+    }
+
+    /* FILTERS */
 
     .sub-filters {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
       align-items: center;
+      gap: 8px;
+      width: 100%;
+      padding: 11px;
       margin-bottom: 14px;
-      padding: 8px 12px;
       background: var(--panel);
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: 10px;
       font-size: 12px;
-      width: 100%;
     }
+
+    .sub-filters label {
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .sub-filters select {
+      min-width: 125px;
+    }
+
+    .filter-count {
+      margin-left: auto;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    /* INSPECTOR */
 
     .inspector {
       display: none;
-      background: var(--panel-2);
-      border: 1px solid var(--accent);
-      border-radius: 10px;
-      padding: 12px 14px;
-      margin-bottom: 14px;
       width: 100%;
+      padding: 15px;
+      margin-bottom: 15px;
+      background: linear-gradient(145deg, #172740, var(--panel));
+      border: 1px solid var(--accent);
+      border-radius: var(--radius);
+      scroll-margin-top: 12px;
     }
 
     .inspector.open {
       display: block;
+      animation: showPanel .2s ease;
+    }
+
+    @keyframes showPanel {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     .inspector-head {
       display: flex;
       flex-wrap: wrap;
-      justify-content: space-between;
       align-items: center;
-      gap: 8px;
-      margin-bottom: 8px;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .inspector-head h2 {
+      margin: 0;
+      font-size: 17px;
+      overflow-wrap: anywhere;
     }
 
     .inspector-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
-      font-size: 12px;
+      gap: 9px;
     }
 
-    @media (min-width: 768px) {
+    @media (min-width: 700px) {
       .inspector-grid {
         grid-template-columns: repeat(4, minmax(0, 1fr));
       }
     }
 
     .inspector-box {
-      background: var(--panel);
+      min-width: 0;
+      padding: 10px;
+      background: rgba(7,11,20,.65);
       border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 8px;
+      border-radius: 8px;
+      overflow-wrap: anywhere;
     }
 
     .inspector-box span {
       display: block;
-      font-size: 10px;
+      margin-bottom: 4px;
       color: var(--muted);
+      font-size: 10px;
     }
 
+    .inspector-box strong {
+      font-size: 12px;
+      overflow-wrap: anywhere;
+    }
+
+    .inspector-note {
+      margin-top: 12px;
+      padding: 11px;
+      color: var(--muted);
+      background: rgba(7,11,20,.55);
+      border-radius: 8px;
+      font-size: 12px;
+      overflow-wrap: anywhere;
+    }
+
+    /* CONTENT AND SECTIONS */
+
     #contentArea {
+      display: block;
       width: 100%;
+      min-width: 0;
     }
 
     .section-box {
       display: block;
       width: 100%;
-      margin-bottom: 18px;
+      min-width: 0;
+      margin-bottom: 20px;
     }
 
     .section-title {
-      font-size: 15px;
-      font-weight: 700;
-      margin: 0 0 10px 0;
-      padding: 8px 12px;
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-      border-radius: 8px;
       width: 100%;
+      padding: 10px 13px;
+      margin: 0 0 12px;
+      color: var(--text);
+      background: var(--panel2);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 800;
     }
+
+    /* IMPORTANT RESPONSIVE CARD FIX */
 
     .cards-row {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
+      align-items: stretch;
       gap: 12px;
       width: 100%;
+      min-width: 0;
     }
 
-    @media (min-width: 768px) {
+    @media (min-width: 720px) {
       .cards-row {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
 
-    @media (min-width: 1150px) {
+    @media (min-width: 1120px) {
       .cards-row {
         grid-template-columns: repeat(3, minmax(0, 1fr));
       }
     }
 
     .card {
-      min-width: 0;
+      display: block;
       width: 100%;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 10px;
+      min-width: 0;
+      max-width: 100%;
       padding: 13px;
+      background: linear-gradient(145deg, var(--panel), #101a2c);
+      border: 1px solid var(--border);
+      border-radius: 11px;
       cursor: pointer;
+      transition: border-color .2s ease, transform .2s ease;
+      overflow: hidden;
     }
 
     .card:hover {
       border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .card:active {
+      transform: scale(.995);
     }
 
     .card-head {
       display: flex;
+      align-items: flex-start;
       justify-content: space-between;
-      align-items: center;
+      flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
+    }
+
+    .symbol-wrap {
+      min-width: 0;
+      overflow-wrap: anywhere;
     }
 
     .sym {
-      font-size: 15px;
-      font-weight: 700;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: .2px;
     }
 
     .sec-tag {
-      font-size: 11px;
-      color: var(--muted);
-      background: var(--panel-2);
-      border: 1px solid var(--border);
+      display: inline-block;
+      margin-left: 5px;
       padding: 2px 7px;
-      border-radius: 4px;
-      margin-left: 4px;
+      color: var(--muted);
+      background: var(--panel2);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      font-size: 10px;
     }
 
     .side-pill {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 2px 8px;
+      display: inline-block;
+      max-width: 100%;
+      padding: 4px 9px;
       border-radius: 999px;
-      white-space: nowrap;
+      font-size: 10px;
+      font-weight: 800;
+      white-space: normal;
+      overflow-wrap: anywhere;
     }
 
     .pill-bull {
-      background: rgba(16, 185, 129, 0.16);
       color: var(--bull);
-      border: 1px solid rgba(16, 185, 129, 0.35);
+      background: rgba(16,185,129,.13);
+      border: 1px solid rgba(16,185,129,.32);
     }
 
     .pill-bear {
-      background: rgba(239, 68, 68, 0.16);
       color: var(--bear);
-      border: 1px solid rgba(239, 68, 68, 0.35);
+      background: rgba(239,68,68,.13);
+      border: 1px solid rgba(239,68,68,.32);
     }
 
     .levels {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 6px;
-      background: var(--panel-2);
-      border-radius: 7px;
-      padding: 8px;
+      gap: 11px 8px;
+      width: 100%;
+      padding: 11px;
       margin: 8px 0;
-      font-size: 12px;
+      background: var(--panel2);
+      border: 1px solid rgba(36,52,79,.6);
+      border-radius: 8px;
     }
 
     .levels > div {
       min-width: 0;
+      overflow-wrap: anywhere;
     }
 
     .levels span {
       display: block;
-      font-size: 10px;
+      margin-bottom: 2px;
       color: var(--muted);
+      font-size: 10px;
+    }
+
+    .levels strong {
+      display: block;
+      font-size: 11px;
+      font-weight: 750;
+      overflow-wrap: anywhere;
     }
 
     .meta-badges {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 8px;
+      gap: 5px;
+      width: 100%;
+      margin-top: 9px;
     }
 
     .badge {
-      font-size: 11px;
-      padding: 2px 7px;
-      border-radius: 4px;
-      background: rgba(148, 163, 184, 0.14);
-      border: 1px solid rgba(148, 163, 184, 0.25);
-      color: var(--text);
+      display: inline-block;
+      max-width: 100%;
+      padding: 3px 7px;
+      color: #cbd6e8;
+      background: rgba(148,163,184,.12);
+      border: 1px solid rgba(148,163,184,.18);
+      border-radius: 5px;
+      font-size: 10px;
+      overflow-wrap: anywhere;
     }
 
     .why {
-      margin-top: 8px;
-      font-size: 12px;
+      margin-top: 9px;
       color: var(--muted);
+      font-size: 11px;
+      line-height: 1.5;
+      overflow-wrap: anywhere;
     }
+
+    .click-hint {
+      margin-top: 8px;
+      color: #6f829f;
+      font-size: 10px;
+    }
+
+    /* TABLES */
 
     .table-wrap {
       width: 100%;
+      max-width: 100%;
       overflow-x: auto;
       background: var(--panel);
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: 10px;
+      -webkit-overflow-scrolling: touch;
     }
 
     table {
       width: 100%;
+      min-width: 850px;
       border-collapse: collapse;
-      font-size: 12px;
+      font-size: 11px;
+      white-space: nowrap;
     }
 
     th, td {
-      padding: 8px 10px;
+      padding: 10px 11px;
       border-bottom: 1px solid var(--border);
       text-align: left;
     }
 
     th {
-      background: var(--panel-2);
+      position: sticky;
+      top: 0;
+      z-index: 1;
       color: var(--muted);
-      font-weight: 600;
+      background: var(--panel2);
+      font-weight: 750;
+    }
+
+    tbody tr:hover {
+      background: rgba(56,189,248,.06);
+    }
+
+    .empty-state {
+      width: 100%;
+      padding: 24px 15px;
+      color: var(--muted);
+      text-align: center;
+      background: var(--panel);
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      font-size: 13px;
     }
 
     .disclaimer {
-      margin-top: 18px;
-      padding: 10px 12px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--panel);
-      color: var(--muted);
-      font-size: 11px;
       width: 100%;
+      padding: 13px;
+      margin-top: 20px;
+      color: var(--muted);
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font-size: 11px;
+    }
+
+    /* MOBILE */
+
+    @media (max-width: 480px) {
+      .container {
+        padding: 9px;
+      }
+
+      .topbar {
+        padding: 11px;
+        gap: 10px;
+      }
+
+      .controls {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .controls input {
+        grid-column: 1 / -1;
+        width: 100%;
+      }
+
+      .controls select,
+      .controls button {
+        width: 100%;
+        min-width: 0;
+      }
+
+      .kpis {
+        gap: 7px;
+      }
+
+      .kpi {
+        padding: 9px;
+      }
+
+      .tabs {
+        gap: 6px;
+      }
+
+      .tab-btn {
+        padding: 8px 10px;
+        font-size: 11px;
+      }
+
+      .sub-filters {
+        gap: 7px;
+      }
+
+      .sub-filters select {
+        flex: 1 1 110px;
+        min-width: 0;
+      }
+
+      .card {
+        padding: 11px;
+      }
+
+      .levels {
+        gap: 9px 6px;
+        padding: 9px;
+      }
+
+      .levels span {
+        font-size: 9px;
+      }
+
+      .levels strong {
+        font-size: 10px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+      }
     }
   </style>
 </head>
+
 <body>
-  <div class="container">
-    <div class="topbar">
+  <main class="container">
+
+    <header class="topbar">
       <div class="title-wrap">
         <h1 id="dashTitle">NSE/BSE & F&O Quant Screener Terminal</h1>
         <div class="meta-sub" id="dashMeta">Loading latest snapshot...</div>
       </div>
+
       <div class="controls">
         <select id="snapshotSelect" title="Select historical snapshot">
           <option value="data/latest.json">Latest Run</option>
         </select>
-        <input id="searchInput" type="text" placeholder="Search symbol or sector..." />
-        <button id="autoRefreshBtn" type="button">Auto-Refresh: OFF</button>
-        <button id="refreshBtn" type="button">Reload</button>
+
+        <input
+          id="searchInput"
+          type="search"
+          placeholder="Search symbol, sector, side..."
+          autocomplete="off"
+        >
+
+        <button id="autoRefreshBtn" type="button">
+          Auto-Refresh: OFF
+        </button>
+
+        <button id="refreshBtn" type="button">
+          Reload
+        </button>
       </div>
+    </header>
+
+    <div class="status-line" aria-live="polite">
+      <span id="statusDot" class="status-dot"></span>
+      <strong id="statusText">Connecting to data source</strong>
+      <span id="statusDetail">Please wait...</span>
+      <span id="lastUpdated"></span>
     </div>
 
-    <div class="kpis" id="kpiGrid"></div>
+    <section class="kpis" id="kpiGrid"></section>
 
-    <div class="tabs" id="tabBar">
+    <nav class="tabs" id="tabBar" aria-label="Dashboard sections">
       <button class="tab-btn active" data-tab="ALL_SETUPS" type="button">Top Setups</button>
       <button class="tab-btn" data-tab="BULLISH" type="button">Bullish</button>
       <button class="tab-btn" data-tab="BEARISH" type="button">Bearish</button>
@@ -434,9 +770,9 @@
       <button class="tab-btn" data-tab="INDEX" type="button">Index Views</button>
       <button class="tab-btn" data-tab="RANKED" type="button">All Ranked Stocks</button>
       <button class="tab-btn" data-tab="SECTORS" type="button">Sector Strength</button>
-    </div>
+    </nav>
 
-    <div class="sub-filters">
+    <section class="sub-filters">
       <label for="regimeFilter">Regime:</label>
       <select id="regimeFilter">
         <option value="ALL">All Regimes</option>
@@ -446,105 +782,241 @@
         <option value="HIGH_VOLATILITY">HIGH_VOLATILITY</option>
       </select>
 
-      <label for="rrFilter">Min R:R:</label>
+      <label for="rrFilter">Minimum R:R:</label>
       <select id="rrFilter">
         <option value="0">Any R:R</option>
         <option value="1">1.0R+</option>
         <option value="1.5">1.5R+</option>
         <option value="2">2.0R+</option>
+        <option value="3">3.0R+</option>
       </select>
-    </div>
 
-    <div id="setupInspector" class="inspector">
+      <button id="clearFiltersBtn" type="button">Clear Filters</button>
+
+      <span id="filterCount" class="filter-count"></span>
+    </section>
+
+    <section id="setupInspector" class="inspector" aria-live="polite">
       <div class="inspector-head">
-        <div><strong id="inspTitle">Setup Inspector</strong> <span id="inspSub" class="meta-sub"></span></div>
-        <button id="closeInspectorBtn" type="button">Close</button>
+        <div>
+          <h2 id="inspTitle">Setup Inspector</h2>
+          <div id="inspSub" class="meta-sub"></div>
+        </div>
+        <button id="closeInspectorBtn" type="button">Close ✕</button>
       </div>
+
       <div id="inspGrid" class="inspector-grid"></div>
-    </div>
+      <div id="inspNote" class="inspector-note"></div>
+    </section>
 
-    <div id="contentArea"></div>
+    <section id="contentArea" aria-live="polite">
+      <div class="empty-state">Loading screener data...</div>
+    </section>
 
-    <div class="disclaimer">
-      Analytical & educational market data dashboard only. Metrics, probabilities, levels, and option chain summaries are quantitative references and do not constitute investment or trading advice.
-    </div>
-  </div>
+    <footer class="disclaimer">
+      <strong>Risk Disclaimer:</strong>
+      Analytical and educational market data dashboard only.
+      Metrics, probabilities, levels, OI summaries and quantitative scores
+      are references generated by the screener. They do not constitute
+      investment or trading advice. Always verify live prices, liquidity,
+      expiry, lot size, margin and risk before taking any trade.
+    </footer>
+
+  </main>
 
   <script>
+    "use strict";
+
+    /* =====================================================
+       GLOBAL STATE
+    ===================================================== */
+
     let currentData = null;
     let activeTab = "ALL_SETUPS";
     let autoRefreshTimer = null;
-    const renderedCardsStore = [];
+    let isLoading = false;
+    let renderedCardsStore = [];
+    let lastLoadTime = null;
 
-    function fmtNum(v, decimals = 2) {
-      if (v === null || v === undefined || v === "" || Number.isNaN(Number(v))) return "—";
-      return Number(v).toFixed(decimals);
+    const DEFAULT_SNAPSHOT = "data/latest.json";
+
+    const $ = (id) => document.getElementById(id);
+
+
+    /* =====================================================
+       SAFE HELPERS
+    ===================================================== */
+
+    function escapeHTML(value) {
+      return String(value ?? "").replace(/[&<>"']/g, function(char) {
+        const map = {
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#039;"
+        };
+        return map[char];
+      });
     }
 
-    function openInspector(item) {
-      if (!item) return;
-      const box = document.getElementById("setupInspector");
-      document.getElementById("inspTitle").textContent = `${item.symbol || "—"} (${item.sector || "OTHER"}) — ${item.side || "—"}`;
-      document.getElementById("inspSub").textContent = `Regime: ${item.market_regime || "—"} · R:R: ${item.rr_ratio ?? "—"}R`;
-
-      const riskInfo = item.quant_risk || {};
-      const execInfo = item.quant_oi_execution?.execution || {};
-      const boxes = [
-        { label: "Entry / LTP", val: `${fmtNum(item.entry)} / ${fmtNum(item.ltp ?? item.entry)}` },
-        { label: "Stop Loss", val: fmtNum(item.stop_loss) },
-        { label: "Target 1 / 2", val: `${fmtNum(item.pa_target_1 ?? item.target_1)} / ${fmtNum(item.pa_target_2 ?? item.target_2)}` },
-        { label: "OI Target", val: fmtNum(item.oi_target) },
-        { label: "Suggested Qty", val: riskInfo.suggested_qty ?? item.qty ?? "—" },
-        { label: "Max Risk (₹)", val: riskInfo.max_loss_amount !== undefined ? `₹${fmtNum(riskInfo.max_loss_amount)}` : "—" },
-        { label: "Exec / TWAP", val: `${execInfo.style || "—"} (${execInfo.twap_slices ?? "—"} slices)` },
-        { label: "VWAP / Tick Δ", val: `${fmtNum(item.vwap)} / ${fmtNum(item.tick_delta, 0)}` }
-      ];
-
-      document.getElementById("inspGrid").innerHTML = boxes.map(b => `
-        <div class="inspector-box"><span>${b.label}</span><strong>${b.val}</strong></div>
-      `).join("");
-      box.classList.add("open");
+    function safeText(value, fallback = "—") {
+      if (value === null || value === undefined || value === "") {
+        return fallback;
+      }
+      return escapeHTML(value);
     }
 
-    function formatSetupMetaBadges(item) {
-      const regime = item.market_regime || "RANGE_BOUND";
-      const rr = (item.rr_ratio !== undefined && item.rr_ratio !== null)
-        ? `${Number(item.rr_ratio).toFixed(2)}R`
-        : "—";
-      const align = item.alignment_status || "MIXED";
-      const oiBuildup = (item.chain_summary && item.chain_summary.oi_buildup)
-        ? item.chain_summary.oi_buildup
-        : "";
+    function fmtNum(value, decimals = 2) {
+      if (
+        value === null ||
+        value === undefined ||
+        value === "" ||
+        !Number.isFinite(Number(value))
+      ) {
+        return "—";
+      }
 
-      const parts = [
-        `<span class="badge">Regime: ${regime}</span>`,
-        `<span class="badge">R:R: ${rr}</span>`,
-        `<span class="badge">Flow: ${align}</span>`
-      ];
-      if (oiBuildup && oiBuildup !== "NO_CHAIN") {
-        parts.push(`<span class="badge">OI: ${oiBuildup}</span>`);
-      }
-      if (item.vwap !== undefined && item.vwap !== null) {
-        parts.push(`<span class="badge">VWAP: ${fmtNum(item.vwap)}</span>`);
-      }
-      if (item.tick_delta !== undefined && item.tick_delta !== null) {
-        parts.push(`<span class="badge">Tick Δ: ${fmtNum(item.tick_delta, 0)}</span>`);
-      }
-      return `<div class="meta-badges">${parts.join(" ")}</div>`;
+      return Number(value).toFixed(decimals);
     }
+
+    function fmtPercent(value, decimals = 1) {
+      if (
+        value === null ||
+        value === undefined ||
+        value === "" ||
+        !Number.isFinite(Number(value))
+      ) {
+        return "—";
+      }
+
+      return Number(value).toFixed(decimals) + "%";
+    }
+
+    function getSide(item) {
+      return String(item?.side || "").toUpperCase();
+    }
+
+    function isBullish(item) {
+      return getSide(item).includes("BULL") ||
+             getSide(item).includes("BUY");
+    }
+
+    function getProbability(item) {
+      return fmtPercent(item?.move_probability_pct, 1);
+    }
+
+    function getTarget1(item) {
+      return item?.pa_target_1 ?? item?.target_1;
+    }
+
+    function getTarget2(item) {
+      return item?.pa_target_2 ?? item?.target_2;
+    }
+
+    function getOI(item) {
+      return item?.chain_summary?.oi_buildup ??
+             item?.oi_buildup ??
+             "";
+    }
+
+    function getArray(value) {
+      return Array.isArray(value) ? value : [];
+    }
+
+    function setStatus(type, title, detail = "") {
+      $("statusDot").className = "status-dot " + type;
+      $("statusText").textContent = title;
+      $("statusDetail").textContent = detail;
+    }
+
+    function safeSnapshotPath(path) {
+      const value = String(path || "");
+
+      // Only allow snapshot files inside the data directory.
+      if (
+        value === DEFAULT_SNAPSHOT ||
+        /^data\/[a-zA-Z0-9._/-]+\.json$/.test(value)
+      ) {
+        if (value.includes("..")) return DEFAULT_SNAPSHOT;
+        return value;
+      }
+
+      return DEFAULT_SNAPSHOT;
+    }
+
+
+    /* =====================================================
+       DATA ACCESS
+    ===================================================== */
+
+    function getDataGroups() {
+      const setups = currentData?.setups || {};
+
+      const bull = getArray(
+        currentData?.options_bullish ?? setups.bullish
+      );
+
+      const bear = getArray(
+        currentData?.options_bearish ?? setups.bearish
+      );
+
+      let equity = getArray(currentData?.equity_intraday);
+
+      if (!equity.length) {
+        equity = [
+          ...getArray(currentData?.intraday_bullish),
+          ...getArray(currentData?.intraday_bearish)
+        ];
+      }
+
+      const index = getArray(currentData?.index_trades);
+
+      return { bull, bear, equity, index };
+    }
+
+
+    /* =====================================================
+       KPI RENDERING
+    ===================================================== */
 
     function renderKPIs(data) {
       const s = data.summary || {};
+
       const kpis = [
-        { label: "Mode & Tone", val: `${data.mode || "RUN"} · ${s.breadth_tone || "MIXED"}`, sub: s.breadth_ratio || "" },
-        { label: "NIFTY", val: s.nifty_spot || "—", sub: s.nifty_chg || "" },
-        { label: "BANKNIFTY", val: s.bnf_spot || "—", sub: s.bnf_chg || "" },
-        { label: "FINNIFTY", val: s.fin_spot || "—", sub: s.fin_chg || "" },
-        { label: "Analyzed / Ranked", val: `${s.fo_stocks_analyzed || 0} / ${s.total_ranked_stocks || 0}`, sub: `EMA20: ${s.above_ema20 ?? 0}% · EMA50: ${s.above_ema50 ?? 0}%` },
-        { label: "Data Source", val: s.data_source || "—", sub: `Total Ideas: ${s.ideas_count || 0}` }
+        {
+          label: "Mode & Market Tone",
+          val: `${data.mode || "RUN"} · ${s.breadth_tone || "MIXED"}`,
+          sub: s.breadth_ratio ? `Breadth: ${s.breadth_ratio}` : "Market overview"
+        },
+        {
+          label: "NIFTY",
+          val: safeText(s.nifty_spot),
+          sub: `Change: ${safeText(s.nifty_chg, "—")}`
+        },
+        {
+          label: "BANK NIFTY",
+          val: safeText(s.bnf_spot),
+          sub: `Change: ${safeText(s.bnf_chg, "—")}`
+        },
+        {
+          label: "FIN NIFTY",
+          val: safeText(s.fin_spot),
+          sub: `Change: ${safeText(s.fin_chg, "—")}`
+        },
+        {
+          label: "Analyzed / Ranked",
+          val: `${s.fo_stocks_analyzed ?? 0} / ${s.total_ranked_stocks ?? 0}`,
+          sub: `EMA20: ${s.above_ema20 ?? 0}% · EMA50: ${s.above_ema50 ?? 0}%`
+        },
+        {
+          label: "Data Source",
+          val: safeText(s.data_source),
+          sub: `Total Ideas: ${s.ideas_count ?? 0}`
+        }
       ];
 
-      document.getElementById("kpiGrid").innerHTML = kpis.map(k => `
+      $("kpiGrid").innerHTML = kpis.map(k => `
         <div class="kpi">
           <div class="kpi-label">${k.label}</div>
           <div class="kpi-val">${k.val}</div>
@@ -553,91 +1025,324 @@
       `).join("");
     }
 
-    function filterItems(items) {
-      const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
-      const regimeSel = document.getElementById("regimeFilter").value;
-      const minRR = Number(document.getElementById("rrFilter").value || 0);
 
-      return (items || []).filter(it => {
-        if (q) {
-          const hit = String(it.symbol || "").toLowerCase().includes(q) ||
-                      String(it.sector || "").toLowerCase().includes(q);
-          if (!hit) return false;
-        }
-        if (regimeSel !== "ALL" && String(it.market_regime || "") !== regimeSel) {
+    /* =====================================================
+       FILTERING
+    ===================================================== */
+
+    function filterItems(items) {
+      const query = $("searchInput").value.trim().toLowerCase();
+      const regime = $("regimeFilter").value;
+      const minRR = Number($("rrFilter").value || 0);
+
+      return getArray(items).filter(item => {
+        const searchable = [
+          item.symbol,
+          item.sector,
+          item.side,
+          item.market_regime,
+          item.alignment_status,
+          getOI(item),
+          item.why_trade
+        ].join(" ").toLowerCase();
+
+        if (query && !searchable.includes(query)) {
           return false;
         }
-        if (minRR > 0) {
-          const rrVal = Number(it.rr_ratio ?? 0);
-          if (Number.isNaN(rrVal) || rrVal < minRR) return false;
+
+        if (
+          regime !== "ALL" &&
+          String(item.market_regime || "").toUpperCase() !== regime
+        ) {
+          return false;
         }
+
+        if (minRR > 0) {
+          const rr = Number(item.rr_ratio);
+
+          if (!Number.isFinite(rr) || rr < minRR) {
+            return false;
+          }
+        }
+
         return true;
       });
     }
 
-    function renderSetupCards(items) {
-      const filtered = filterItems(items);
-      if (!filtered.length) {
-        return `<div class="card">No matching setups found for current filter.</div>`;
-      }
-
-      return `<div class="cards-row">` + filtered.map(it => {
-        const idx = renderedCardsStore.push(it) - 1;
-        const isBull = String(it.side || "").toUpperCase() === "BULLISH";
-        const pillCls = isBull ? "pill-bull" : "pill-bear";
-        const prob = it.move_probability_pct !== undefined ? `${fmtNum(it.move_probability_pct, 1)}%` : "—";
-        const livePrice = it.ltp !== undefined && it.ltp !== null ? ` · LTP ${fmtNum(it.ltp)}` : "";
-        return `
-          <div class="card" data-card-idx="${idx}">
-            <div class="card-head">
-              <div>
-                <span class="sym">${it.symbol || "—"}</span>
-                <span class="sec-tag">${it.sector || "OTHER"}</span>
-              </div>
-              <span class="side-pill ${pillCls}">${it.side || "—"} · Prob ${prob}${livePrice}</span>
-            </div>
-            <div class="levels">
-              <div><span>Entry</span><strong>${fmtNum(it.entry)}</strong></div>
-              <div><span>Stop Loss</span><strong>${fmtNum(it.stop_loss)}</strong></div>
-              <div><span>PA T1 / T2</span><strong>${fmtNum(it.pa_target_1 ?? it.target_1)} / ${fmtNum(it.pa_target_2 ?? it.target_2)}</strong></div>
-              <div><span>OI Target</span><strong>${fmtNum(it.oi_target)}</strong></div>
-              <div><span>Support</span><strong>${fmtNum(it.immediate_support)}</strong></div>
-              <div><span>Resistance</span><strong>${fmtNum(it.immediate_resistance)}</strong></div>
-            </div>
-            ${formatSetupMetaBadges(it)}
-            <div class="why">${it.why_trade || ""}</div>
-          </div>
-        `;
-      }).join("") + `</div>`;
+    function updateFilterCount(count) {
+      $("filterCount").textContent = `${count} matching results`;
     }
 
-    function renderSeparateSection(title, items) {
-      const filtered = filterItems(items);
-      if (!filtered.length) return "";
+
+    /* =====================================================
+       SETUP BADGES
+    ===================================================== */
+
+    function formatSetupMetaBadges(item) {
+      const regime = item.market_regime || "RANGE_BOUND";
+      const rr = item.rr_ratio !== undefined &&
+                 item.rr_ratio !== null
+        ? fmtNum(item.rr_ratio) + "R"
+        : "—";
+
+      const alignment = item.alignment_status || "MIXED";
+      const oi = getOI(item);
+
+      const parts = [
+        `Regime: ${regime}`,
+        `R:R: ${rr}`,
+        `Flow: ${alignment}`
+      ];
+
+      if (oi && oi !== "NO_CHAIN") {
+        parts.push(`OI: ${oi}`);
+      }
+
+      if (item.vwap !== undefined && item.vwap !== null) {
+        parts.push(`VWAP: ${fmtNum(item.vwap)}`);
+      }
+
+      if (item.tick_delta !== undefined && item.tick_delta !== null) {
+        parts.push(`Tick Δ: ${fmtNum(item.tick_delta, 0)}`);
+      }
+
       return `
-        <div class="section-box">
-          <div class="section-title">${title} (${filtered.length})</div>
-          ${renderSetupCards(filtered)}
+        <div class="meta-badges">
+          ${parts.map(part =>
+            `<span class="badge">${escapeHTML(part)}</span>`
+          ).join("")}
         </div>
       `;
     }
 
-    function renderRankedTable(rows) {
-      const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
-      const regimeSel = document.getElementById("regimeFilter").value;
-      const minRR = Number(document.getElementById("rrFilter").value || 0);
 
-      const filtered = (rows || []).filter(r => {
-        if (q) {
-          const hit = String(r.symbol || "").toLowerCase().includes(q) ||
-                      String(r.sector || "").toLowerCase().includes(q) ||
-                      String(r.market_regime || "").toLowerCase().includes(q);
-          if (!hit) return false;
-        }
-        if (regimeSel !== "ALL" && String(r.market_regime || "") !== regimeSel) return false;
-        if (minRR > 0 && Number(r.rr_ratio ?? 0) < minRR) return false;
-        return true;
+    /* =====================================================
+       STOCK CARD
+    ===================================================== */
+
+    function renderSetupCards(items, alreadyFiltered = false) {
+      const filtered = alreadyFiltered ? items : filterItems(items);
+
+      if (!filtered.length) {
+        return `<div class="empty-state">
+          No matching setups found for current filters.
+        </div>`;
+      }
+
+      const cards = filtered.map(item => {
+        const index = renderedCardsStore.push(item) - 1;
+
+        const bull = isBullish(item);
+        const pillClass = bull ? "pill-bull" : "pill-bear";
+
+        const side = safeText(item.side);
+        const symbol = safeText(item.symbol);
+        const sector = safeText(item.sector, "OTHER");
+
+        const target1 = fmtNum(getTarget1(item));
+        const target2 = fmtNum(getTarget2(item));
+
+        const livePrice = item.ltp !== undefined &&
+                          item.ltp !== null
+          ? ` · LTP ${fmtNum(item.ltp)}`
+          : "";
+
+        return `
+          <article
+            class="card"
+            data-card-idx="${index}"
+            role="button"
+            tabindex="0"
+            aria-label="Open analysis for ${symbol}"
+          >
+            <div class="card-head">
+              <div class="symbol-wrap">
+                <span class="sym">${symbol}</span>
+                <span class="sec-tag">${sector}</span>
+              </div>
+
+              <span class="side-pill ${pillClass}">
+                ${side} · Prob ${getProbability(item)}${livePrice}
+              </span>
+            </div>
+
+            <div class="levels">
+              <div>
+                <span>Entry</span>
+                <strong>${fmtNum(item.entry)}</strong>
+              </div>
+
+              <div>
+                <span>Stop Loss</span>
+                <strong>${fmtNum(item.stop_loss)}</strong>
+              </div>
+
+              <div>
+                <span>PA Target 1 / 2</span>
+                <strong>${target1} / ${target2}</strong>
+              </div>
+
+              <div>
+                <span>OI Target</span>
+                <strong>${fmtNum(item.oi_target)}</strong>
+              </div>
+
+              <div>
+                <span>Support</span>
+                <strong>${fmtNum(item.immediate_support)}</strong>
+              </div>
+
+              <div>
+                <span>Resistance</span>
+                <strong>${fmtNum(item.immediate_resistance)}</strong>
+              </div>
+            </div>
+
+            ${formatSetupMetaBadges(item)}
+
+            ${item.why_trade ? `
+              <div class="why">${safeText(item.why_trade, "")}</div>
+            ` : ""}
+
+            <div class="click-hint">
+              Tap card to view detailed quantitative analysis →
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      return `<div class="cards-row">${cards}</div>`;
+    }
+
+
+    /* =====================================================
+       STOCK INSPECTOR
+    ===================================================== */
+
+    function openInspector(item) {
+      if (!item) return;
+
+      const box = $("setupInspector");
+      const risk = item.quant_risk || {};
+      const execution = item.quant_oi_execution?.execution || {};
+      const chain = item.chain_summary || {};
+
+      const side = safeText(item.side);
+      const symbol = safeText(item.symbol);
+      const sector = safeText(item.sector, "OTHER");
+
+      $("inspTitle").textContent =
+        `${symbol} · ${sector} · ${side}`;
+
+      $("inspSub").textContent =
+        `Regime: ${item.market_regime || "—"} · ` +
+        `R:R: ${fmtNum(item.rr_ratio)}R · ` +
+        `Probability: ${getProbability(item)}`;
+
+      const details = [
+        ["Entry Price", fmtNum(item.entry)],
+        ["LTP", fmtNum(item.ltp)],
+        ["Stop Loss", fmtNum(item.stop_loss)],
+        ["Target 1", fmtNum(getTarget1(item))],
+        ["Target 2", fmtNum(getTarget2(item))],
+        ["OI Target", fmtNum(item.oi_target)],
+        ["Immediate Support", fmtNum(item.immediate_support)],
+        ["Immediate Resistance", fmtNum(item.immediate_resistance)],
+        ["VWAP", fmtNum(item.vwap)],
+        ["Tick Delta", fmtNum(item.tick_delta, 0)],
+        ["Move Probability", getProbability(item)],
+        ["Risk : Reward", item.rr_ratio !== undefined
+          ? fmtNum(item.rr_ratio) + "R" : "—"],
+        ["Market Regime", item.market_regime || "—"],
+        ["Alignment / Flow", item.alignment_status || "—"],
+        ["OI Buildup", chain.oi_buildup || item.oi_buildup || "—"],
+        ["Suggested Quantity", risk.suggested_qty ?? item.qty ?? "—"],
+        ["Maximum Risk (₹)", risk.max_loss_amount !== undefined
+          ? "₹" + fmtNum(risk.max_loss_amount) : "—"],
+        ["Execution Style", execution.style || "—"],
+        ["TWAP Slices", execution.twap_slices ?? "—"]
+      ];
+
+      $("inspGrid").innerHTML = details.map(detail => `
+        <div class="inspector-box">
+          <span>${escapeHTML(detail[0])}</span>
+          <strong>${safeText(detail[1])}</strong>
+        </div>
+      `).join("");
+
+      const notes = [];
+
+      if (item.why_trade) {
+        notes.push(`<strong>Trade Reason:</strong><br>${safeText(item.why_trade)}`);
+      }
+
+      if (item.previous_analysis) {
+        notes.push(`<strong>Previous Analysis:</strong><br>${safeText(item.previous_analysis)}`);
+      }
+
+      if (item.confirmation) {
+        notes.push(`<strong>Confirmation:</strong><br>${safeText(item.confirmation)}`);
+      }
+
+      if (item.oi_analysis) {
+        notes.push(`<strong>OI Analysis:</strong><br>${safeText(item.oi_analysis)}`);
+      }
+
+      if (item.quant_analysis) {
+        notes.push(`<strong>Quant Analysis:</strong><br>${safeText(item.quant_analysis)}`);
+      }
+
+      if (item.btst_analysis) {
+        notes.push(`<strong>BTST Analysis:</strong><br>${safeText(item.btst_analysis)}`);
+      }
+
+      $("inspNote").innerHTML = notes.length
+        ? notes.join("<hr style='border-color:#24344f;margin:10px 0'>")
+        : "Additional previous-analysis, confirmation and OI-analysis fields will appear here when they are present in the JSON data.";
+
+      box.classList.add("open");
+
+      box.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
       });
+    }
+
+
+    /* =====================================================
+       SECTION RENDERING
+    ===================================================== */
+
+    function renderSeparateSection(title, items) {
+      const filtered = filterItems(items);
+
+      if (!filtered.length) {
+        return "";
+      }
+
+      return `
+        <section class="section-box">
+          <h2 class="section-title">
+            ${escapeHTML(title)} (${filtered.length})
+          </h2>
+          ${renderSetupCards(filtered, true)}
+        </section>
+      `;
+    }
+
+
+    /* =====================================================
+       RANKED STOCK TABLE
+    ===================================================== */
+
+    function renderRankedTable(rows) {
+      const filtered = filterItems(rows);
+
+      updateFilterCount(filtered.length);
+
+      if (!filtered.length) {
+        return `<div class="empty-state">No ranked stocks match your filters.</div>`;
+      }
 
       return `
         <div class="table-wrap">
@@ -648,29 +1353,31 @@
                 <th>Symbol</th>
                 <th>Sector</th>
                 <th>Side</th>
-                <th>Prob %</th>
+                <th>Probability</th>
                 <th>R:R</th>
                 <th>Regime</th>
                 <th>Entry</th>
-                <th>SL</th>
-                <th>T1</th>
+                <th>Stop Loss</th>
+                <th>Target 1</th>
                 <th>OI Target</th>
               </tr>
             </thead>
+
             <tbody>
-              ${filtered.map(r => `
+              ${filtered.map(row => `
                 <tr>
-                  <td>#${r.rank}</td>
-                  <td><strong>${r.symbol}</strong></td>
-                  <td>${r.sector || "—"}</td>
-                  <td>${r.side || "—"}</td>
-                  <td>${fmtNum(r.move_probability_pct, 1)}%</td>
-                  <td>${r.rr_ratio !== undefined ? fmtNum(r.rr_ratio, 2) + "R" : "—"}</td>
-                  <td>${r.market_regime || "—"}</td>
-                  <td>${fmtNum(r.entry)}</td>
-                  <td>${fmtNum(r.stop_loss)}</td>
-                  <td>${fmtNum(r.pa_target_1)}</td>
-                  <td>${fmtNum(r.oi_target)}</td>
+                  <td>#${safeText(row.rank)}</td>
+                  <td><strong>${safeText(row.symbol)}</strong></td>
+                  <td>${safeText(row.sector)}</td>
+                  <td>${safeText(row.side)}</td>
+                  <td>${getProbability(row)}</td>
+                  <td>${row.rr_ratio !== undefined
+                    ? fmtNum(row.rr_ratio) + "R" : "—"}</td>
+                  <td>${safeText(row.market_regime)}</td>
+                  <td>${fmtNum(row.entry)}</td>
+                  <td>${fmtNum(row.stop_loss)}</td>
+                  <td>${fmtNum(getTarget1(row))}</td>
+                  <td>${fmtNum(row.oi_target)}</td>
                 </tr>
               `).join("")}
             </tbody>
@@ -679,27 +1386,43 @@
       `;
     }
 
+
+    /* =====================================================
+       SECTOR TABLE
+    ===================================================== */
+
     function renderSectorsTable(sectors) {
-      const list = sectors || [];
+      const list = getArray(sectors);
+
+      updateFilterCount(list.length);
+
+      if (!list.length) {
+        return `<div class="empty-state">No sector data available.</div>`;
+      }
+
       return `
         <div class="table-wrap">
-          <table>
+          <table style="min-width:500px">
             <thead>
               <tr>
                 <th>Sector</th>
-                <th>Avg Move</th>
+                <th>Average Move</th>
                 <th>Stocks Count</th>
               </tr>
             </thead>
+
             <tbody>
-              ${list.map(s => {
-                const raw = Number(s.raw_avg || 0);
-                const cls = raw > 0 ? "pos" : (raw < 0 ? "neg" : "");
+              ${list.map(sector => {
+                const raw = Number(sector.raw_avg || 0);
+                const cls = raw > 0 ? "pos" : raw < 0 ? "neg" : "";
+
                 return `
                   <tr>
-                    <td><strong>${s.name}</strong></td>
-                    <td class="${cls}">${s.avg_move || fmtNum(raw, 2) + "%"}</td>
-                    <td>${s.count || 0}</td>
+                    <td><strong>${safeText(sector.name)}</strong></td>
+                    <td class="${cls}">
+                      ${safeText(sector.avg_move, fmtNum(raw) + "%")}
+                    </td>
+                    <td>${safeText(sector.count, "0")}</td>
                   </tr>
                 `;
               }).join("")}
@@ -709,113 +1432,350 @@
       `;
     }
 
+
+    /* =====================================================
+       MAIN CONTENT RENDERER
+    ===================================================== */
+
     function renderContent() {
       if (!currentData) return;
-      renderedCardsStore.length = 0;
-      const area = document.getElementById("contentArea");
-      const setups = currentData.setups || {};
-      const bull = currentData.options_bullish || setups.bullish || [];
-      const bear = currentData.options_bearish || setups.bearish || [];
-      const eq = currentData.equity_intraday || [];
-      const idx = currentData.index_trades || [];
+
+      renderedCardsStore = [];
+
+      const area = $("contentArea");
+      const groups = getDataGroups();
+
+      let html = "";
+      let count = 0;
 
       if (activeTab === "ALL_SETUPS") {
-        const html =
-          renderSeparateSection("Bullish Setups", bull) +
-          renderSeparateSection("Bearish Setups", bear) +
-          renderSeparateSection("Equity Setups", eq);
-        area.innerHTML = html || `<div class="card">No matching setups found for current filter.</div>`;
+        const all = [
+          ...groups.bull,
+          ...groups.bear,
+          ...groups.equity
+        ];
+
+        count = filterItems(all).length;
+
+        html =
+          renderSeparateSection("Bullish Setups", groups.bull) +
+          renderSeparateSection("Bearish Setups", groups.bear) +
+          renderSeparateSection("Equity Setups", groups.equity);
+
       } else if (activeTab === "BULLISH") {
-        area.innerHTML = renderSetupCards(bull);
+        const filtered = filterItems(groups.bull);
+        count = filtered.length;
+        html = renderSetupCards(filtered, true);
+
       } else if (activeTab === "BEARISH") {
-        area.innerHTML = renderSetupCards(bear);
+        const filtered = filterItems(groups.bear);
+        count = filtered.length;
+        html = renderSetupCards(filtered, true);
+
       } else if (activeTab === "EQUITY") {
-        area.innerHTML = renderSetupCards(eq);
+        const filtered = filterItems(groups.equity);
+        count = filtered.length;
+        html = renderSetupCards(filtered, true);
+
       } else if (activeTab === "INDEX") {
-        area.innerHTML = renderSetupCards(idx);
+        const filtered = filterItems(groups.index);
+        count = filtered.length;
+        html = renderSetupCards(filtered, true);
+
       } else if (activeTab === "RANKED") {
-        area.innerHTML = renderRankedTable(currentData.ranked_stocks || []);
+        html = renderRankedTable(currentData.ranked_stocks || []);
+
       } else if (activeTab === "SECTORS") {
-        area.innerHTML = renderSectorsTable(currentData.sectors || []);
+        html = renderSectorsTable(currentData.sectors || []);
+      }
+
+      if (!html) {
+        html = `<div class="empty-state">
+          No data available for this section or no results match your filters.
+        </div>`;
+      }
+
+      area.innerHTML = html;
+
+      if (
+        activeTab !== "RANKED" &&
+        activeTab !== "SECTORS"
+      ) {
+        updateFilterCount(count);
       }
     }
+
+
+    /* =====================================================
+       LOAD HISTORICAL MANIFEST
+    ===================================================== */
 
     async function loadManifest() {
       try {
-        const res = await fetch("data/manifest.json?t=" + Date.now());
-        if (!res.ok) return;
-        const man = await res.json();
-        const sel = document.getElementById("snapshotSelect");
-        const snaps = man.snapshots || [];
-        sel.innerHTML = `<option value="data/latest.json">Latest Run</option>` + snaps.map(s =>
-          `<option value="${s.file}">${s.date} (${s.mode})</option>`
-        ).join("");
-      } catch (_) {}
+        const response = await fetch(
+          "data/manifest.json?t=" + Date.now(),
+          { cache: "no-store" }
+        );
+
+        if (!response.ok) return;
+
+        const manifest = await response.json();
+        const snapshots = getArray(manifest.snapshots);
+
+        const select = $("snapshotSelect");
+        const currentValue = select.value || DEFAULT_SNAPSHOT;
+
+        const options = [
+          `<option value="${DEFAULT_SNAPSHOT}">Latest Run</option>`
+        ];
+
+        snapshots.forEach(snapshot => {
+          const file = safeSnapshotPath(snapshot.file);
+
+          if (file === DEFAULT_SNAPSHOT) return;
+
+          const label =
+            `${snapshot.date || "Historical"} (${snapshot.mode || "RUN"})`;
+
+          options.push(`
+            <option value="${escapeHTML(file)}">
+              ${escapeHTML(label)}
+            </option>
+          `);
+        });
+
+        select.innerHTML = options.join("");
+
+        if ([...select.options].some(o => o.value === currentValue)) {
+          select.value = currentValue;
+        }
+
+      } catch (error) {
+        console.warn("Manifest unavailable:", error);
+      }
     }
 
-    async function loadSnapshot(path = "data/latest.json") {
-      const area = document.getElementById("contentArea");
+
+    /* =====================================================
+       LOAD SNAPSHOT
+    ===================================================== */
+
+    async function loadSnapshot(path = DEFAULT_SNAPSHOT) {
+      if (isLoading) return;
+
+      isLoading = true;
+
+      const safePath = safeSnapshotPath(path);
+
+      $("refreshBtn").textContent = "Loading...";
+      $("refreshBtn").disabled = true;
+
+      setStatus("", "Loading market snapshot", safePath);
+
       try {
-        const res = await fetch(`${path}?t=` + Date.now());
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        currentData = await res.json();
-        document.getElementById("dashTitle").textContent = currentData.title || "NSE/BSE & F&O Quant Screener Terminal";
-        document.getElementById("dashMeta").textContent =
-          `Mode: ${currentData.mode || "—"} · Generated: ${currentData.generated_at_ist || "—"} · Session: ${currentData.session_date || "—"}`;
-        renderKPIs(currentData);
+        const response = await fetch(
+          safePath + "?t=" + Date.now(),
+          { cache: "no-store" }
+        );
+
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status}`);
+        }
+
+        const data = await response.json();
+
+        if (!data || typeof data !== "object") {
+          throw new Error("Invalid JSON data");
+        }
+
+        currentData = data;
+
+        $("dashTitle").textContent =
+          data.title || "NSE/BSE & F&O Quant Screener Terminal";
+
+        $("dashMeta").textContent =
+          `Mode: ${data.mode || "—"} · ` +
+          `Generated: ${data.generated_at_ist || "—"} · ` +
+          `Session: ${data.session_date || "—"}`;
+
+        renderKPIs(data);
         renderContent();
-      } catch (err) {
-        area.innerHTML = `<div class="card">Unable to load screener data (${err.message}). Run the screener workflow to generate <code>docs/data/latest.json</code>.</div>`;
+
+        lastLoadTime = new Date();
+
+        $("lastUpdated").textContent =
+          "Last loaded: " + lastLoadTime.toLocaleTimeString();
+
+        setStatus(
+          "ok",
+          "Data loaded successfully",
+          `Source: ${data.summary?.data_source || "JSON Snapshot"}`
+        );
+
+      } catch (error) {
+        console.error("Snapshot loading failed:", error);
+
+        setStatus(
+          "error",
+          "Unable to load data",
+          error.message
+        );
+
+        $("contentArea").innerHTML = `
+          <div class="empty-state">
+            <strong>Unable to load screener data.</strong>
+            <p>${escapeHTML(error.message)}</p>
+            <p>
+              Please verify that
+              <strong>docs/data/latest.json</strong>
+              exists in your GitHub repository and the JSON is valid.
+            </p>
+            <button type="button" onclick="loadSnapshot(DEFAULT_SNAPSHOT)">
+              Try Again
+            </button>
+          </div>
+        `;
+
+      } finally {
+        isLoading = false;
+        $("refreshBtn").textContent = "Reload";
+        $("refreshBtn").disabled = false;
       }
     }
 
-    document.getElementById("contentArea").addEventListener("click", e => {
-      const cardEl = e.target.closest(".card[data-card-idx]");
-      if (!cardEl) return;
-      const idx = Number(cardEl.dataset.cardIdx);
-      if (!Number.isNaN(idx) && renderedCardsStore[idx]) {
-        openInspector(renderedCardsStore[idx]);
+
+    /* =====================================================
+       EVENT LISTENERS
+    ===================================================== */
+
+    // Open stock inspector when a card is clicked.
+    $("contentArea").addEventListener("click", event => {
+      const card = event.target.closest(".card[data-card-idx]");
+
+      if (!card) return;
+
+      const index = Number(card.dataset.cardIdx);
+
+      if (
+        Number.isInteger(index) &&
+        renderedCardsStore[index]
+      ) {
+        openInspector(renderedCardsStore[index]);
       }
     });
 
-    document.getElementById("closeInspectorBtn").addEventListener("click", () => {
-      document.getElementById("setupInspector").classList.remove("open");
+    // Keyboard support for cards.
+    $("contentArea").addEventListener("keydown", event => {
+      if (event.key !== "Enter" && event.key !== " ") return;
+
+      const card = event.target.closest(".card[data-card-idx]");
+
+      if (!card) return;
+
+      event.preventDefault();
+
+      const index = Number(card.dataset.cardIdx);
+
+      if (renderedCardsStore[index]) {
+        openInspector(renderedCardsStore[index]);
+      }
     });
 
-    document.querySelectorAll(".tab-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        activeTab = btn.dataset.tab;
-        renderContent();
+    $("closeInspectorBtn").addEventListener("click", () => {
+      $("setupInspector").classList.remove("open");
+    });
+
+    // Tab navigation.
+    $("tabBar").addEventListener("click", event => {
+      const button = event.target.closest(".tab-btn");
+
+      if (!button) return;
+
+      document.querySelectorAll(".tab-btn").forEach(tab => {
+        tab.classList.remove("active");
+        tab.setAttribute("aria-selected", "false");
       });
+
+      button.classList.add("active");
+      button.setAttribute("aria-selected", "true");
+
+      activeTab = button.dataset.tab;
+
+      $("setupInspector").classList.remove("open");
+
+      renderContent();
     });
 
-    document.getElementById("snapshotSelect").addEventListener("change", e => loadSnapshot(e.target.value));
-    document.getElementById("searchInput").addEventListener("input", renderContent);
-    document.getElementById("regimeFilter").addEventListener("change", renderContent);
-    document.getElementById("rrFilter").addEventListener("change", renderContent);
-    document.getElementById("refreshBtn").addEventListener("click", () => {
-      loadSnapshot(document.getElementById("snapshotSelect").value);
+    // Filters.
+    $("searchInput").addEventListener("input", renderContent);
+    $("regimeFilter").addEventListener("change", renderContent);
+    $("rrFilter").addEventListener("change", renderContent);
+
+    $("clearFiltersBtn").addEventListener("click", () => {
+      $("searchInput").value = "";
+      $("regimeFilter").value = "ALL";
+      $("rrFilter").value = "0";
+
+      renderContent();
     });
 
-    document.getElementById("autoRefreshBtn").addEventListener("click", btn => {
+    // Snapshot selector.
+    $("snapshotSelect").addEventListener("change", event => {
+      loadSnapshot(event.target.value);
+    });
+
+    // Manual refresh.
+    $("refreshBtn").addEventListener("click", () => {
+      loadSnapshot($("snapshotSelect").value);
+    });
+
+    // Auto refresh.
+    $("autoRefreshBtn").addEventListener("click", () => {
+      const button = $("autoRefreshBtn");
+
       if (autoRefreshTimer) {
         clearInterval(autoRefreshTimer);
         autoRefreshTimer = null;
-        btn.textContent = "Auto-Refresh: OFF";
-        btn.classList.remove("active");
+
+        button.textContent = "Auto-Refresh: OFF";
+        button.classList.remove("active");
+
+        setStatus(
+          "ok",
+          "Auto-refresh disabled",
+          "Manual refresh is available"
+        );
+
       } else {
         autoRefreshTimer = setInterval(() => {
-          loadSnapshot(document.getElementById("snapshotSelect").value);
+          if (!isLoading) {
+            loadSnapshot($("snapshotSelect").value);
+          }
         }, 15000);
-        btn.textContent = "Auto-Refresh: 15s";
-        btn.classList.add("active");
+
+        button.textContent = "Auto-Refresh: 15s";
+        button.classList.add("active");
+
+        setStatus(
+          "ok",
+          "Auto-refresh enabled",
+          "Refresh interval: 15 seconds"
+        );
       }
     });
 
-    loadManifest();
-    loadSnapshot("data/latest.json");
+
+    /* =====================================================
+       INITIALIZE DASHBOARD
+    ===================================================== */
+
+    async function initializeDashboard() {
+      await loadManifest();
+      await loadSnapshot(DEFAULT_SNAPSHOT);
+    }
+
+    initializeDashboard();
+
   </script>
 </body>
 </html>
