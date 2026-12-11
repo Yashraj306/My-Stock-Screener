@@ -18,11 +18,15 @@
       --warn: #f59e0b;
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
 
-    body {
+    html, body {
       margin: 0;
       padding: 0;
+      width: 100%;
+      overflow-x: hidden;
       font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
@@ -47,12 +51,19 @@
       border-radius: 10px;
       padding: 12px 14px;
       margin-bottom: 12px;
+      width: 100%;
+    }
+
+    .title-wrap {
+      min-width: 0;
+      flex: 1 1 260px;
     }
 
     .title-wrap h1 {
       margin: 0;
       font-size: 18px;
       font-weight: 700;
+      letter-spacing: 0.2px;
     }
 
     .meta-sub {
@@ -89,14 +100,15 @@
     }
 
     .kpis {
-      display: flex;
-      flex-wrap: wrap;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
       gap: 10px;
       margin-bottom: 12px;
+      width: 100%;
     }
 
     .kpi {
-      flex: 1 1 160px;
+      min-width: 0;
       background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 8px;
@@ -107,6 +119,7 @@
       font-size: 11px;
       color: var(--muted);
       text-transform: uppercase;
+      letter-spacing: 0.4px;
     }
 
     .kpi-val {
@@ -129,6 +142,7 @@
       flex-wrap: wrap;
       gap: 8px;
       margin-bottom: 12px;
+      width: 100%;
     }
 
     .sub-filters {
@@ -137,11 +151,12 @@
       gap: 8px;
       align-items: center;
       margin-bottom: 14px;
-      padding: 8px 10px;
+      padding: 8px 12px;
       background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 8px;
       font-size: 12px;
+      width: 100%;
     }
 
     .inspector {
@@ -151,6 +166,7 @@
       border-radius: 10px;
       padding: 12px 14px;
       margin-bottom: 14px;
+      width: 100%;
     }
 
     .inspector.open {
@@ -186,6 +202,10 @@
       color: var(--muted);
     }
 
+    #contentArea {
+      width: 100%;
+    }
+
     .section-box {
       display: block;
       width: 100%;
@@ -198,21 +218,21 @@
       margin: 0 0 10px 0;
       padding: 8px 12px;
       background: var(--panel-2);
-      border-left: 3px solid var(--accent);
-      border-radius: 6px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      width: 100%;
     }
 
     .cards-row {
-      display: flex;
-      flex-wrap: wrap;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
       gap: 12px;
       width: 100%;
     }
 
     .card {
-      flex: 1 1 320px;
+      min-width: 0;
       width: 100%;
-      max-width: 100%;
       background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 10px;
@@ -270,13 +290,17 @@
 
     .levels {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 6px;
       background: var(--panel-2);
       border-radius: 7px;
       padding: 8px;
       margin: 8px 0;
       font-size: 12px;
+    }
+
+    .levels > div {
+      min-width: 0;
     }
 
     .levels span {
@@ -307,13 +331,17 @@
       color: var(--muted);
     }
 
-    table {
+    .table-wrap {
       width: 100%;
-      border-collapse: collapse;
+      overflow-x: auto;
       background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 8px;
-      overflow: hidden;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
       font-size: 12px;
     }
 
@@ -337,6 +365,7 @@
       background: var(--panel);
       color: var(--muted);
       font-size: 11px;
+      width: 100%;
     }
   </style>
 </head>
@@ -573,68 +602,72 @@
       });
 
       return `
-        <table>
-          <thead>
-            <tr>
-              <th>Rank</th>
-              <th>Symbol</th>
-              <th>Sector</th>
-              <th>Side</th>
-              <th>Prob %</th>
-              <th>R:R</th>
-              <th>Regime</th>
-              <th>Entry</th>
-              <th>SL</th>
-              <th>T1</th>
-              <th>OI Target</th>
-            </tr>
-          </thead>
-          <tbody>
-            ${filtered.map(r => `
+        <div class="table-wrap">
+          <table>
+            <thead>
               <tr>
-                <td>#${r.rank}</td>
-                <td><strong>${r.symbol}</strong></td>
-                <td>${r.sector || "—"}</td>
-                <td>${r.side || "—"}</td>
-                <td>${fmtNum(r.move_probability_pct, 1)}%</td>
-                <td>${r.rr_ratio !== undefined ? fmtNum(r.rr_ratio, 2) + "R" : "—"}</td>
-                <td>${r.market_regime || "—"}</td>
-                <td>${fmtNum(r.entry)}</td>
-                <td>${fmtNum(r.stop_loss)}</td>
-                <td>${fmtNum(r.pa_target_1)}</td>
-                <td>${fmtNum(r.oi_target)}</td>
+                <th>Rank</th>
+                <th>Symbol</th>
+                <th>Sector</th>
+                <th>Side</th>
+                <th>Prob %</th>
+                <th>R:R</th>
+                <th>Regime</th>
+                <th>Entry</th>
+                <th>SL</th>
+                <th>T1</th>
+                <th>OI Target</th>
               </tr>
-            `).join("")}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              ${filtered.map(r => `
+                <tr>
+                  <td>#${r.rank}</td>
+                  <td><strong>${r.symbol}</strong></td>
+                  <td>${r.sector || "—"}</td>
+                  <td>${r.side || "—"}</td>
+                  <td>${fmtNum(r.move_probability_pct, 1)}%</td>
+                  <td>${r.rr_ratio !== undefined ? fmtNum(r.rr_ratio, 2) + "R" : "—"}</td>
+                  <td>${r.market_regime || "—"}</td>
+                  <td>${fmtNum(r.entry)}</td>
+                  <td>${fmtNum(r.stop_loss)}</td>
+                  <td>${fmtNum(r.pa_target_1)}</td>
+                  <td>${fmtNum(r.oi_target)}</td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
       `;
     }
 
     function renderSectorsTable(sectors) {
       const list = sectors || [];
       return `
-        <table>
-          <thead>
-            <tr>
-              <th>Sector</th>
-              <th>Avg Move</th>
-              <th>Stocks Count</th>
-            </tr>
-          </thead>
-          <tbody>
-            ${list.map(s => {
-              const raw = Number(s.raw_avg || 0);
-              const cls = raw > 0 ? "pos" : (raw < 0 ? "neg" : "");
-              return `
-                <tr>
-                  <td><strong>${s.name}</strong></td>
-                  <td class="${cls}">${s.avg_move || fmtNum(raw, 2) + "%"}</td>
-                  <td>${s.count || 0}</td>
-                </tr>
-              `;
-            }).join("")}
-          </tbody>
-        </table>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Sector</th>
+                <th>Avg Move</th>
+                <th>Stocks Count</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${list.map(s => {
+                const raw = Number(s.raw_avg || 0);
+                const cls = raw > 0 ? "pos" : (raw < 0 ? "neg" : "");
+                return `
+                  <tr>
+                    <td><strong>${s.name}</strong></td>
+                    <td class="${cls}">${s.avg_move || fmtNum(raw, 2) + "%"}</td>
+                    <td>${s.count || 0}</td>
+                  </tr>
+                `;
+              }).join("")}
+            </tbody>
+          </table>
+        </div>
       `;
     }
 
