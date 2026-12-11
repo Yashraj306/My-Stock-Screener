@@ -5,7 +5,7 @@
     "ideas_count": 44,
     "stock_setups_count": 40,
     "fo_stocks_analyzed": 218,
-    "total_ranked_stocks": 202,
+    "total_ranked_stocks": 203,
     "breadth_tone": "MIXED",
     "data_source": "UPSTOX_LIVE(246) + UPSTOX_V2 (NSE+BSE)",
     "nifty_spot": "25,719.45",
@@ -27,6 +27,18 @@
   },
   "global_cues": [],
   "sectors": [
+    {
+      "name": "AUTO",
+      "raw_avg": -0.02,
+      "avg_move": "-0.02%",
+      "count": 16
+    },
+    {
+      "name": "CEMENT",
+      "raw_avg": 0.01,
+      "avg_move": "+0.01%",
+      "count": 7
+    },
     {
       "name": "OTHER",
       "raw_avg": 0.0,
@@ -52,22 +64,10 @@
       "count": 16
     },
     {
-      "name": "CEMENT",
-      "raw_avg": 0.0,
-      "avg_move": "+0.00%",
-      "count": 7
-    },
-    {
       "name": "FINANCE",
-      "raw_avg": 0.0,
-      "avg_move": "+0.00%",
+      "raw_avg": -0.0,
+      "avg_move": "-0.00%",
       "count": 20
-    },
-    {
-      "name": "AUTO",
-      "raw_avg": 0.0,
-      "avg_move": "+0.00%",
-      "count": 16
     },
     {
       "name": "CONSUMER",
@@ -1982,6 +1982,80 @@
         "sizing_status": "RISK_CAPPED"
       },
       {
+        "symbol": "ASHOKLEY",
+        "sector": "AUTO",
+        "has_option_chain": true,
+        "close_pos_ratio": 0.03,
+        "side": "BEARISH",
+        "action": "SELL (SHORT)",
+        "entry": 148.85,
+        "close": 148.85,
+        "spot": 148.85,
+        "change_pct": 0.0,
+        "atr": 4.46,
+        "atr_pct": 3.0,
+        "avg_range_rs": 4.06,
+        "stop_loss": 151.54,
+        "sl_pct": 1.81,
+        "rr_ratio": 1.33,
+        "market_regime": "TREND_DOWN",
+        "alignment_status": "ALIGNED",
+        "target_1": 145.28,
+        "target_2": 142.16,
+        "pa_target_1": 145.28,
+        "pa_target_2": 142.16,
+        "oi_target": 145.28,
+        "immediate_support": 148.1,
+        "immediate_resistance": 150.7,
+        "move_probability_pct": 75.0,
+        "chain_summary": {
+          "oi_buildup": "NEUTRAL_OI",
+          "ce_oi_delta": 0.0,
+          "pe_oi_delta": 0.0
+        },
+        "rsi": 40.6,
+        "vol_ratio": 0.55,
+        "vwap": 149.71,
+        "ema20": 153.65,
+        "ema50": 156.1,
+        "rs_score": -6.33,
+        "score": 50.0,
+        "why_trade": "BTST Bear Score 50/100 (Prob 75%): Weak CPR 0.03<=0.25 (+20), Close<EMA20<EMA50 (+15), Sector down -0.02% (+15)",
+        "extension_status": "BTST OVERNIGHT SETUP",
+        "entry_action": "SELL NEAR CLOSE / HOLD NEXT SESSION",
+        "best_entry_low": 148.85,
+        "best_entry_high": 148.85,
+        "option_expiry": null,
+        "option_plan": {
+          "available": false,
+          "strategy": "UNAVAILABLE",
+          "reason": "Live option chain unavailable; synthetic option pricing disabled.",
+          "lot_size": 5000,
+          "expiry": null
+        },
+        "gap_meta": {},
+        "sparkline_10d": [
+          152.22,
+          148.1,
+          151.78,
+          150.33,
+          148.48,
+          150.2,
+          151.79,
+          149.92,
+          148.85,
+          148.85
+        ],
+        "setup_tags": [
+          "INSIDE_BAR"
+        ],
+        "qty": 5000,
+        "est_margin": 148850.0,
+        "exposure": 744250.0,
+        "max_risk": 13450.0,
+        "sizing_status": "RISK_CAPPED"
+      },
+      {
         "symbol": "CONCOR",
         "sector": "INFRA",
         "has_option_chain": true,
@@ -2053,80 +2127,6 @@
         "est_margin": 101362.5,
         "exposure": 506812.5,
         "max_risk": 6937.5,
-        "sizing_status": "RISK_CAPPED"
-      },
-      {
-        "symbol": "ASHOKLEY",
-        "sector": "AUTO",
-        "has_option_chain": true,
-        "close_pos_ratio": 0.03,
-        "side": "BEARISH",
-        "action": "SELL (SHORT)",
-        "entry": 148.85,
-        "close": 148.85,
-        "spot": 148.85,
-        "change_pct": 0.0,
-        "atr": 4.46,
-        "atr_pct": 3.0,
-        "avg_range_rs": 4.06,
-        "stop_loss": 151.54,
-        "sl_pct": 1.81,
-        "rr_ratio": 1.33,
-        "market_regime": "TREND_DOWN",
-        "alignment_status": "MIXED",
-        "target_1": 145.28,
-        "target_2": 142.16,
-        "pa_target_1": 145.28,
-        "pa_target_2": 142.16,
-        "oi_target": 145.28,
-        "immediate_support": 148.1,
-        "immediate_resistance": 150.7,
-        "move_probability_pct": 75.0,
-        "chain_summary": {
-          "oi_buildup": "NEUTRAL_OI",
-          "ce_oi_delta": 0.0,
-          "pe_oi_delta": 0.0
-        },
-        "rsi": 40.6,
-        "vol_ratio": 0.55,
-        "vwap": 149.71,
-        "ema20": 153.65,
-        "ema50": 156.1,
-        "rs_score": -6.33,
-        "score": 35.0,
-        "why_trade": "BTST Bear Score 35/100 (Prob 75%): Weak CPR 0.03<=0.25 (+20), Close<EMA20<EMA50 (+15)",
-        "extension_status": "BTST OVERNIGHT SETUP",
-        "entry_action": "SELL NEAR CLOSE / HOLD NEXT SESSION",
-        "best_entry_low": 148.85,
-        "best_entry_high": 148.85,
-        "option_expiry": null,
-        "option_plan": {
-          "available": false,
-          "strategy": "UNAVAILABLE",
-          "reason": "Live option chain unavailable; synthetic option pricing disabled.",
-          "lot_size": 5000,
-          "expiry": null
-        },
-        "gap_meta": {},
-        "sparkline_10d": [
-          152.22,
-          148.1,
-          151.78,
-          150.33,
-          148.48,
-          150.2,
-          151.79,
-          149.92,
-          148.85,
-          148.85
-        ],
-        "setup_tags": [
-          "INSIDE_BAR"
-        ],
-        "qty": 5000,
-        "est_margin": 148850.0,
-        "exposure": 744250.0,
-        "max_risk": 13450.0,
         "sizing_status": "RISK_CAPPED"
       },
       {
@@ -3567,6 +3567,80 @@
       "sizing_status": "RISK_CAPPED"
     },
     {
+      "symbol": "ASHOKLEY",
+      "sector": "AUTO",
+      "has_option_chain": true,
+      "close_pos_ratio": 0.03,
+      "side": "BEARISH",
+      "action": "SELL (SHORT)",
+      "entry": 148.85,
+      "close": 148.85,
+      "spot": 148.85,
+      "change_pct": 0.0,
+      "atr": 4.46,
+      "atr_pct": 3.0,
+      "avg_range_rs": 4.06,
+      "stop_loss": 151.54,
+      "sl_pct": 1.81,
+      "rr_ratio": 1.33,
+      "market_regime": "TREND_DOWN",
+      "alignment_status": "ALIGNED",
+      "target_1": 145.28,
+      "target_2": 142.16,
+      "pa_target_1": 145.28,
+      "pa_target_2": 142.16,
+      "oi_target": 145.28,
+      "immediate_support": 148.1,
+      "immediate_resistance": 150.7,
+      "move_probability_pct": 75.0,
+      "chain_summary": {
+        "oi_buildup": "NEUTRAL_OI",
+        "ce_oi_delta": 0.0,
+        "pe_oi_delta": 0.0
+      },
+      "rsi": 40.6,
+      "vol_ratio": 0.55,
+      "vwap": 149.71,
+      "ema20": 153.65,
+      "ema50": 156.1,
+      "rs_score": -6.33,
+      "score": 50.0,
+      "why_trade": "BTST Bear Score 50/100 (Prob 75%): Weak CPR 0.03<=0.25 (+20), Close<EMA20<EMA50 (+15), Sector down -0.02% (+15)",
+      "extension_status": "BTST OVERNIGHT SETUP",
+      "entry_action": "SELL NEAR CLOSE / HOLD NEXT SESSION",
+      "best_entry_low": 148.85,
+      "best_entry_high": 148.85,
+      "option_expiry": null,
+      "option_plan": {
+        "available": false,
+        "strategy": "UNAVAILABLE",
+        "reason": "Live option chain unavailable; synthetic option pricing disabled.",
+        "lot_size": 5000,
+        "expiry": null
+      },
+      "gap_meta": {},
+      "sparkline_10d": [
+        152.22,
+        148.1,
+        151.78,
+        150.33,
+        148.48,
+        150.2,
+        151.79,
+        149.92,
+        148.85,
+        148.85
+      ],
+      "setup_tags": [
+        "INSIDE_BAR"
+      ],
+      "qty": 5000,
+      "est_margin": 148850.0,
+      "exposure": 744250.0,
+      "max_risk": 13450.0,
+      "sizing_status": "RISK_CAPPED"
+    },
+    {
       "symbol": "CONCOR",
       "sector": "INFRA",
       "has_option_chain": true,
@@ -3638,80 +3712,6 @@
       "est_margin": 101362.5,
       "exposure": 506812.5,
       "max_risk": 6937.5,
-      "sizing_status": "RISK_CAPPED"
-    },
-    {
-      "symbol": "ASHOKLEY",
-      "sector": "AUTO",
-      "has_option_chain": true,
-      "close_pos_ratio": 0.03,
-      "side": "BEARISH",
-      "action": "SELL (SHORT)",
-      "entry": 148.85,
-      "close": 148.85,
-      "spot": 148.85,
-      "change_pct": 0.0,
-      "atr": 4.46,
-      "atr_pct": 3.0,
-      "avg_range_rs": 4.06,
-      "stop_loss": 151.54,
-      "sl_pct": 1.81,
-      "rr_ratio": 1.33,
-      "market_regime": "TREND_DOWN",
-      "alignment_status": "MIXED",
-      "target_1": 145.28,
-      "target_2": 142.16,
-      "pa_target_1": 145.28,
-      "pa_target_2": 142.16,
-      "oi_target": 145.28,
-      "immediate_support": 148.1,
-      "immediate_resistance": 150.7,
-      "move_probability_pct": 75.0,
-      "chain_summary": {
-        "oi_buildup": "NEUTRAL_OI",
-        "ce_oi_delta": 0.0,
-        "pe_oi_delta": 0.0
-      },
-      "rsi": 40.6,
-      "vol_ratio": 0.55,
-      "vwap": 149.71,
-      "ema20": 153.65,
-      "ema50": 156.1,
-      "rs_score": -6.33,
-      "score": 35.0,
-      "why_trade": "BTST Bear Score 35/100 (Prob 75%): Weak CPR 0.03<=0.25 (+20), Close<EMA20<EMA50 (+15)",
-      "extension_status": "BTST OVERNIGHT SETUP",
-      "entry_action": "SELL NEAR CLOSE / HOLD NEXT SESSION",
-      "best_entry_low": 148.85,
-      "best_entry_high": 148.85,
-      "option_expiry": null,
-      "option_plan": {
-        "available": false,
-        "strategy": "UNAVAILABLE",
-        "reason": "Live option chain unavailable; synthetic option pricing disabled.",
-        "lot_size": 5000,
-        "expiry": null
-      },
-      "gap_meta": {},
-      "sparkline_10d": [
-        152.22,
-        148.1,
-        151.78,
-        150.33,
-        148.48,
-        150.2,
-        151.79,
-        149.92,
-        148.85,
-        148.85
-      ],
-      "setup_tags": [
-        "INSIDE_BAR"
-      ],
-      "qty": 5000,
-      "est_margin": 148850.0,
-      "exposure": 744250.0,
-      "max_risk": 13450.0,
       "sizing_status": "RISK_CAPPED"
     },
     {
@@ -7760,7 +7760,7 @@
       "move_probability_pct": 73.0,
       "rr_ratio": 2.22,
       "market_regime": "TREND_UP",
-      "alignment_status": "MIXED",
+      "alignment_status": "COUNTER_TREND",
       "entry": 8252.0,
       "stop_loss": 8190.0,
       "pa_target_1": 8389.7,
@@ -7956,11 +7956,11 @@
       "symbol": "GRASIM",
       "sector": "CEMENT",
       "side": "BULLISH",
-      "score": 20.0,
+      "score": 30.0,
       "move_probability_pct": 71.5,
       "rr_ratio": 1.14,
       "market_regime": "TREND_UP",
-      "alignment_status": "MIXED",
+      "alignment_status": "ALIGNED",
       "entry": 3171.1,
       "stop_loss": 3116.0,
       "pa_target_1": 3234.1,
@@ -8120,7 +8120,7 @@
       "move_probability_pct": 70.8,
       "rr_ratio": 3.13,
       "market_regime": "TREND_UP",
-      "alignment_status": "MIXED",
+      "alignment_status": "COUNTER_TREND",
       "entry": 974.1,
       "stop_loss": 967.8,
       "pa_target_1": 993.82,
@@ -8132,6 +8132,26 @@
     },
     {
       "rank": 56,
+      "is_top_40": false,
+      "symbol": "BAJAJ-AUTO",
+      "sector": "AUTO",
+      "side": "BEARISH",
+      "score": 30.0,
+      "move_probability_pct": 70.6,
+      "rr_ratio": 1.39,
+      "market_regime": "TREND_DOWN",
+      "alignment_status": "ALIGNED",
+      "entry": 10225.0,
+      "stop_loss": 10365.0,
+      "pa_target_1": 10030.28,
+      "pa_target_2": 9859.9,
+      "oi_target": 10030.28,
+      "immediate_support": 10183.0,
+      "immediate_resistance": 10274.0,
+      "change_pct": 0.0
+    },
+    {
+      "rank": 57,
       "is_top_40": false,
       "symbol": "KALYANKJIL",
       "sector": "CONSUMER",
@@ -8151,7 +8171,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 57,
+      "rank": 58,
       "is_top_40": false,
       "symbol": "POWERINDIA",
       "sector": "OTHER",
@@ -8171,7 +8191,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 58,
+      "rank": 59,
       "is_top_40": false,
       "symbol": "CANBK",
       "sector": "BANK",
@@ -8191,7 +8211,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 59,
+      "rank": 60,
       "is_top_40": false,
       "symbol": "DELHIVERY",
       "sector": "CONSUMER",
@@ -8211,7 +8231,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 60,
+      "rank": 61,
       "is_top_40": false,
       "symbol": "ABB",
       "sector": "INFRA",
@@ -8231,7 +8251,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 61,
+      "rank": 62,
       "is_top_40": false,
       "symbol": "MARUTI",
       "sector": "AUTO",
@@ -8240,7 +8260,7 @@
       "move_probability_pct": 70.2,
       "rr_ratio": 2.12,
       "market_regime": "TREND_UP",
-      "alignment_status": "MIXED",
+      "alignment_status": "COUNTER_TREND",
       "entry": 13659.0,
       "stop_loss": 13546.0,
       "pa_target_1": 13898.06,
@@ -8251,7 +8271,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 62,
+      "rank": 63,
       "is_top_40": false,
       "symbol": "TATACONSUM",
       "sector": "FMCG",
@@ -8271,7 +8291,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 63,
+      "rank": 64,
       "is_top_40": false,
       "symbol": "BOSCHLTD",
       "sector": "AUTO",
@@ -8280,7 +8300,7 @@
       "move_probability_pct": 70.0,
       "rr_ratio": 6.16,
       "market_regime": "TREND_UP",
-      "alignment_status": "MIXED",
+      "alignment_status": "COUNTER_TREND",
       "entry": 56820.0,
       "stop_loss": 56655.0,
       "pa_target_1": 57835.82,
@@ -8291,7 +8311,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 64,
+      "rank": 65,
       "is_top_40": false,
       "symbol": "NAVINFLUOR",
       "sector": "CHEMICALS",
@@ -8311,7 +8331,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 65,
+      "rank": 66,
       "is_top_40": false,
       "symbol": "DRREDDY",
       "sector": "PHARMA",
@@ -8331,7 +8351,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 66,
+      "rank": 67,
       "is_top_40": false,
       "symbol": "TITAN",
       "sector": "CONSUMER",
@@ -8351,7 +8371,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 67,
+      "rank": 68,
       "is_top_40": false,
       "symbol": "WIPRO",
       "sector": "IT",
@@ -8371,7 +8391,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 68,
+      "rank": 69,
       "is_top_40": false,
       "symbol": "ITC",
       "sector": "FMCG",
@@ -8391,7 +8411,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 69,
+      "rank": 70,
       "is_top_40": false,
       "symbol": "GVT&D",
       "sector": "OTHER",
@@ -8411,7 +8431,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 70,
+      "rank": 71,
       "is_top_40": false,
       "symbol": "SUNPHARMA",
       "sector": "PHARMA",
@@ -8431,7 +8451,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 71,
+      "rank": 72,
       "is_top_40": false,
       "symbol": "LUPIN",
       "sector": "PHARMA",
@@ -8451,7 +8471,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 72,
+      "rank": 73,
       "is_top_40": false,
       "symbol": "SOLARINDS",
       "sector": "CHEMICALS",
@@ -8471,7 +8491,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 73,
+      "rank": 74,
       "is_top_40": false,
       "symbol": "SBIN",
       "sector": "BANK",
@@ -8491,7 +8511,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 74,
+      "rank": 75,
       "is_top_40": false,
       "symbol": "AXISBANK",
       "sector": "BANK",
@@ -8511,7 +8531,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 75,
+      "rank": 76,
       "is_top_40": false,
       "symbol": "ICICIBANK",
       "sector": "BANK",
@@ -8531,7 +8551,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 76,
+      "rank": 77,
       "is_top_40": false,
       "symbol": "TORNTPHARM",
       "sector": "PHARMA",
@@ -8551,7 +8571,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 77,
+      "rank": 78,
       "is_top_40": false,
       "symbol": "POLICYBZR",
       "sector": "CONSUMER",
@@ -8571,7 +8591,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 78,
+      "rank": 79,
       "is_top_40": false,
       "symbol": "RADICO",
       "sector": "OTHER",
@@ -8591,7 +8611,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 79,
+      "rank": 80,
       "is_top_40": false,
       "symbol": "PETRONET",
       "sector": "ENERGY",
@@ -8611,7 +8631,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 80,
+      "rank": 81,
       "is_top_40": false,
       "symbol": "INDIGO",
       "sector": "INFRA",
@@ -8631,7 +8651,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 81,
+      "rank": 82,
       "is_top_40": false,
       "symbol": "MANKIND",
       "sector": "PHARMA",
@@ -8651,7 +8671,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 82,
+      "rank": 83,
       "is_top_40": false,
       "symbol": "BHARATFORG",
       "sector": "AUTO",
@@ -8660,7 +8680,7 @@
       "move_probability_pct": 68.4,
       "rr_ratio": 7.97,
       "market_regime": "RANGE_BOUND",
-      "alignment_status": "MIXED",
+      "alignment_status": "COUNTER_TREND",
       "entry": 1894.5,
       "stop_loss": 1888.5,
       "pa_target_1": 1942.32,
@@ -8671,7 +8691,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 83,
+      "rank": 84,
       "is_top_40": false,
       "symbol": "UNOMINDA",
       "sector": "OTHER",
@@ -8691,7 +8711,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 84,
+      "rank": 85,
       "is_top_40": false,
       "symbol": "ANANDRATHI",
       "sector": "OTHER",
@@ -8711,7 +8731,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 85,
+      "rank": 86,
       "is_top_40": false,
       "symbol": "INDHOTEL",
       "sector": "CONSUMER",
@@ -8731,7 +8751,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 86,
+      "rank": 87,
       "is_top_40": false,
       "symbol": "HDFCAMC",
       "sector": "OTHER",
@@ -8751,7 +8771,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 87,
+      "rank": 88,
       "is_top_40": false,
       "symbol": "HDFCLIFE",
       "sector": "FINANCE",
@@ -8771,7 +8791,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 88,
+      "rank": 89,
       "is_top_40": false,
       "symbol": "INDIANB",
       "sector": "BANK",
@@ -8791,7 +8811,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 89,
+      "rank": 90,
       "is_top_40": false,
       "symbol": "IOC",
       "sector": "ENERGY",
@@ -8811,7 +8831,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 90,
+      "rank": 91,
       "is_top_40": false,
       "symbol": "M&M",
       "sector": "AUTO",
@@ -8820,7 +8840,7 @@
       "move_probability_pct": 68.0,
       "rr_ratio": 1.38,
       "market_regime": "TREND_UP",
-      "alignment_status": "MIXED",
+      "alignment_status": "COUNTER_TREND",
       "entry": 3406.0,
       "stop_loss": 3358.2,
       "pa_target_1": 3472.14,
@@ -8831,7 +8851,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 91,
+      "rank": 92,
       "is_top_40": false,
       "symbol": "PHOENIXLTD",
       "sector": "REALTY",
@@ -8851,7 +8871,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 92,
+      "rank": 93,
       "is_top_40": false,
       "symbol": "ASIANPAINT",
       "sector": "CONSUMER",
@@ -8871,7 +8891,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 93,
+      "rank": 94,
       "is_top_40": false,
       "symbol": "AUROPHARMA",
       "sector": "PHARMA",
@@ -8891,7 +8911,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 94,
+      "rank": 95,
       "is_top_40": false,
       "symbol": "BSE",
       "sector": "FINANCE",
@@ -8911,7 +8931,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 95,
+      "rank": 96,
       "is_top_40": false,
       "symbol": "CAMS",
       "sector": "FINANCE",
@@ -8931,7 +8951,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 96,
+      "rank": 97,
       "is_top_40": false,
       "symbol": "CDSL",
       "sector": "FINANCE",
@@ -8951,7 +8971,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 97,
+      "rank": 98,
       "is_top_40": false,
       "symbol": "DLF",
       "sector": "REALTY",
@@ -8971,7 +8991,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 98,
+      "rank": 99,
       "is_top_40": false,
       "symbol": "KFINTECH",
       "sector": "FINANCE",
@@ -8991,7 +9011,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 99,
+      "rank": 100,
       "is_top_40": false,
       "symbol": "KOTAKBANK",
       "sector": "BANK",
@@ -9011,7 +9031,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 100,
+      "rank": 101,
       "is_top_40": false,
       "symbol": "NHPC",
       "sector": "ENERGY",
@@ -9031,7 +9051,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 101,
+      "rank": 102,
       "is_top_40": false,
       "symbol": "PRESTIGE",
       "sector": "REALTY",
@@ -9051,7 +9071,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 102,
+      "rank": 103,
       "is_top_40": false,
       "symbol": "YESBANK",
       "sector": "OTHER",
@@ -9071,7 +9091,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 103,
+      "rank": 104,
       "is_top_40": false,
       "symbol": "BAJAJFINSV",
       "sector": "FINANCE",
@@ -9091,7 +9111,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 104,
+      "rank": 105,
       "is_top_40": false,
       "symbol": "MAZDOCK",
       "sector": "INFRA",
@@ -9111,7 +9131,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 105,
+      "rank": 106,
       "is_top_40": false,
       "symbol": "APARINDS",
       "sector": "OTHER",
@@ -9131,7 +9151,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 106,
+      "rank": 107,
       "is_top_40": false,
       "symbol": "POWERGRID",
       "sector": "ENERGY",
@@ -9151,7 +9171,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 107,
+      "rank": 108,
       "is_top_40": false,
       "symbol": "MOTHERSON",
       "sector": "AUTO",
@@ -9160,7 +9180,7 @@
       "move_probability_pct": 62.0,
       "rr_ratio": 24.6,
       "market_regime": "RANGE_BOUND",
-      "alignment_status": "MIXED",
+      "alignment_status": "COUNTER_TREND",
       "entry": 165.0,
       "stop_loss": 164.8,
       "pa_target_1": 169.92,
@@ -9171,7 +9191,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 108,
+      "rank": 109,
       "is_top_40": false,
       "symbol": "ADANIPORTS",
       "sector": "INFRA",
@@ -9191,7 +9211,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 109,
+      "rank": 110,
       "is_top_40": false,
       "symbol": "UNITDSPR",
       "sector": "FMCG",
@@ -9211,7 +9231,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 110,
+      "rank": 111,
       "is_top_40": false,
       "symbol": "JINDALSTEL",
       "sector": "METAL",
@@ -9231,7 +9251,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 111,
+      "rank": 112,
       "is_top_40": false,
       "symbol": "DMART",
       "sector": "CONSUMER",
@@ -9251,7 +9271,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 112,
+      "rank": 113,
       "is_top_40": false,
       "symbol": "TRENT",
       "sector": "CONSUMER",
@@ -9271,7 +9291,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 113,
+      "rank": 114,
       "is_top_40": false,
       "symbol": "PREMIERENE",
       "sector": "OTHER",
@@ -9291,16 +9311,16 @@
       "change_pct": 0.0
     },
     {
-      "rank": 114,
+      "rank": 115,
       "is_top_40": false,
       "symbol": "ULTRACEMCO",
       "sector": "CEMENT",
       "side": "BULLISH",
-      "score": 10.0,
+      "score": 20.0,
       "move_probability_pct": 56.8,
       "rr_ratio": 2.08,
       "market_regime": "RANGE_BOUND",
-      "alignment_status": "MIXED",
+      "alignment_status": "ALIGNED",
       "entry": 12215.0,
       "stop_loss": 12117.0,
       "pa_target_1": 12418.58,
@@ -9311,7 +9331,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 115,
+      "rank": 116,
       "is_top_40": true,
       "symbol": "SAIL",
       "sector": "OTHER",
@@ -9331,7 +9351,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 116,
+      "rank": 117,
       "is_top_40": true,
       "symbol": "JSWENERGY",
       "sector": "ENERGY",
@@ -9351,7 +9371,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 117,
+      "rank": 118,
       "is_top_40": false,
       "symbol": "SBICARD",
       "sector": "OTHER",
@@ -9371,7 +9391,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 118,
+      "rank": 119,
       "is_top_40": false,
       "symbol": "JSWSTEEL",
       "sector": "METAL",
@@ -9391,7 +9411,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 119,
+      "rank": 120,
       "is_top_40": false,
       "symbol": "PATANJALI",
       "sector": "OTHER",
@@ -9411,7 +9431,27 @@
       "change_pct": 0.0
     },
     {
-      "rank": 120,
+      "rank": 121,
+      "is_top_40": false,
+      "symbol": "SHREECEM",
+      "sector": "CEMENT",
+      "side": "BULLISH",
+      "score": 10.0,
+      "move_probability_pct": 56.0,
+      "rr_ratio": 2.92,
+      "market_regime": "RANGE_BOUND",
+      "alignment_status": "COUNTER_TREND",
+      "entry": 23845.0,
+      "stop_loss": 23700.0,
+      "pa_target_1": 24268.78,
+      "pa_target_2": 24639.58,
+      "oi_target": 24268.78,
+      "immediate_support": 23810.0,
+      "immediate_resistance": 23980.0,
+      "change_pct": 0.0
+    },
+    {
+      "rank": 122,
       "is_top_40": false,
       "symbol": "CHOLAFIN",
       "sector": "FINANCE",
@@ -9431,7 +9471,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 121,
+      "rank": 123,
       "is_top_40": true,
       "symbol": "SUPREMEIND",
       "sector": "OTHER",
@@ -9451,7 +9491,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 122,
+      "rank": 124,
       "is_top_40": true,
       "symbol": "UJJIVANSFB",
       "sector": "OTHER",
@@ -9471,7 +9511,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 123,
+      "rank": 125,
       "is_top_40": true,
       "symbol": "VMM",
       "sector": "OTHER",
@@ -9491,7 +9531,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 124,
+      "rank": 126,
       "is_top_40": false,
       "symbol": "BHARTIARTL",
       "sector": "TELECOM",
@@ -9511,7 +9551,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 125,
+      "rank": 127,
       "is_top_40": false,
       "symbol": "SAGILITY",
       "sector": "OTHER",
@@ -9531,7 +9571,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 126,
+      "rank": 128,
       "is_top_40": false,
       "symbol": "DABUR",
       "sector": "FMCG",
@@ -9551,7 +9591,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 127,
+      "rank": 129,
       "is_top_40": false,
       "symbol": "FEDERALBNK",
       "sector": "BANK",
@@ -9571,7 +9611,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 128,
+      "rank": 130,
       "is_top_40": false,
       "symbol": "GMRAIRPORT",
       "sector": "OTHER",
@@ -9591,7 +9631,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 129,
+      "rank": 131,
       "is_top_40": false,
       "symbol": "GODREJCP",
       "sector": "FMCG",
@@ -9611,7 +9651,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 130,
+      "rank": 132,
       "is_top_40": false,
       "symbol": "GODREJPROP",
       "sector": "REALTY",
@@ -9631,7 +9671,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 131,
+      "rank": 133,
       "is_top_40": false,
       "symbol": "HEROMOTOCO",
       "sector": "AUTO",
@@ -9640,7 +9680,7 @@
       "move_probability_pct": 56.0,
       "rr_ratio": 24.45,
       "market_regime": "RANGE_BOUND",
-      "alignment_status": "MIXED",
+      "alignment_status": "COUNTER_TREND",
       "entry": 5409.0,
       "stop_loss": 5404.0,
       "pa_target_1": 5531.23,
@@ -9651,7 +9691,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 132,
+      "rank": 134,
       "is_top_40": false,
       "symbol": "ICICIGI",
       "sector": "FINANCE",
@@ -9671,7 +9711,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 133,
+      "rank": 135,
       "is_top_40": false,
       "symbol": "ICICILIFE",
       "sector": "OTHER",
@@ -9691,7 +9731,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 134,
+      "rank": 136,
       "is_top_40": false,
       "symbol": "LICHSGFIN",
       "sector": "OTHER",
@@ -9711,7 +9751,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 135,
+      "rank": 137,
       "is_top_40": false,
       "symbol": "LODHA",
       "sector": "REALTY",
@@ -9731,7 +9771,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 136,
+      "rank": 138,
       "is_top_40": false,
       "symbol": "PAYTM",
       "sector": "CONSUMER",
@@ -9751,7 +9791,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 137,
+      "rank": 139,
       "is_top_40": false,
       "symbol": "PGEL",
       "sector": "OTHER",
@@ -9771,7 +9811,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 138,
+      "rank": 140,
       "is_top_40": false,
       "symbol": "PNBHOUSING",
       "sector": "OTHER",
@@ -9791,7 +9831,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 139,
+      "rank": 141,
       "is_top_40": false,
       "symbol": "RELIANCE",
       "sector": "ENERGY",
@@ -9811,7 +9851,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 140,
+      "rank": 142,
       "is_top_40": false,
       "symbol": "SBILIFE",
       "sector": "FINANCE",
@@ -9831,27 +9871,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 141,
-      "is_top_40": false,
-      "symbol": "SHREECEM",
-      "sector": "CEMENT",
-      "side": "BULLISH",
-      "score": 0.0,
-      "move_probability_pct": 56.0,
-      "rr_ratio": 2.92,
-      "market_regime": "RANGE_BOUND",
-      "alignment_status": "COUNTER_TREND",
-      "entry": 23845.0,
-      "stop_loss": 23700.0,
-      "pa_target_1": 24268.78,
-      "pa_target_2": 24639.58,
-      "oi_target": 24268.78,
-      "immediate_support": 23810.0,
-      "immediate_resistance": 23980.0,
-      "change_pct": 0.0
-    },
-    {
-      "rank": 142,
+      "rank": 143,
       "is_top_40": false,
       "symbol": "TVSMOTOR",
       "sector": "AUTO",
@@ -9871,7 +9891,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 143,
+      "rank": 144,
       "is_top_40": false,
       "symbol": "UPL",
       "sector": "OTHER",
@@ -9891,7 +9911,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 144,
+      "rank": 145,
       "is_top_40": false,
       "symbol": "VBL",
       "sector": "FMCG",
@@ -9911,7 +9931,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 145,
+      "rank": 146,
       "is_top_40": false,
       "symbol": "ABCAPITAL",
       "sector": "OTHER",
@@ -9931,7 +9951,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 146,
+      "rank": 147,
       "is_top_40": false,
       "symbol": "BHEL",
       "sector": "INFRA",
@@ -9951,7 +9971,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 147,
+      "rank": 148,
       "is_top_40": false,
       "symbol": "IDFCFIRSTB",
       "sector": "BANK",
@@ -9971,7 +9991,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 148,
+      "rank": 149,
       "is_top_40": false,
       "symbol": "LICI",
       "sector": "OTHER",
@@ -9991,7 +10011,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 149,
+      "rank": 150,
       "is_top_40": false,
       "symbol": "MFSL",
       "sector": "OTHER",
@@ -10011,7 +10031,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 150,
+      "rank": 151,
       "is_top_40": false,
       "symbol": "BRITANNIA",
       "sector": "FMCG",
@@ -10031,7 +10051,27 @@
       "change_pct": 0.0
     },
     {
-      "rank": 151,
+      "rank": 152,
+      "is_top_40": false,
+      "symbol": "AMBUJACEM",
+      "sector": "CEMENT",
+      "side": "BULLISH",
+      "score": 10.0,
+      "move_probability_pct": 50.0,
+      "rr_ratio": 5.75,
+      "market_regime": "RANGE_BOUND",
+      "alignment_status": "COUNTER_TREND",
+      "entry": 363.8,
+      "stop_loss": 362.5,
+      "pa_target_1": 371.28,
+      "pa_target_2": 377.82,
+      "oi_target": 371.28,
+      "immediate_support": 362.5,
+      "immediate_resistance": 367.9,
+      "change_pct": 0.0
+    },
+    {
+      "rank": 153,
       "is_top_40": false,
       "symbol": "APLAPOLLO",
       "sector": "OTHER",
@@ -10051,7 +10091,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 152,
+      "rank": 154,
       "is_top_40": true,
       "symbol": "ASHOKLEY",
       "sector": "AUTO",
@@ -10071,7 +10111,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 153,
+      "rank": 155,
       "is_top_40": false,
       "symbol": "ASTRAL",
       "sector": "OTHER",
@@ -10091,7 +10131,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 154,
+      "rank": 156,
       "is_top_40": true,
       "symbol": "BPCL",
       "sector": "ENERGY",
@@ -10111,7 +10151,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 155,
+      "rank": 157,
       "is_top_40": false,
       "symbol": "COCHINSHIP",
       "sector": "INFRA",
@@ -10131,7 +10171,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 156,
+      "rank": 158,
       "is_top_40": false,
       "symbol": "CROMPTON",
       "sector": "CONSUMER",
@@ -10151,7 +10191,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 157,
+      "rank": 159,
       "is_top_40": false,
       "symbol": "HINDZINC",
       "sector": "OTHER",
@@ -10171,7 +10211,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 158,
+      "rank": 160,
       "is_top_40": false,
       "symbol": "HYUNDAI",
       "sector": "OTHER",
@@ -10191,7 +10231,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 159,
+      "rank": 161,
       "is_top_40": false,
       "symbol": "KARURVYSYA",
       "sector": "OTHER",
@@ -10211,7 +10251,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 160,
+      "rank": 162,
       "is_top_40": false,
       "symbol": "LTF",
       "sector": "OTHER",
@@ -10231,7 +10271,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 161,
+      "rank": 163,
       "is_top_40": false,
       "symbol": "MUTHOOTFIN",
       "sector": "FINANCE",
@@ -10251,7 +10291,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 162,
+      "rank": 164,
       "is_top_40": false,
       "symbol": "NAM-INDIA",
       "sector": "OTHER",
@@ -10271,7 +10311,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 163,
+      "rank": 165,
       "is_top_40": false,
       "symbol": "OFSS",
       "sector": "IT",
@@ -10291,7 +10331,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 164,
+      "rank": 166,
       "is_top_40": false,
       "symbol": "OIL",
       "sector": "OTHER",
@@ -10311,7 +10351,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 165,
+      "rank": 167,
       "is_top_40": false,
       "symbol": "PAGEIND",
       "sector": "OTHER",
@@ -10331,7 +10371,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 166,
+      "rank": 168,
       "is_top_40": false,
       "symbol": "POLYCAB",
       "sector": "CONSUMER",
@@ -10351,7 +10391,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 167,
+      "rank": 169,
       "is_top_40": false,
       "symbol": "RVNL",
       "sector": "INFRA",
@@ -10371,7 +10411,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 168,
+      "rank": 170,
       "is_top_40": false,
       "symbol": "TATAPOWER",
       "sector": "ENERGY",
@@ -10391,7 +10431,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 169,
+      "rank": 171,
       "is_top_40": false,
       "symbol": "TATASTEEL",
       "sector": "METAL",
@@ -10411,7 +10451,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 170,
+      "rank": 172,
       "is_top_40": false,
       "symbol": "WAAREEENER",
       "sector": "OTHER",
@@ -10431,7 +10471,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 171,
+      "rank": 173,
       "is_top_40": false,
       "symbol": "NMDC",
       "sector": "METAL",
@@ -10451,7 +10491,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 172,
+      "rank": 174,
       "is_top_40": false,
       "symbol": "ADANIENSOL",
       "sector": "OTHER",
@@ -10471,7 +10511,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 173,
+      "rank": 175,
       "is_top_40": true,
       "symbol": "ADANIENT",
       "sector": "INFRA",
@@ -10491,7 +10531,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 174,
+      "rank": 176,
       "is_top_40": false,
       "symbol": "ADANIGREEN",
       "sector": "ENERGY",
@@ -10511,7 +10551,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 175,
+      "rank": 177,
       "is_top_40": false,
       "symbol": "ADANIPOWER",
       "sector": "ENERGY",
@@ -10531,7 +10571,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 176,
+      "rank": 178,
       "is_top_40": false,
       "symbol": "ALKEM",
       "sector": "PHARMA",
@@ -10551,27 +10591,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 177,
-      "is_top_40": false,
-      "symbol": "AMBUJACEM",
-      "sector": "CEMENT",
-      "side": "BULLISH",
-      "score": 0.0,
-      "move_probability_pct": 50.0,
-      "rr_ratio": 5.75,
-      "market_regime": "RANGE_BOUND",
-      "alignment_status": "COUNTER_TREND",
-      "entry": 363.8,
-      "stop_loss": 362.5,
-      "pa_target_1": 371.28,
-      "pa_target_2": 377.82,
-      "oi_target": 371.28,
-      "immediate_support": 362.5,
-      "immediate_resistance": 367.9,
-      "change_pct": 0.0
-    },
-    {
-      "rank": 178,
+      "rank": 179,
       "is_top_40": false,
       "symbol": "AUBANK",
       "sector": "BANK",
@@ -10591,7 +10611,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 179,
+      "rank": 180,
       "is_top_40": true,
       "symbol": "BANDHANBNK",
       "sector": "BANK",
@@ -10611,7 +10631,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 180,
+      "rank": 181,
       "is_top_40": false,
       "symbol": "CGPOWER",
       "sector": "INFRA",
@@ -10631,7 +10651,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 181,
+      "rank": 182,
       "is_top_40": true,
       "symbol": "COALINDIA",
       "sector": "ENERGY",
@@ -10651,7 +10671,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 182,
+      "rank": 183,
       "is_top_40": false,
       "symbol": "COLPAL",
       "sector": "FMCG",
@@ -10671,7 +10691,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 183,
+      "rank": 184,
       "is_top_40": true,
       "symbol": "CONCOR",
       "sector": "INFRA",
@@ -10691,7 +10711,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 184,
+      "rank": 185,
       "is_top_40": false,
       "symbol": "CUB",
       "sector": "OTHER",
@@ -10711,7 +10731,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 185,
+      "rank": 186,
       "is_top_40": false,
       "symbol": "CUMMINSIND",
       "sector": "INFRA",
@@ -10731,7 +10751,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 186,
+      "rank": 187,
       "is_top_40": false,
       "symbol": "GODFRYPHLP",
       "sector": "OTHER",
@@ -10751,7 +10771,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 187,
+      "rank": 188,
       "is_top_40": true,
       "symbol": "IDEA",
       "sector": "TELECOM",
@@ -10771,7 +10791,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 188,
+      "rank": 189,
       "is_top_40": false,
       "symbol": "INOXWIND",
       "sector": "ENERGY",
@@ -10791,7 +10811,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 189,
+      "rank": 190,
       "is_top_40": false,
       "symbol": "IRFC",
       "sector": "INFRA",
@@ -10811,7 +10831,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 190,
+      "rank": 191,
       "is_top_40": true,
       "symbol": "JUBLFOOD",
       "sector": "CONSUMER",
@@ -10831,7 +10851,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 191,
+      "rank": 192,
       "is_top_40": true,
       "symbol": "KAYNES",
       "sector": "INFRA",
@@ -10851,7 +10871,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 192,
+      "rank": 193,
       "is_top_40": true,
       "symbol": "MANAPPURAM",
       "sector": "FINANCE",
@@ -10871,7 +10891,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 193,
+      "rank": 194,
       "is_top_40": false,
       "symbol": "NATIONALUM",
       "sector": "METAL",
@@ -10891,7 +10911,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 194,
+      "rank": 195,
       "is_top_40": false,
       "symbol": "NBCC",
       "sector": "OTHER",
@@ -10911,7 +10931,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 195,
+      "rank": 196,
       "is_top_40": false,
       "symbol": "NESTLEIND",
       "sector": "FMCG",
@@ -10931,7 +10951,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 196,
+      "rank": 197,
       "is_top_40": false,
       "symbol": "ONGC",
       "sector": "ENERGY",
@@ -10951,7 +10971,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 197,
+      "rank": 198,
       "is_top_40": false,
       "symbol": "PFC",
       "sector": "FINANCE",
@@ -10971,7 +10991,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 198,
+      "rank": 199,
       "is_top_40": true,
       "symbol": "PIIND",
       "sector": "CHEMICALS",
@@ -10991,7 +11011,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 199,
+      "rank": 200,
       "is_top_40": false,
       "symbol": "RECLTD",
       "sector": "FINANCE",
@@ -11011,7 +11031,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 200,
+      "rank": 201,
       "is_top_40": true,
       "symbol": "SHRIRAMFIN",
       "sector": "FINANCE",
@@ -11031,7 +11051,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 201,
+      "rank": 202,
       "is_top_40": false,
       "symbol": "SUZLON",
       "sector": "ENERGY",
@@ -11051,7 +11071,7 @@
       "change_pct": 0.0
     },
     {
-      "rank": 202,
+      "rank": 203,
       "is_top_40": false,
       "symbol": "TMPV",
       "sector": "OTHER",
@@ -11234,7 +11254,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 65,
+        "rank": 66,
         "is_top_40": false,
         "symbol": "DRREDDY",
         "sector": "PHARMA",
@@ -11254,7 +11274,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 70,
+        "rank": 71,
         "is_top_40": false,
         "symbol": "SUNPHARMA",
         "sector": "PHARMA",
@@ -11274,7 +11294,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 71,
+        "rank": 72,
         "is_top_40": false,
         "symbol": "LUPIN",
         "sector": "PHARMA",
@@ -11294,7 +11314,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 76,
+        "rank": 77,
         "is_top_40": false,
         "symbol": "TORNTPHARM",
         "sector": "PHARMA",
@@ -11314,7 +11334,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 81,
+        "rank": 82,
         "is_top_40": false,
         "symbol": "MANKIND",
         "sector": "PHARMA",
@@ -11334,7 +11354,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 93,
+        "rank": 94,
         "is_top_40": false,
         "symbol": "AUROPHARMA",
         "sector": "PHARMA",
@@ -11354,7 +11374,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 176,
+        "rank": 178,
         "is_top_40": false,
         "symbol": "ALKEM",
         "sector": "PHARMA",
@@ -11616,7 +11636,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 57,
+        "rank": 58,
         "is_top_40": false,
         "symbol": "POWERINDIA",
         "sector": "OTHER",
@@ -11636,7 +11656,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 69,
+        "rank": 70,
         "is_top_40": false,
         "symbol": "GVT&D",
         "sector": "OTHER",
@@ -11656,7 +11676,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 78,
+        "rank": 79,
         "is_top_40": false,
         "symbol": "RADICO",
         "sector": "OTHER",
@@ -11676,7 +11696,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 83,
+        "rank": 84,
         "is_top_40": false,
         "symbol": "UNOMINDA",
         "sector": "OTHER",
@@ -11696,7 +11716,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 84,
+        "rank": 85,
         "is_top_40": false,
         "symbol": "ANANDRATHI",
         "sector": "OTHER",
@@ -11716,7 +11736,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 86,
+        "rank": 87,
         "is_top_40": false,
         "symbol": "HDFCAMC",
         "sector": "OTHER",
@@ -11736,7 +11756,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 102,
+        "rank": 103,
         "is_top_40": false,
         "symbol": "YESBANK",
         "sector": "OTHER",
@@ -11756,7 +11776,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 105,
+        "rank": 106,
         "is_top_40": false,
         "symbol": "APARINDS",
         "sector": "OTHER",
@@ -11776,7 +11796,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 113,
+        "rank": 114,
         "is_top_40": false,
         "symbol": "PREMIERENE",
         "sector": "OTHER",
@@ -11796,7 +11816,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 115,
+        "rank": 116,
         "is_top_40": true,
         "symbol": "SAIL",
         "sector": "OTHER",
@@ -11816,7 +11836,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 117,
+        "rank": 118,
         "is_top_40": false,
         "symbol": "SBICARD",
         "sector": "OTHER",
@@ -11836,7 +11856,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 119,
+        "rank": 120,
         "is_top_40": false,
         "symbol": "PATANJALI",
         "sector": "OTHER",
@@ -11856,7 +11876,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 121,
+        "rank": 123,
         "is_top_40": true,
         "symbol": "SUPREMEIND",
         "sector": "OTHER",
@@ -11876,7 +11896,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 122,
+        "rank": 124,
         "is_top_40": true,
         "symbol": "UJJIVANSFB",
         "sector": "OTHER",
@@ -11896,7 +11916,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 123,
+        "rank": 125,
         "is_top_40": true,
         "symbol": "VMM",
         "sector": "OTHER",
@@ -11916,7 +11936,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 125,
+        "rank": 127,
         "is_top_40": false,
         "symbol": "SAGILITY",
         "sector": "OTHER",
@@ -11936,7 +11956,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 128,
+        "rank": 130,
         "is_top_40": false,
         "symbol": "GMRAIRPORT",
         "sector": "OTHER",
@@ -11956,7 +11976,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 133,
+        "rank": 135,
         "is_top_40": false,
         "symbol": "ICICILIFE",
         "sector": "OTHER",
@@ -11976,7 +11996,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 134,
+        "rank": 136,
         "is_top_40": false,
         "symbol": "LICHSGFIN",
         "sector": "OTHER",
@@ -11996,7 +12016,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 137,
+        "rank": 139,
         "is_top_40": false,
         "symbol": "PGEL",
         "sector": "OTHER",
@@ -12016,7 +12036,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 138,
+        "rank": 140,
         "is_top_40": false,
         "symbol": "PNBHOUSING",
         "sector": "OTHER",
@@ -12036,7 +12056,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 143,
+        "rank": 144,
         "is_top_40": false,
         "symbol": "UPL",
         "sector": "OTHER",
@@ -12056,7 +12076,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 145,
+        "rank": 146,
         "is_top_40": false,
         "symbol": "ABCAPITAL",
         "sector": "OTHER",
@@ -12076,7 +12096,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 148,
+        "rank": 149,
         "is_top_40": false,
         "symbol": "LICI",
         "sector": "OTHER",
@@ -12096,7 +12116,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 149,
+        "rank": 150,
         "is_top_40": false,
         "symbol": "MFSL",
         "sector": "OTHER",
@@ -12116,7 +12136,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 151,
+        "rank": 153,
         "is_top_40": false,
         "symbol": "APLAPOLLO",
         "sector": "OTHER",
@@ -12136,7 +12156,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 153,
+        "rank": 155,
         "is_top_40": false,
         "symbol": "ASTRAL",
         "sector": "OTHER",
@@ -12156,7 +12176,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 157,
+        "rank": 159,
         "is_top_40": false,
         "symbol": "HINDZINC",
         "sector": "OTHER",
@@ -12176,7 +12196,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 158,
+        "rank": 160,
         "is_top_40": false,
         "symbol": "HYUNDAI",
         "sector": "OTHER",
@@ -12196,7 +12216,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 159,
+        "rank": 161,
         "is_top_40": false,
         "symbol": "KARURVYSYA",
         "sector": "OTHER",
@@ -12216,7 +12236,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 160,
+        "rank": 162,
         "is_top_40": false,
         "symbol": "LTF",
         "sector": "OTHER",
@@ -12236,7 +12256,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 162,
+        "rank": 164,
         "is_top_40": false,
         "symbol": "NAM-INDIA",
         "sector": "OTHER",
@@ -12256,7 +12276,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 164,
+        "rank": 166,
         "is_top_40": false,
         "symbol": "OIL",
         "sector": "OTHER",
@@ -12276,7 +12296,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 165,
+        "rank": 167,
         "is_top_40": false,
         "symbol": "PAGEIND",
         "sector": "OTHER",
@@ -12296,7 +12316,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 170,
+        "rank": 172,
         "is_top_40": false,
         "symbol": "WAAREEENER",
         "sector": "OTHER",
@@ -12316,7 +12336,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 172,
+        "rank": 174,
         "is_top_40": false,
         "symbol": "ADANIENSOL",
         "sector": "OTHER",
@@ -12336,7 +12356,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 184,
+        "rank": 185,
         "is_top_40": false,
         "symbol": "CUB",
         "sector": "OTHER",
@@ -12356,7 +12376,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 186,
+        "rank": 187,
         "is_top_40": false,
         "symbol": "GODFRYPHLP",
         "sector": "OTHER",
@@ -12376,7 +12396,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 194,
+        "rank": 195,
         "is_top_40": false,
         "symbol": "NBCC",
         "sector": "OTHER",
@@ -12396,7 +12416,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 202,
+        "rank": 203,
         "is_top_40": false,
         "symbol": "TMPV",
         "sector": "OTHER",
@@ -12458,7 +12478,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 79,
+        "rank": 80,
         "is_top_40": false,
         "symbol": "PETRONET",
         "sector": "ENERGY",
@@ -12478,7 +12498,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 89,
+        "rank": 90,
         "is_top_40": false,
         "symbol": "IOC",
         "sector": "ENERGY",
@@ -12498,7 +12518,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 100,
+        "rank": 101,
         "is_top_40": false,
         "symbol": "NHPC",
         "sector": "ENERGY",
@@ -12518,7 +12538,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 106,
+        "rank": 107,
         "is_top_40": false,
         "symbol": "POWERGRID",
         "sector": "ENERGY",
@@ -12538,7 +12558,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 116,
+        "rank": 117,
         "is_top_40": true,
         "symbol": "JSWENERGY",
         "sector": "ENERGY",
@@ -12558,7 +12578,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 139,
+        "rank": 141,
         "is_top_40": false,
         "symbol": "RELIANCE",
         "sector": "ENERGY",
@@ -12578,7 +12598,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 154,
+        "rank": 156,
         "is_top_40": true,
         "symbol": "BPCL",
         "sector": "ENERGY",
@@ -12598,7 +12618,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 168,
+        "rank": 170,
         "is_top_40": false,
         "symbol": "TATAPOWER",
         "sector": "ENERGY",
@@ -12618,7 +12638,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 174,
+        "rank": 176,
         "is_top_40": false,
         "symbol": "ADANIGREEN",
         "sector": "ENERGY",
@@ -12638,7 +12658,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 175,
+        "rank": 177,
         "is_top_40": false,
         "symbol": "ADANIPOWER",
         "sector": "ENERGY",
@@ -12658,7 +12678,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 181,
+        "rank": 182,
         "is_top_40": true,
         "symbol": "COALINDIA",
         "sector": "ENERGY",
@@ -12678,7 +12698,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 188,
+        "rank": 189,
         "is_top_40": false,
         "symbol": "INOXWIND",
         "sector": "ENERGY",
@@ -12698,7 +12718,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 196,
+        "rank": 197,
         "is_top_40": false,
         "symbol": "ONGC",
         "sector": "ENERGY",
@@ -12718,7 +12738,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 201,
+        "rank": 202,
         "is_top_40": false,
         "symbol": "SUZLON",
         "sector": "ENERGY",
@@ -12820,7 +12840,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 60,
+        "rank": 61,
         "is_top_40": false,
         "symbol": "ABB",
         "sector": "INFRA",
@@ -12840,7 +12860,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 80,
+        "rank": 81,
         "is_top_40": false,
         "symbol": "INDIGO",
         "sector": "INFRA",
@@ -12860,7 +12880,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 104,
+        "rank": 105,
         "is_top_40": false,
         "symbol": "MAZDOCK",
         "sector": "INFRA",
@@ -12880,7 +12900,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 108,
+        "rank": 109,
         "is_top_40": false,
         "symbol": "ADANIPORTS",
         "sector": "INFRA",
@@ -12900,7 +12920,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 146,
+        "rank": 147,
         "is_top_40": false,
         "symbol": "BHEL",
         "sector": "INFRA",
@@ -12920,7 +12940,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 155,
+        "rank": 157,
         "is_top_40": false,
         "symbol": "COCHINSHIP",
         "sector": "INFRA",
@@ -12940,7 +12960,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 167,
+        "rank": 169,
         "is_top_40": false,
         "symbol": "RVNL",
         "sector": "INFRA",
@@ -12960,7 +12980,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 173,
+        "rank": 175,
         "is_top_40": true,
         "symbol": "ADANIENT",
         "sector": "INFRA",
@@ -12980,7 +13000,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 180,
+        "rank": 181,
         "is_top_40": false,
         "symbol": "CGPOWER",
         "sector": "INFRA",
@@ -13000,7 +13020,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 183,
+        "rank": 184,
         "is_top_40": true,
         "symbol": "CONCOR",
         "sector": "INFRA",
@@ -13020,7 +13040,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 185,
+        "rank": 186,
         "is_top_40": false,
         "symbol": "CUMMINSIND",
         "sector": "INFRA",
@@ -13040,7 +13060,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 189,
+        "rank": 190,
         "is_top_40": false,
         "symbol": "IRFC",
         "sector": "INFRA",
@@ -13060,7 +13080,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 191,
+        "rank": 192,
         "is_top_40": true,
         "symbol": "KAYNES",
         "sector": "INFRA",
@@ -13262,7 +13282,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 67,
+        "rank": 68,
         "is_top_40": false,
         "symbol": "WIPRO",
         "sector": "IT",
@@ -13282,7 +13302,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 163,
+        "rank": 165,
         "is_top_40": false,
         "symbol": "OFSS",
         "sector": "IT",
@@ -13324,7 +13344,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 110,
+        "rank": 111,
         "is_top_40": false,
         "symbol": "JINDALSTEL",
         "sector": "METAL",
@@ -13344,7 +13364,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 118,
+        "rank": 119,
         "is_top_40": false,
         "symbol": "JSWSTEEL",
         "sector": "METAL",
@@ -13364,7 +13384,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 169,
+        "rank": 171,
         "is_top_40": false,
         "symbol": "TATASTEEL",
         "sector": "METAL",
@@ -13384,7 +13404,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 171,
+        "rank": 173,
         "is_top_40": false,
         "symbol": "NMDC",
         "sector": "METAL",
@@ -13404,7 +13424,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 193,
+        "rank": 194,
         "is_top_40": false,
         "symbol": "NATIONALUM",
         "sector": "METAL",
@@ -13526,7 +13546,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 58,
+        "rank": 59,
         "is_top_40": false,
         "symbol": "CANBK",
         "sector": "BANK",
@@ -13546,7 +13566,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 73,
+        "rank": 74,
         "is_top_40": false,
         "symbol": "SBIN",
         "sector": "BANK",
@@ -13566,7 +13586,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 74,
+        "rank": 75,
         "is_top_40": false,
         "symbol": "AXISBANK",
         "sector": "BANK",
@@ -13586,7 +13606,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 75,
+        "rank": 76,
         "is_top_40": false,
         "symbol": "ICICIBANK",
         "sector": "BANK",
@@ -13606,7 +13626,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 88,
+        "rank": 89,
         "is_top_40": false,
         "symbol": "INDIANB",
         "sector": "BANK",
@@ -13626,7 +13646,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 99,
+        "rank": 100,
         "is_top_40": false,
         "symbol": "KOTAKBANK",
         "sector": "BANK",
@@ -13646,7 +13666,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 127,
+        "rank": 129,
         "is_top_40": false,
         "symbol": "FEDERALBNK",
         "sector": "BANK",
@@ -13666,7 +13686,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 147,
+        "rank": 148,
         "is_top_40": false,
         "symbol": "IDFCFIRSTB",
         "sector": "BANK",
@@ -13686,7 +13706,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 178,
+        "rank": 179,
         "is_top_40": false,
         "symbol": "AUBANK",
         "sector": "BANK",
@@ -13706,7 +13726,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 179,
+        "rank": 180,
         "is_top_40": true,
         "symbol": "BANDHANBNK",
         "sector": "BANK",
@@ -13768,7 +13788,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 62,
+        "rank": 63,
         "is_top_40": false,
         "symbol": "TATACONSUM",
         "sector": "FMCG",
@@ -13788,7 +13808,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 68,
+        "rank": 69,
         "is_top_40": false,
         "symbol": "ITC",
         "sector": "FMCG",
@@ -13808,7 +13828,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 109,
+        "rank": 110,
         "is_top_40": false,
         "symbol": "UNITDSPR",
         "sector": "FMCG",
@@ -13828,7 +13848,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 126,
+        "rank": 128,
         "is_top_40": false,
         "symbol": "DABUR",
         "sector": "FMCG",
@@ -13848,7 +13868,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 129,
+        "rank": 131,
         "is_top_40": false,
         "symbol": "GODREJCP",
         "sector": "FMCG",
@@ -13868,7 +13888,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 144,
+        "rank": 145,
         "is_top_40": false,
         "symbol": "VBL",
         "sector": "FMCG",
@@ -13888,7 +13908,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 150,
+        "rank": 151,
         "is_top_40": false,
         "symbol": "BRITANNIA",
         "sector": "FMCG",
@@ -13908,7 +13928,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 182,
+        "rank": 183,
         "is_top_40": false,
         "symbol": "COLPAL",
         "sector": "FMCG",
@@ -13928,7 +13948,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 195,
+        "rank": 196,
         "is_top_40": false,
         "symbol": "NESTLEIND",
         "sector": "FMCG",
@@ -14030,7 +14050,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 56,
+        "rank": 57,
         "is_top_40": false,
         "symbol": "KALYANKJIL",
         "sector": "CONSUMER",
@@ -14050,7 +14070,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 59,
+        "rank": 60,
         "is_top_40": false,
         "symbol": "DELHIVERY",
         "sector": "CONSUMER",
@@ -14070,7 +14090,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 66,
+        "rank": 67,
         "is_top_40": false,
         "symbol": "TITAN",
         "sector": "CONSUMER",
@@ -14090,7 +14110,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 77,
+        "rank": 78,
         "is_top_40": false,
         "symbol": "POLICYBZR",
         "sector": "CONSUMER",
@@ -14110,7 +14130,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 85,
+        "rank": 86,
         "is_top_40": false,
         "symbol": "INDHOTEL",
         "sector": "CONSUMER",
@@ -14130,7 +14150,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 92,
+        "rank": 93,
         "is_top_40": false,
         "symbol": "ASIANPAINT",
         "sector": "CONSUMER",
@@ -14150,7 +14170,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 111,
+        "rank": 112,
         "is_top_40": false,
         "symbol": "DMART",
         "sector": "CONSUMER",
@@ -14170,7 +14190,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 112,
+        "rank": 113,
         "is_top_40": false,
         "symbol": "TRENT",
         "sector": "CONSUMER",
@@ -14190,7 +14210,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 136,
+        "rank": 138,
         "is_top_40": false,
         "symbol": "PAYTM",
         "sector": "CONSUMER",
@@ -14210,7 +14230,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 156,
+        "rank": 158,
         "is_top_40": false,
         "symbol": "CROMPTON",
         "sector": "CONSUMER",
@@ -14230,7 +14250,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 166,
+        "rank": 168,
         "is_top_40": false,
         "symbol": "POLYCAB",
         "sector": "CONSUMER",
@@ -14250,7 +14270,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 190,
+        "rank": 191,
         "is_top_40": true,
         "symbol": "JUBLFOOD",
         "sector": "CONSUMER",
@@ -14292,7 +14312,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 64,
+        "rank": 65,
         "is_top_40": false,
         "symbol": "NAVINFLUOR",
         "sector": "CHEMICALS",
@@ -14312,7 +14332,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 72,
+        "rank": 73,
         "is_top_40": false,
         "symbol": "SOLARINDS",
         "sector": "CHEMICALS",
@@ -14332,7 +14352,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 198,
+        "rank": 199,
         "is_top_40": true,
         "symbol": "PIIND",
         "sector": "CHEMICALS",
@@ -14414,7 +14434,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 87,
+        "rank": 88,
         "is_top_40": false,
         "symbol": "HDFCLIFE",
         "sector": "FINANCE",
@@ -14434,7 +14454,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 94,
+        "rank": 95,
         "is_top_40": false,
         "symbol": "BSE",
         "sector": "FINANCE",
@@ -14454,7 +14474,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 95,
+        "rank": 96,
         "is_top_40": false,
         "symbol": "CAMS",
         "sector": "FINANCE",
@@ -14474,7 +14494,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 96,
+        "rank": 97,
         "is_top_40": false,
         "symbol": "CDSL",
         "sector": "FINANCE",
@@ -14494,7 +14514,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 98,
+        "rank": 99,
         "is_top_40": false,
         "symbol": "KFINTECH",
         "sector": "FINANCE",
@@ -14514,7 +14534,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 103,
+        "rank": 104,
         "is_top_40": false,
         "symbol": "BAJAJFINSV",
         "sector": "FINANCE",
@@ -14534,7 +14554,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 120,
+        "rank": 122,
         "is_top_40": false,
         "symbol": "CHOLAFIN",
         "sector": "FINANCE",
@@ -14554,7 +14574,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 132,
+        "rank": 134,
         "is_top_40": false,
         "symbol": "ICICIGI",
         "sector": "FINANCE",
@@ -14574,7 +14594,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 140,
+        "rank": 142,
         "is_top_40": false,
         "symbol": "SBILIFE",
         "sector": "FINANCE",
@@ -14594,7 +14614,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 161,
+        "rank": 163,
         "is_top_40": false,
         "symbol": "MUTHOOTFIN",
         "sector": "FINANCE",
@@ -14614,7 +14634,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 192,
+        "rank": 193,
         "is_top_40": true,
         "symbol": "MANAPPURAM",
         "sector": "FINANCE",
@@ -14634,7 +14654,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 197,
+        "rank": 198,
         "is_top_40": false,
         "symbol": "PFC",
         "sector": "FINANCE",
@@ -14654,7 +14674,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 199,
+        "rank": 200,
         "is_top_40": false,
         "symbol": "RECLTD",
         "sector": "FINANCE",
@@ -14674,7 +14694,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 200,
+        "rank": 201,
         "is_top_40": true,
         "symbol": "SHRIRAMFIN",
         "sector": "FINANCE",
@@ -14705,7 +14725,7 @@
         "move_probability_pct": 73.0,
         "rr_ratio": 2.22,
         "market_regime": "TREND_UP",
-        "alignment_status": "MIXED",
+        "alignment_status": "COUNTER_TREND",
         "entry": 8252.0,
         "stop_loss": 8190.0,
         "pa_target_1": 8389.7,
@@ -14725,7 +14745,7 @@
         "move_probability_pct": 70.8,
         "rr_ratio": 3.13,
         "market_regime": "TREND_UP",
-        "alignment_status": "MIXED",
+        "alignment_status": "COUNTER_TREND",
         "entry": 974.1,
         "stop_loss": 967.8,
         "pa_target_1": 993.82,
@@ -14736,7 +14756,27 @@
         "change_pct": 0.0
       },
       {
-        "rank": 61,
+        "rank": 56,
+        "is_top_40": false,
+        "symbol": "BAJAJ-AUTO",
+        "sector": "AUTO",
+        "side": "BEARISH",
+        "score": 30.0,
+        "move_probability_pct": 70.6,
+        "rr_ratio": 1.39,
+        "market_regime": "TREND_DOWN",
+        "alignment_status": "ALIGNED",
+        "entry": 10225.0,
+        "stop_loss": 10365.0,
+        "pa_target_1": 10030.28,
+        "pa_target_2": 9859.9,
+        "oi_target": 10030.28,
+        "immediate_support": 10183.0,
+        "immediate_resistance": 10274.0,
+        "change_pct": 0.0
+      },
+      {
+        "rank": 62,
         "is_top_40": false,
         "symbol": "MARUTI",
         "sector": "AUTO",
@@ -14745,7 +14785,7 @@
         "move_probability_pct": 70.2,
         "rr_ratio": 2.12,
         "market_regime": "TREND_UP",
-        "alignment_status": "MIXED",
+        "alignment_status": "COUNTER_TREND",
         "entry": 13659.0,
         "stop_loss": 13546.0,
         "pa_target_1": 13898.06,
@@ -14756,7 +14796,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 63,
+        "rank": 64,
         "is_top_40": false,
         "symbol": "BOSCHLTD",
         "sector": "AUTO",
@@ -14765,7 +14805,7 @@
         "move_probability_pct": 70.0,
         "rr_ratio": 6.16,
         "market_regime": "TREND_UP",
-        "alignment_status": "MIXED",
+        "alignment_status": "COUNTER_TREND",
         "entry": 56820.0,
         "stop_loss": 56655.0,
         "pa_target_1": 57835.82,
@@ -14776,7 +14816,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 82,
+        "rank": 83,
         "is_top_40": false,
         "symbol": "BHARATFORG",
         "sector": "AUTO",
@@ -14785,7 +14825,7 @@
         "move_probability_pct": 68.4,
         "rr_ratio": 7.97,
         "market_regime": "RANGE_BOUND",
-        "alignment_status": "MIXED",
+        "alignment_status": "COUNTER_TREND",
         "entry": 1894.5,
         "stop_loss": 1888.5,
         "pa_target_1": 1942.32,
@@ -14796,7 +14836,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 90,
+        "rank": 91,
         "is_top_40": false,
         "symbol": "M&M",
         "sector": "AUTO",
@@ -14805,7 +14845,7 @@
         "move_probability_pct": 68.0,
         "rr_ratio": 1.38,
         "market_regime": "TREND_UP",
-        "alignment_status": "MIXED",
+        "alignment_status": "COUNTER_TREND",
         "entry": 3406.0,
         "stop_loss": 3358.2,
         "pa_target_1": 3472.14,
@@ -14816,7 +14856,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 107,
+        "rank": 108,
         "is_top_40": false,
         "symbol": "MOTHERSON",
         "sector": "AUTO",
@@ -14825,7 +14865,7 @@
         "move_probability_pct": 62.0,
         "rr_ratio": 24.6,
         "market_regime": "RANGE_BOUND",
-        "alignment_status": "MIXED",
+        "alignment_status": "COUNTER_TREND",
         "entry": 165.0,
         "stop_loss": 164.8,
         "pa_target_1": 169.92,
@@ -14836,7 +14876,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 131,
+        "rank": 133,
         "is_top_40": false,
         "symbol": "HEROMOTOCO",
         "sector": "AUTO",
@@ -14845,7 +14885,7 @@
         "move_probability_pct": 56.0,
         "rr_ratio": 24.45,
         "market_regime": "RANGE_BOUND",
-        "alignment_status": "MIXED",
+        "alignment_status": "COUNTER_TREND",
         "entry": 5409.0,
         "stop_loss": 5404.0,
         "pa_target_1": 5531.23,
@@ -14856,7 +14896,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 142,
+        "rank": 143,
         "is_top_40": false,
         "symbol": "TVSMOTOR",
         "sector": "AUTO",
@@ -14876,7 +14916,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 152,
+        "rank": 154,
         "is_top_40": true,
         "symbol": "ASHOKLEY",
         "sector": "AUTO",
@@ -14903,11 +14943,11 @@
         "symbol": "GRASIM",
         "sector": "CEMENT",
         "side": "BULLISH",
-        "score": 20.0,
+        "score": 30.0,
         "move_probability_pct": 71.5,
         "rr_ratio": 1.14,
         "market_regime": "TREND_UP",
-        "alignment_status": "MIXED",
+        "alignment_status": "ALIGNED",
         "entry": 3171.1,
         "stop_loss": 3116.0,
         "pa_target_1": 3234.1,
@@ -14918,16 +14958,16 @@
         "change_pct": 0.0
       },
       {
-        "rank": 114,
+        "rank": 115,
         "is_top_40": false,
         "symbol": "ULTRACEMCO",
         "sector": "CEMENT",
         "side": "BULLISH",
-        "score": 10.0,
+        "score": 20.0,
         "move_probability_pct": 56.8,
         "rr_ratio": 2.08,
         "market_regime": "RANGE_BOUND",
-        "alignment_status": "MIXED",
+        "alignment_status": "ALIGNED",
         "entry": 12215.0,
         "stop_loss": 12117.0,
         "pa_target_1": 12418.58,
@@ -14938,12 +14978,12 @@
         "change_pct": 0.0
       },
       {
-        "rank": 141,
+        "rank": 121,
         "is_top_40": false,
         "symbol": "SHREECEM",
         "sector": "CEMENT",
         "side": "BULLISH",
-        "score": 0.0,
+        "score": 10.0,
         "move_probability_pct": 56.0,
         "rr_ratio": 2.92,
         "market_regime": "RANGE_BOUND",
@@ -14958,12 +14998,12 @@
         "change_pct": 0.0
       },
       {
-        "rank": 177,
+        "rank": 152,
         "is_top_40": false,
         "symbol": "AMBUJACEM",
         "sector": "CEMENT",
         "side": "BULLISH",
-        "score": 0.0,
+        "score": 10.0,
         "move_probability_pct": 50.0,
         "rr_ratio": 5.75,
         "market_regime": "RANGE_BOUND",
@@ -15000,7 +15040,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 124,
+        "rank": 126,
         "is_top_40": false,
         "symbol": "BHARTIARTL",
         "sector": "TELECOM",
@@ -15020,7 +15060,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 187,
+        "rank": 188,
         "is_top_40": true,
         "symbol": "IDEA",
         "sector": "TELECOM",
@@ -15042,7 +15082,7 @@
     ],
     "REALTY": [
       {
-        "rank": 91,
+        "rank": 92,
         "is_top_40": false,
         "symbol": "PHOENIXLTD",
         "sector": "REALTY",
@@ -15062,7 +15102,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 97,
+        "rank": 98,
         "is_top_40": false,
         "symbol": "DLF",
         "sector": "REALTY",
@@ -15082,7 +15122,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 101,
+        "rank": 102,
         "is_top_40": false,
         "symbol": "PRESTIGE",
         "sector": "REALTY",
@@ -15102,7 +15142,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 130,
+        "rank": 132,
         "is_top_40": false,
         "symbol": "GODREJPROP",
         "sector": "REALTY",
@@ -15122,7 +15162,7 @@
         "change_pct": 0.0
       },
       {
-        "rank": 135,
+        "rank": 137,
         "is_top_40": false,
         "symbol": "LODHA",
         "sector": "REALTY",
@@ -15212,6 +15252,6 @@
     "stale_open_count": 0,
     "stale_open_rows": []
   },
-  "generated_at_ist": "2026-12-11 00:44:25 IST",
+  "generated_at_ist": "2026-12-11 07:14:59 IST",
   "session_date": "2026-12-11"
 }
